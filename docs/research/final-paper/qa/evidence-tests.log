@@ -1,0 +1,18 @@
+test_all_development_cases_include_regressions (__main__.EvidenceTests.test_all_development_cases_include_regressions) ... ok
+test_bibliography_and_citations (__main__.EvidenceTests.test_bibliography_and_citations) ... ok
+test_bound_sources_unchanged (__main__.EvidenceTests.test_bound_sources_unchanged) ... ok
+test_failure_enrollment_not_reclassified (__main__.EvidenceTests.test_failure_enrollment_not_reclassified) ... ok
+test_figure_provenance (__main__.EvidenceTests.test_figure_provenance) ... ok
+test_independent_gas_arithmetic (__main__.EvidenceTests.test_independent_gas_arithmetic) ... ok
+test_latency_regressions_retained (__main__.EvidenceTests.test_latency_regressions_retained) ... ok
+test_live_raw_evidence_unchanged (__main__.EvidenceTests.test_live_raw_evidence_unchanged) ... ok
+test_partial_receipt_not_promoted (__main__.EvidenceTests.test_partial_receipt_not_promoted) ... ok
+test_po_from_explicit_atoms (__main__.EvidenceTests.test_po_from_explicit_atoms) ... ok
+test_prior_preservation (__main__.EvidenceTests.test_prior_preservation) ... ok
+test_studies_are_not_pooled_or_deduplicated_by_hash (__main__.EvidenceTests.test_studies_are_not_pooled_or_deduplicated_by_hash) ... ok
+test_transaction_fees_and_latency (__main__.EvidenceTests.test_transaction_fees_and_latency) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.475s
+
+OK

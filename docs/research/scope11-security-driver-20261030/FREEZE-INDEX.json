@@ -1,0 +1,20 @@
+{
+  "accepted_candidate": "9cf8cdbfe0389bcd26dd596f4acd1393c444a81f0eb30a93afe3503a8b5b1bc8",
+  "primary": {
+    "directory": "auth-containment-freeze-002",
+    "freeze_id": "2702f54bb455702d3784b5771d263e6b6d6d9224531689530ea620aa84944ad7",
+    "selected": 10,
+    "setup": 28,
+    "chains": 4
+  },
+  "optional_target_failure": {
+    "directory": "target-failure-freeze-002",
+    "freeze_id": "5eb365f06cc57dd494640ca0c60211007a62afe0b50016378caa70054fd841be",
+    "selected": 2,
+    "setup": 14,
+    "chains": 2
+  },
+  "approval_present": false,
+  "actual_chain_launches": 0,
+  "actual_transactions": 0
+}

@@ -1,0 +1,543 @@
+{
+  "schema": "scope11-offline-security-driver-package-v1",
+  "status": "OFFLINE_VALIDATED_NOT_EXECUTED",
+  "primary_freeze": "2702f54bb455702d3784b5771d263e6b6d6d9224531689530ea620aa84944ad7",
+  "optional_target_freeze": "5eb365f06cc57dd494640ca0c60211007a62afe0b50016378caa70054fd841be",
+  "actual_chain_launches": 0,
+  "actual_transactions": 0,
+  "files": {
+    "CHANGED-FILES.json": {
+      "sha256": "b109db128d1fab13d037f7bd65d7a8e1f8d38bb7c76296efca66db3199e4208d",
+      "bytes": 612
+    },
+    "CONFORMANCE-PROPOSAL.md": {
+      "sha256": "1f111cb9c2f99d07ccfae642333db07790244a1a4a73327da28275b3d024667f",
+      "bytes": 4707
+    },
+    "DRAFT-001-STATUS.json": {
+      "sha256": "cd0c67fdafb53fb8541c6eea465ecc573cc284582bfeb408798e5d49188e00f8",
+      "bytes": 269
+    },
+    "FINAL-VALIDATION.json": {
+      "sha256": "77f2dda3b18d46e967c2ea26089c0bc1a556f18e6b11f99ca408b056d4e2c670",
+      "bytes": 408
+    },
+    "FREEZE-INDEX.json": {
+      "sha256": "ad435a124a2df7e4f210dd86f116c7fe5aceb277ea06bc28039cf6fe071a9d8e",
+      "bytes": 607
+    },
+    "OFFLINE-PRIMARY-002.json": {
+      "sha256": "44c4fbf9d17697a97c3bcabee70207e32942141e5ba3b2b2e19d287f2f88a74c",
+      "bytes": 9663468
+    },
+    "OFFLINE-PRIMARY.json": {
+      "sha256": "f37588f0ee17d0939358b07b35205726ce80493f760cd654fcd19126bc1ec280",
+      "bytes": 9573878
+    },
+    "OFFLINE-TARGET-002.json": {
+      "sha256": "d255992d4ccc4a7000e88f963006f0be9c61c965b7301a331482918a0661e4ae",
+      "bytes": 2409514
+    },
+    "OFFLINE-TARGET.json": {
+      "sha256": "4d62689992041e85d7f8c2ecb09937eb24ebfc81786aefe0b905d623f558d732",
+      "bytes": 2390504
+    },
+    "README.md": {
+      "sha256": "3ef0aeea74bd306daf7f96b925c8f45a84371ed70f9cd3e8e5966372d93c4923",
+      "bytes": 6457
+    },
+    "STATE-TRANSITIONS.md": {
+      "sha256": "2b6b6b9b0e488a23c95e1672518563c61fa3b435760e3602f834b96b4fe2fc87",
+      "bytes": 6382
+    },
+    "TEST-SUMMARY.json": {
+      "sha256": "8734f27bbb77380156ae6e061c4aa584c116ca55f9f7ecf5059e1114fadaa7b3",
+      "bytes": 1086
+    },
+    "auth-containment-freeze-001/APPROVAL-TEMPLATE.json": {
+      "sha256": "b2837551e81009c8c1c34f841307b410f6e7712c9b117a695322aed7724213b5",
+      "bytes": 974
+    },
+    "auth-containment-freeze-001/MANIFEST.json": {
+      "sha256": "32ca38211870021e50f635d2d2ef20f631e41db37e495103c19007b277b1b09d",
+      "bytes": 906550
+    },
+    "auth-containment-freeze-001/sources/contracts/test/research/ScopeSecurityDriverConformance.t.sol": {
+      "sha256": "60a208bf552c85f4b0372231acdbcb6dc76047d523846af9a57e98f1f89e81de",
+      "bytes": 10552
+    },
+    "auth-containment-freeze-001/sources/scripts/paper/scope3_security_diagnostics.py": {
+      "sha256": "8f9654c1c080585988054f4bb0852abff35bbdc23790a041fc14b84bc21917a0",
+      "bytes": 3159
+    },
+    "auth-containment-freeze-001/sources/scripts/paper/test_scope3_security_diagnostics.py": {
+      "sha256": "eb46edcf2a5f2bff38a549b51e1f89be84a25b44fc17c78f8d027e20fcf4b2ed",
+      "bytes": 1705
+    },
+    "auth-containment-freeze-001/sources/web/scripts/scope11-security-driver-fixtures.mjs": {
+      "sha256": "ecd8295d29577262e76afb5b956836fd360fd69ff01a3836b3ce1f81e5298d2a",
+      "bytes": 15132
+    },
+    "auth-containment-freeze-001/sources/web/scripts/scope11-security-driver.mjs": {
+      "sha256": "d5d2e8ed9f3e7b95e0fe071b287ec2f06c6bf4ca69eb5fe5602e14cbe528e731",
+      "bytes": 20934
+    },
+    "auth-containment-freeze-001/sources/web/scripts/scope11-security-driver.test.mjs": {
+      "sha256": "04d6a9987a1950fb2ee9fe4c7d07c1d7132f1c3c232c87d202e26e4aa1cb3307",
+      "bytes": 11140
+    },
+    "auth-containment-freeze-001/sources/web/scripts/scope11-security-freeze.mjs": {
+      "sha256": "409ed21995b3cb27970ca1ae008bb019a9c3cbc2046bcd5bd0cae462ca3dabff",
+      "bytes": 4463
+    },
+    "auth-containment-freeze-001/sources/web/scripts/scope11-security-outcomes.mjs": {
+      "sha256": "d4da7a131cb1ac0b7ac6d33e78e2205037dffb2318f67403a006ecc88d009f27",
+      "bytes": 9887
+    },
+    "auth-containment-freeze-001/sources/web/scripts/scope11-security-plan.mjs": {
+      "sha256": "34988a6cd85867202b69faa321927ce0ddf527df1a80603f514c2fd15bc1dec2",
+      "bytes": 5467
+    },
+    "auth-containment-freeze-001/sources/web/scripts/scope11-security-readbacks.mjs": {
+      "sha256": "9486bb88787b6b469189716169f72c83fbd2a69b13f089c19d479ee8c131221b",
+      "bytes": 3552
+    },
+    "auth-containment-freeze-001/sources/web/scripts/scope11-security-readbacks.test.mjs": {
+      "sha256": "c1463416f5328b7bd72e88d19c5b6db0c491a9b5a349d6ddea1c4ac16403aec4",
+      "bytes": 3745
+    },
+    "auth-containment-freeze-001/sources/web/scripts/scope11-security-sequence-fixtures.mjs": {
+      "sha256": "695b7b35c5de12c833b11a4db466199321979168a9635c297809f0b1064475f1",
+      "bytes": 7467
+    },
+    "auth-containment-freeze-001/sources/web/scripts/scope11-security-sequence.mjs": {
+      "sha256": "7cfa9f842ceab945990509c59abc04732259fbeb955a0f802b01648ab0e17642",
+      "bytes": 32989
+    },
+    "auth-containment-freeze-001/sources/web/scripts/scope11-security-sequence.test.mjs": {
+      "sha256": "95f343aa3e0a07bf7180a6426ad9d2a0e4c3dec29f1bc3e19ea809a07c48ef4b",
+      "bytes": 11628
+    },
+    "auth-containment-freeze-002/APPROVAL-TEMPLATE.json": {
+      "sha256": "0fbe0ce1a64eec8185cf9250465e5e45b5dda26f8d65a50cb5704bbf63deb84d",
+      "bytes": 974
+    },
+    "auth-containment-freeze-002/MANIFEST.json": {
+      "sha256": "c86472fda236accc038572cd4135eb98bda8eab73ea26b061b82523de3ab1a8a",
+      "bytes": 906550
+    },
+    "auth-containment-freeze-002/sources/contracts/test/research/ScopeSecurityDriverConformance.t.sol": {
+      "sha256": "60a208bf552c85f4b0372231acdbcb6dc76047d523846af9a57e98f1f89e81de",
+      "bytes": 10552
+    },
+    "auth-containment-freeze-002/sources/scripts/paper/scope3_security_diagnostics.py": {
+      "sha256": "8f9654c1c080585988054f4bb0852abff35bbdc23790a041fc14b84bc21917a0",
+      "bytes": 3159
+    },
+    "auth-containment-freeze-002/sources/scripts/paper/test_scope3_security_diagnostics.py": {
+      "sha256": "e0ce9d6c34e318543c796884fb9e331230346767ad969a606ad204434328a344",
+      "bytes": 1713
+    },
+    "auth-containment-freeze-002/sources/web/scripts/scope11-security-driver-fixtures.mjs": {
+      "sha256": "0522fb832e6b6d666e3750283bcad136270b07e812572d2b34bfb96ae696092b",
+      "bytes": 15339
+    },
+    "auth-containment-freeze-002/sources/web/scripts/scope11-security-driver.mjs": {
+      "sha256": "f7fdccfec470e177d7accae8e3684167d0869330dbc5e05e2a9b8def9a678378",
+      "bytes": 22092
+    },
+    "auth-containment-freeze-002/sources/web/scripts/scope11-security-driver.test.mjs": {
+      "sha256": "64f5cd2567dd051788119b3058af63ed2a034087f54074a9eed71bc07beaa27a",
+      "bytes": 11709
+    },
+    "auth-containment-freeze-002/sources/web/scripts/scope11-security-freeze.mjs": {
+      "sha256": "409ed21995b3cb27970ca1ae008bb019a9c3cbc2046bcd5bd0cae462ca3dabff",
+      "bytes": 4463
+    },
+    "auth-containment-freeze-002/sources/web/scripts/scope11-security-outcomes.mjs": {
+      "sha256": "cc4ab9c4a9e1aab4a0cb42af5dc969af6d6a3b75ceedaeb44a960b67d58975f2",
+      "bytes": 10542
+    },
+    "auth-containment-freeze-002/sources/web/scripts/scope11-security-plan.mjs": {
+      "sha256": "34988a6cd85867202b69faa321927ce0ddf527df1a80603f514c2fd15bc1dec2",
+      "bytes": 5467
+    },
+    "build.log": {
+      "sha256": "2c0a81a8d22a22d372909127376a7c475ec85617459906489a96062d3d4e5ab9",
+      "bytes": 994
+    },
+    "candidate-verification.json": {
+      "sha256": "d2981620fc273cdd0b44e6f33788341a94d45e4344a4447fdff0d2b6793d1735",
+      "bytes": 245
+    },
+    "contract-tests-complete.json": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "contract-tests-complete.stderr": {
+      "sha256": "59392833ec317703893cccf2ea169b8abc3149ec8d88b8bc5c2fc5125fabb5af",
+      "bytes": 529
+    },
+    "contract-tests-final.json": {
+      "sha256": "1544599dd8e7ebe084499ecf1cb9c3c1cd8e8b28884e9bedcc298b6e96e7c5b8",
+      "bytes": 17529170
+    },
+    "contract-tests-final.stderr": {
+      "sha256": "46df395b4a5b5a17015d261844f8790dec1c0d4cf0ccd58adbf9adfa2c78de5e",
+      "bytes": 327
+    },
+    "contract-tests-validated.json": {
+      "sha256": "7b2e534ce2426736ddb8135dbf8e084bbfedf660598b18238dbe436407f03018",
+      "bytes": 18534771
+    },
+    "contract-tests-validated.stderr": {
+      "sha256": "3e9a4b6ae8d5bd33d2a8e39e99d0de154d06aeebd7548bc664678fa428c517b4",
+      "bytes": 325
+    },
+    "contract-tests.json": {
+      "sha256": "764edf86f629fde824044530996647003453c4c76e964302df12b2892384c410",
+      "bytes": 18547945
+    },
+    "contract-tests.stderr": {
+      "sha256": "791f2218ff7936697c3d7018aa900a1ab0a91ed8f06bbe8d7fd1d5ae1fc095ca",
+      "bytes": 275
+    },
+    "driver-tests-002.stderr": {
+      "sha256": "b210e7a1512c059e5bca48415c5bd527b25c4d0c1ce6a9e8bbc9099982e28515",
+      "bytes": 741
+    },
+    "driver-tests-002.tap": {
+      "sha256": "cceb5a31a60741fd00df85fce3f10b2cb5b15be4fd6da8f9574d4b547fa6ec61",
+      "bytes": 4952
+    },
+    "driver-tests-extra-readback-initial.tap": {
+      "sha256": "d79a740e79a61edadee29ba092bb9b0996f4870e1d2428f7284beec219c0e640",
+      "bytes": 26269
+    },
+    "driver-tests-final.tap": {
+      "sha256": "3f28081d1e3936cf3d91fbd6ff95c4da11a465e5d54ed13292f05f18a08728d3",
+      "bytes": 5665
+    },
+    "driver-tests-initial.stderr": {
+      "sha256": "d0b46a3f36078f25cc701b0d895cfe6fd0029fa1087b1fb12868ae0e2f477f36",
+      "bytes": 743
+    },
+    "driver-tests-initial.tap": {
+      "sha256": "c6f8fcff4c98df2b8995de8b942a27f755444e9b85aed8d11db441933b8e68bc",
+      "bytes": 19636
+    },
+    "driver-tests-validated.tap": {
+      "sha256": "5135594192ae49f983451f21113a840ee85efa4e2deda92c732af328e2300a1b",
+      "bytes": 5884
+    },
+    "format-validated.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "format.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "freeze-preparation-002.json": {
+      "sha256": "49c97242dd5b945ac8ed3189cbfdb9de23c3df5cb83e91169a1b1377efe5c95f",
+      "bytes": 406
+    },
+    "freeze-preparation-002.stderr": {
+      "sha256": "3b6122dcfd13a18b5364900fe75082df8049c81b7b383215bffa559a0528a78f",
+      "bytes": 466
+    },
+    "freeze-preparation.json": {
+      "sha256": "987b57f561db6773c3b185b6861a21e4511aff9145aeb08790da1ff745bc4061",
+      "bytes": 406
+    },
+    "freeze-preparation.stderr": {
+      "sha256": "2c3bee4e60884ea9a49621d643a9978794c708451893bc155c602ab937454845",
+      "bytes": 466
+    },
+    "implementation.patch": {
+      "sha256": "1f78e463f5a778bd87856267687637922a9eee27fdb5a048d8a0c8c7e9349daf",
+      "bytes": 87585
+    },
+    "lint-initial.log": {
+      "sha256": "b6ea64bb5df4229fda8a4d23e002e8826af7c0cc796c34bb00139a79e47cc7d9",
+      "bytes": 49
+    },
+    "lint-validated.log": {
+      "sha256": "b6ea64bb5df4229fda8a4d23e002e8826af7c0cc796c34bb00139a79e47cc7d9",
+      "bytes": 49
+    },
+    "matched-security-coverage.csv": {
+      "sha256": "4523a065982df6c7906914b29ae3383edaa123c4d7d973e2591fcead3c327dac",
+      "bytes": 3720
+    },
+    "new-foundry-test-initial.sol.txt": {
+      "sha256": "d9571ef3883fc1f8476bc9d708b77f7db52e6605d562355db6065bad89b5fcf8",
+      "bytes": 10014
+    },
+    "new-test-format-002.log": {
+      "sha256": "5512d1b2952aba14681feebf5ca33260e2bb404f6d605a963bf0317fdb438d68",
+      "bytes": 113
+    },
+    "new-test-format-003.log": {
+      "sha256": "5512d1b2952aba14681feebf5ca33260e2bb404f6d605a963bf0317fdb438d68",
+      "bytes": 113
+    },
+    "new-test-format.log": {
+      "sha256": "5512d1b2952aba14681feebf5ca33260e2bb404f6d605a963bf0317fdb438d68",
+      "bytes": 113
+    },
+    "node-summary.json": {
+      "sha256": "11260096730fd52072715185a0f350c2fc162f5668e1382f0dfda70f29b48284",
+      "bytes": 2624
+    },
+    "offline-workflow-002.stderr": {
+      "sha256": "b86b77fe443c126cbcb7d601715a500c665d325f80bb0972bd6127efb6313074",
+      "bytes": 326
+    },
+    "offline-workflow-002.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "offline-workflow-validated.stderr": {
+      "sha256": "f622bc482ec9e8ea53a119ce639d2f0931f4c90b6c627bb44abca89dae14f5c7",
+      "bytes": 331
+    },
+    "offline-workflow-validated.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "offline-workflow.stderr": {
+      "sha256": "e86aa9675fc8ce34f8ecd15490269ec16bf752d927a30a57d6e6f620c349fea6",
+      "bytes": 333
+    },
+    "offline-workflow.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "prepare-offline-002.mjs": {
+      "sha256": "66451b9405ee384709101bb5f2fecdfe35d2624a96917305f0554ed589cdafba",
+      "bytes": 1857
+    },
+    "prepare-offline.mjs": {
+      "sha256": "2c76cc4e8798a9a114a4ade71ce00b48a2ed5de2541ea5ebd0d2f7cecf9ee453",
+      "bytes": 1849
+    },
+    "preservation-before.json": {
+      "sha256": "13a333684f651553fe7b4d84b1d8f02db8eaae3d391639b7b89af674c17b8fb5",
+      "bytes": 467472
+    },
+    "project-checks.stderr": {
+      "sha256": "92bc539e38e70a8eeba0e02a9a364e43ffeb6822f98a9f5adbc8f99070808a99",
+      "bytes": 281
+    },
+    "project-checks.stdout": {
+      "sha256": "7c27f69b51de69ea09c8b476401ae48b06b0c1e6c3b9178dea869d8eb2e99ad8",
+      "bytes": 9
+    },
+    "python-tests-validated.log": {
+      "sha256": "ed11248d9d57f4cbeca30fc165600b91fe800f87d77a661723150c58cd46c552",
+      "bytes": 178
+    },
+    "python-tests.log": {
+      "sha256": "4ce1de6a2b50cb77142d536792b02183d39cd2b9165e71386f1e2c75cf6a8442",
+      "bytes": 178
+    },
+    "refs-before.txt": {
+      "sha256": "1e2f382b3832b81bf99e466975af438d1ebd9cd225301995f54dcea9c60ecced",
+      "bytes": 3202
+    },
+    "replay-to-security-driver.diff": {
+      "sha256": "2a2a689e72fbb34654e5ad9a75ef8cc05bb8b0c4fd7fd96f2e406564cc47a4e8",
+      "bytes": 29904
+    },
+    "run-offline-checks-002.sh": {
+      "sha256": "2307f23980d65624e265c7d26a57c30aa31e5a9466e52eeb14bbf4f3e7361013",
+      "bytes": 643
+    },
+    "run-offline-checks.sh": {
+      "sha256": "fdff448f309fb6953b3ae6df00440bc038784c8233869f02a77a93470c6c6664",
+      "bytes": 617
+    },
+    "run-project-checks.sh": {
+      "sha256": "0cbdf4708d977aa68c640116eacf597c9b29227590eff67b35329008ed167ae3",
+      "bytes": 746
+    },
+    "run-regressions.py": {
+      "sha256": "e52928b0454970a1ccdcc05c1b90b0fd504d94695765e8371382d08124fb58b5",
+      "bytes": 1773
+    },
+    "scope-phase3-abc-adapter.tap": {
+      "sha256": "c6e560e8f04337a0944a009c33c5a11e025f6f1ce39f8e49aefd9966060d22bf",
+      "bytes": 2420
+    },
+    "scope-phase3-comparative-bridge.tap": {
+      "sha256": "9693e482e5a1e57badd300045bf1a2b13dde892cf985b11f22347018fea3f454",
+      "bytes": 6447
+    },
+    "scope-phase3-fixed-fees.tap": {
+      "sha256": "724204ec4b92e0ca46a76ce6e24288111a713bb03bc66717d3b4855380269501",
+      "bytes": 4461
+    },
+    "scope-phase3-latency-driver.tap": {
+      "sha256": "d0ebe648bc6b5cc7699ee448f33c417a5cf0692b76a4b097c27b6c5b81af382c",
+      "bytes": 866
+    },
+    "scope-phase3-latency-transport.tap": {
+      "sha256": "2ecbf834dc1b5d7d3693f9d68d50137b607ed896f63c79072683a3385c22a689",
+      "bytes": 1019
+    },
+    "scope-phase3-latency.tap": {
+      "sha256": "5eae48f532e51f97253a9d7c2767be0abd7a9a77a91aa54504703bf2d7251618",
+      "bytes": 2583
+    },
+    "scope-phase3-v2-adapter.tap": {
+      "sha256": "4fd943e7719626f04e17826b1fe50de488f7d5becdb29370602ed89bf160484b",
+      "bytes": 7341
+    },
+    "scope11-replay-conformance.tap": {
+      "sha256": "0741845d7e76b7d7e12c6fa9f3a8e1a05c05c541d07a8e1c2947bf10446f1b46",
+      "bytes": 5185
+    },
+    "scope11-security-readbacks.tap": {
+      "sha256": "4688e86426677b4bab6403d651969163434f85f41a82c6b743420ddf1d7faf30",
+      "bytes": 1077
+    },
+    "scope11-security-sequence.tap": {
+      "sha256": "f2cee97377f124ccbb66633d1425e6004853df303137041103e126296b01ae64",
+      "bytes": 5684
+    },
+    "scope11-setup-conformance.tap": {
+      "sha256": "5fc716a6b188274ef18d3771349cec1c0ba3ed476519f0e8586483c1cddc3dc3",
+      "bytes": 1404
+    },
+    "scope11-setup-receipts.tap": {
+      "sha256": "39737a40c9fe547793d5ed8850344398af91bd5727b8033c3b9416d5c8ebf7bb",
+      "bytes": 6124
+    },
+    "scope11-small-validation.tap": {
+      "sha256": "914bca0b751c9fd40a8e8e56053132e331691bdaf409026bc1ada44338611c46",
+      "bytes": 2175
+    },
+    "scope11-swap-research.tap": {
+      "sha256": "a9ac8a3118afc216ae0efc6c7381d2403341bf7cb5209136459270a2c54a8c30",
+      "bytes": 2611
+    },
+    "target-failure-freeze-001/APPROVAL-TEMPLATE.json": {
+      "sha256": "99833bb1df3967167e3e618002812e0d1ba57aa66ed1424e373eae077d108970",
+      "bytes": 620
+    },
+    "target-failure-freeze-001/MANIFEST.json": {
+      "sha256": "b5b2ca7d8978d2c4dd381fc66f791644284f8fe4a34a3e98330ef335de1754df",
+      "bytes": 589762
+    },
+    "target-failure-freeze-001/sources/contracts/test/research/ScopeSecurityDriverConformance.t.sol": {
+      "sha256": "60a208bf552c85f4b0372231acdbcb6dc76047d523846af9a57e98f1f89e81de",
+      "bytes": 10552
+    },
+    "target-failure-freeze-001/sources/scripts/paper/scope3_security_diagnostics.py": {
+      "sha256": "8f9654c1c080585988054f4bb0852abff35bbdc23790a041fc14b84bc21917a0",
+      "bytes": 3159
+    },
+    "target-failure-freeze-001/sources/scripts/paper/test_scope3_security_diagnostics.py": {
+      "sha256": "eb46edcf2a5f2bff38a549b51e1f89be84a25b44fc17c78f8d027e20fcf4b2ed",
+      "bytes": 1705
+    },
+    "target-failure-freeze-001/sources/web/scripts/scope11-security-driver-fixtures.mjs": {
+      "sha256": "ecd8295d29577262e76afb5b956836fd360fd69ff01a3836b3ce1f81e5298d2a",
+      "bytes": 15132
+    },
+    "target-failure-freeze-001/sources/web/scripts/scope11-security-driver.mjs": {
+      "sha256": "d5d2e8ed9f3e7b95e0fe071b287ec2f06c6bf4ca69eb5fe5602e14cbe528e731",
+      "bytes": 20934
+    },
+    "target-failure-freeze-001/sources/web/scripts/scope11-security-driver.test.mjs": {
+      "sha256": "04d6a9987a1950fb2ee9fe4c7d07c1d7132f1c3c232c87d202e26e4aa1cb3307",
+      "bytes": 11140
+    },
+    "target-failure-freeze-001/sources/web/scripts/scope11-security-freeze.mjs": {
+      "sha256": "409ed21995b3cb27970ca1ae008bb019a9c3cbc2046bcd5bd0cae462ca3dabff",
+      "bytes": 4463
+    },
+    "target-failure-freeze-001/sources/web/scripts/scope11-security-outcomes.mjs": {
+      "sha256": "d4da7a131cb1ac0b7ac6d33e78e2205037dffb2318f67403a006ecc88d009f27",
+      "bytes": 9887
+    },
+    "target-failure-freeze-001/sources/web/scripts/scope11-security-plan.mjs": {
+      "sha256": "34988a6cd85867202b69faa321927ce0ddf527df1a80603f514c2fd15bc1dec2",
+      "bytes": 5467
+    },
+    "target-failure-freeze-001/sources/web/scripts/scope11-security-readbacks.mjs": {
+      "sha256": "9486bb88787b6b469189716169f72c83fbd2a69b13f089c19d479ee8c131221b",
+      "bytes": 3552
+    },
+    "target-failure-freeze-001/sources/web/scripts/scope11-security-readbacks.test.mjs": {
+      "sha256": "c1463416f5328b7bd72e88d19c5b6db0c491a9b5a349d6ddea1c4ac16403aec4",
+      "bytes": 3745
+    },
+    "target-failure-freeze-001/sources/web/scripts/scope11-security-sequence-fixtures.mjs": {
+      "sha256": "695b7b35c5de12c833b11a4db466199321979168a9635c297809f0b1064475f1",
+      "bytes": 7467
+    },
+    "target-failure-freeze-001/sources/web/scripts/scope11-security-sequence.mjs": {
+      "sha256": "7cfa9f842ceab945990509c59abc04732259fbeb955a0f802b01648ab0e17642",
+      "bytes": 32989
+    },
+    "target-failure-freeze-001/sources/web/scripts/scope11-security-sequence.test.mjs": {
+      "sha256": "95f343aa3e0a07bf7180a6426ad9d2a0e4c3dec29f1bc3e19ea809a07c48ef4b",
+      "bytes": 11628
+    },
+    "target-failure-freeze-002/APPROVAL-TEMPLATE.json": {
+      "sha256": "8713682b82c1f81d019204ff23e4b8bc80cbd55627286b1ed3b3e65e3529458d",
+      "bytes": 620
+    },
+    "target-failure-freeze-002/MANIFEST.json": {
+      "sha256": "1bfbc817c26521606bf4826ca148d8b56f806227d53153acfdb2b1b7f4529cf1",
+      "bytes": 589762
+    },
+    "target-failure-freeze-002/sources/contracts/test/research/ScopeSecurityDriverConformance.t.sol": {
+      "sha256": "60a208bf552c85f4b0372231acdbcb6dc76047d523846af9a57e98f1f89e81de",
+      "bytes": 10552
+    },
+    "target-failure-freeze-002/sources/scripts/paper/scope3_security_diagnostics.py": {
+      "sha256": "8f9654c1c080585988054f4bb0852abff35bbdc23790a041fc14b84bc21917a0",
+      "bytes": 3159
+    },
+    "target-failure-freeze-002/sources/scripts/paper/test_scope3_security_diagnostics.py": {
+      "sha256": "e0ce9d6c34e318543c796884fb9e331230346767ad969a606ad204434328a344",
+      "bytes": 1713
+    },
+    "target-failure-freeze-002/sources/web/scripts/scope11-security-driver-fixtures.mjs": {
+      "sha256": "0522fb832e6b6d666e3750283bcad136270b07e812572d2b34bfb96ae696092b",
+      "bytes": 15339
+    },
+    "target-failure-freeze-002/sources/web/scripts/scope11-security-driver.mjs": {
+      "sha256": "f7fdccfec470e177d7accae8e3684167d0869330dbc5e05e2a9b8def9a678378",
+      "bytes": 22092
+    },
+    "target-failure-freeze-002/sources/web/scripts/scope11-security-driver.test.mjs": {
+      "sha256": "64f5cd2567dd051788119b3058af63ed2a034087f54074a9eed71bc07beaa27a",
+      "bytes": 11709
+    },
+    "target-failure-freeze-002/sources/web/scripts/scope11-security-freeze.mjs": {
+      "sha256": "409ed21995b3cb27970ca1ae008bb019a9c3cbc2046bcd5bd0cae462ca3dabff",
+      "bytes": 4463
+    },
+    "target-failure-freeze-002/sources/web/scripts/scope11-security-outcomes.mjs": {
+      "sha256": "cc4ab9c4a9e1aab4a0cb42af5dc969af6d6a3b75ceedaeb44a960b67d58975f2",
+      "bytes": 10542
+    },
+    "target-failure-freeze-002/sources/web/scripts/scope11-security-plan.mjs": {
+      "sha256": "34988a6cd85867202b69faa321927ce0ddf527df1a80603f514c2fd15bc1dec2",
+      "bytes": 5467
+    },
+    "typecheck-validated.log": {
+      "sha256": "dc7a115073f33a811b93636c7535f0c306ef184d37ca5b51ed9bfe40c425b046",
+      "bytes": 58
+    },
+    "verify-package.py": {
+      "sha256": "0128bf7b3a2e5231924a2d3fa01c7517331dd71ff7d0baec80bdc02f307e6ef8",
+      "bytes": 3352
+    }
+  },
+  "seal_id": "d7e8801ab58d0898e297dab25d5fad13ad2c7ba120021b09a65a6914ef4ad277"
+}

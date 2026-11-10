@@ -1,0 +1,5 @@
+{
+  "id": "validation-v1/repeat/block-01/scope11/reject-missing-input-k8/V1.1",
+  "expected_hash": "0x67b27a01e0dbab84c739cfe74aea494f8c3123c78508e29eb97cf33db0560c46",
+  "state": "ENROLLED_BEFORE_PREPARATION_NOT_YET_SUBMITTED"
+}

@@ -1,0 +1,6 @@
+Running as unit: run-p52512-i52513.service; invocation ID: 72c0a20665754eb4b1269fe5a02f443c
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 5.114s
+             CPU time consumed: 1min 16.172s
+                   Memory peak: 487M (swap: 0B)

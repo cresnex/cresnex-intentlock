@@ -1,0 +1,134 @@
+TAP version 13
+# Subtest: pilot is exactly four actions linked to accepted actual conformance with unchanged method
+ok 1 - pilot is exactly four actions linked to accepted actual conformance with unchanged method
+  ---
+  duration_ms: 46.116508
+  type: 'test'
+  ...
+# Subtest: approved pilot reaches only an offline sentinel, never a real chain in tests
+ok 2 - approved pilot reaches only an offline sentinel, never a real chain in tests
+  ---
+  duration_ms: 1878.483439
+  type: 'test'
+  ...
+# Subtest: reject pilot approval missing
+ok 3 - reject pilot approval missing
+  ---
+  duration_ms: 1799.464282
+  type: 'test'
+  ...
+# Subtest: reject pilot approval unapproved
+ok 4 - reject pilot approval unapproved
+  ---
+  duration_ms: 1827.948051
+  type: 'test'
+  ...
+# Subtest: reject pilot approval wrongHash
+ok 5 - reject pilot approval wrongHash
+  ---
+  duration_ms: 1775.822085
+  type: 'test'
+  ...
+# Subtest: reject pilot approval wrongPurpose
+ok 6 - reject pilot approval wrongPurpose
+  ---
+  duration_ms: 1813.61072
+  type: 'test'
+  ...
+# Subtest: reject pilot approval wrongPairs
+ok 7 - reject pilot approval wrongPairs
+  ---
+  duration_ms: 1797.494939
+  type: 'test'
+  ...
+# Subtest: reject pilot approval wrongTrials
+ok 8 - reject pilot approval wrongTrials
+  ---
+  duration_ms: 1841.399691
+  type: 'test'
+  ...
+# Subtest: rehashed modified extraPair cannot expand approved experiment
+ok 9 - rehashed modified extraPair cannot expand approved experiment
+  ---
+  duration_ms: 1813.301195
+  type: 'test'
+  ...
+# Subtest: rehashed modified extraAction cannot expand approved experiment
+ok 10 - rehashed modified extraAction cannot expand approved experiment
+  ---
+  duration_ms: 1799.185088
+  type: 'test'
+  ...
+# Subtest: rehashed modified order cannot expand approved experiment
+ok 11 - rehashed modified order cannot expand approved experiment
+  ---
+  duration_ms: 1817.253865
+  type: 'test'
+  ...
+# Subtest: rehashed modified baseline cannot expand approved experiment
+ok 12 - rehashed modified baseline cannot expand approved experiment
+  ---
+  duration_ms: 1813.398744
+  type: 'test'
+  ...
+# Subtest: rehashed modified publicHost cannot expand approved experiment
+ok 13 - rehashed modified publicHost cannot expand approved experiment
+  ---
+  duration_ms: 1805.35739
+  type: 'test'
+  ...
+# Subtest: rehashed modified fork cannot expand approved experiment
+ok 14 - rehashed modified fork cannot expand approved experiment
+  ---
+  duration_ms: 1862.087002
+  type: 'test'
+  ...
+# Subtest: rehashed modified fee cannot expand approved experiment
+ok 15 - rehashed modified fee cannot expand approved experiment
+  ---
+  duration_ms: 2006.711792
+  type: 'test'
+  ...
+# Subtest: rehashed modified polling cannot expand approved experiment
+ok 16 - rehashed modified polling cannot expand approved experiment
+  ---
+  duration_ms: 1782.847656
+  type: 'test'
+  ...
+# Subtest: rehashed modified source cannot expand approved experiment
+ok 17 - rehashed modified source cannot expand approved experiment
+  ---
+  duration_ms: 1793.243247
+  type: 'test'
+  ...
+# Subtest: rehashed modified parent cannot expand approved experiment
+ok 18 - rehashed modified parent cannot expand approved experiment
+  ---
+  duration_ms: 1796.464124
+  type: 'test'
+  ...
+# Subtest: incomplete, synthetic or modified parent proof cannot activate pilot
+ok 19 - incomplete, synthetic or modified parent proof cannot activate pilot
+  ---
+  duration_ms: 5682.466452
+  type: 'test'
+  ...
+# Subtest: a conformance-only freeze remains unable to run research and pilot freeze cannot run another mode
+ok 20 - a conformance-only freeze remains unable to run research and pilot freeze cannot run another mode
+  ---
+  duration_ms: 5577.421616
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 42351.774095
+(node:10424) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[LOCAL_PATH] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [LOCAL_PATH]
+(Use `node --trace-warnings ...` to show where the warning was created)

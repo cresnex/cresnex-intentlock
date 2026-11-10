@@ -1,0 +1,39 @@
+{
+  "name": "cresnex-intentlock-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:sdk": "node --experimental-strip-types lib/intentV2.test.ts && node --experimental-strip-types lib/v2SignedPackageState.test.ts && node --experimental-strip-types lib/intentV2.security.test.ts && node --experimental-strip-types lib/v2DraftValidation.test.ts",
+    "test:risk": "node --experimental-strip-types --test lib/graphRisk.test.ts",
+    "test:x402": "node --experimental-strip-types --test lib/x402/x402.test.ts lib/x402/live/live.test.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.66.9",
+    "next": "15.5.21",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "viem": "2.55.8",
+    "wagmi": "2.17.5"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.1",
+    "@types/node": "22.13.4",
+    "@types/react": "19.0.8",
+    "@types/react-dom": "19.0.3",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.21",
+    "typescript": "5.7.3"
+  },
+  "overrides": {
+    "axios": "1.18.1",
+    "postcss": "8.5.23",
+    "sharp": "0.35.0",
+    "uuid": "11.1.1",
+    "ws": "8.21.0"
+  }
+}

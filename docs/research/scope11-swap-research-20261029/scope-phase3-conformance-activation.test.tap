@@ -1,0 +1,68 @@
+TAP version 13
+# Subtest: approved conformance crosses authorization gate only to an offline sentinel factory
+ok 1 - approved conformance crosses authorization gate only to an offline sentinel factory
+  ---
+  duration_ms: 1800.589714
+  type: 'test'
+  ...
+# Subtest: reject missing approval before any preparation
+ok 2 - reject missing approval before any preparation
+  ---
+  duration_ms: 1794.057263
+  type: 'test'
+  ...
+# Subtest: reject unapproved approval before any preparation
+ok 3 - reject unapproved approval before any preparation
+  ---
+  duration_ms: 1753.656597
+  type: 'test'
+  ...
+# Subtest: reject hash approval before any preparation
+ok 4 - reject hash approval before any preparation
+  ---
+  duration_ms: 1807.094574
+  type: 'test'
+  ...
+# Subtest: reject purpose approval before any preparation
+ok 5 - reject purpose approval before any preparation
+  ---
+  duration_ms: 1742.870873
+  type: 'test'
+  ...
+# Subtest: reject actions approval before any preparation
+ok 6 - reject actions approval before any preparation
+  ---
+  duration_ms: 1808.798169
+  type: 'test'
+  ...
+# Subtest: reject pairs approval before any preparation
+ok 7 - reject pairs approval before any preparation
+  ---
+  duration_ms: 1764.403761
+  type: 'test'
+  ...
+# Subtest: research remains disabled even with a matching purpose-specific unit approval
+ok 8 - research remains disabled even with a matching purpose-specific unit approval
+  ---
+  duration_ms: 1771.716316
+  type: 'test'
+  ...
+# Subtest: unknown mode, unsupported baseline and altered source-bound configuration fail closed
+ok 9 - unknown mode, unsupported baseline and altered source-bound configuration fail closed
+  ---
+  duration_ms: 3644.063798
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17902.539584
+(node:10376) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[LOCAL_PATH] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [LOCAL_PATH]
+(Use `node --trace-warnings ...` to show where the warning was created)

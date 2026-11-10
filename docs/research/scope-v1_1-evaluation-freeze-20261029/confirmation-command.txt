@@ -1,0 +1,2 @@
+From source-audit/contracts, source ../../toolchain/env.sh, then:
+systemd-run --user --scope --quiet --property=MemoryMax=4G --property=MemorySwapMax=0 forge test --offline --threads 1 --fuzz-seed 0x7fcb5c43c45f4a18702ba9d58eac77cb95c02b4f011406c4143d7483c801f5f8 --out ../docs/research/scope-v1_1-evaluation-freeze-20261029/validation-artifacts --cache-path ../docs/research/scope-v1_1-evaluation-freeze-20261029/validation-cache --json

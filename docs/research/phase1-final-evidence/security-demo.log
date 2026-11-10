@@ -1,0 +1,27 @@
+Missing dependencies found. Installing now...
+Skipping submodule 'lib/forge-std'
+Skipping submodule 'lib/openzeppelin-contracts'
+Updating dependencies in $HOME/Documents/Codex/2026-11-09/referenced-chatgpt-conversation-this-is-an/outputs/intentlock-sdk-phase1/development/contracts/lib
+Skipping submodule 'lib/forge-std'
+Skipping submodule 'lib/openzeppelin-contracts'
+Warning: Your project has missing dependencies that could not be installed.
+No files changed, compilation skipped
+
+Ran 2 tests for test/phase1/Phase1Demo.t.sol:Phase1DemoTest
+[PASS] testPhase1DemoCandidate() (gas: 8800800)
+Logs:
+  DEMO|SCOPE-v1.2|ALLOW|nonce=1|recipient=100000000
+  DEMO|SCOPE-v1.2|BLOCK|invalid-owner-signature|nonce-unused
+  DEMO|SCOPE-v1.2|ROLLBACK|nonce=3|strike=1|balances-and-allowance-restored
+  DEMO|SCOPE-v1.2|QUARANTINE|strikes=3|next-intent-blocked|evidence-retained
+
+[PASS] testPhase1DemoV2() (gas: 1977204)
+Logs:
+  DEMO|V2|ALLOW|nonce=1|recipient=100000000
+  DEMO|V2|BLOCK|invalid-owner-signature|nonce-unused
+  DEMO|V2|ROLLBACK|nonce=3|strike=1|balances-and-allowance-restored
+  DEMO|V2|QUARANTINE|strikes=3|next-intent-blocked|evidence-retained
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 17.81ms (21.76ms CPU time)
+
+Ran 1 test suite in 18.99ms (17.81ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

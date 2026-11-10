@@ -1,0 +1,69 @@
+{
+  "schema": "scope11-two-arm-setup-conformance-v1",
+  "mode": "SETUP_CONFORMANCE_ONLY",
+  "accepted_freeze": "7e4e2f220e32b668b9afbf67cb2b443b15b27ea5cbae311720f35fb8241ae3c5",
+  "arms": [
+    "V2",
+    "V1.1"
+  ],
+  "max_setup_transactions": 14,
+  "max_selected_transactions": 0,
+  "retries": 0,
+  "chain": {
+    "host": "127.0.0.1",
+    "chainId": 31337,
+    "hardfork": "cancun",
+    "fork": null,
+    "genesis_timestamp": 1700000000,
+    "block_gas_limit": "30000000",
+    "genesis_base_fee": "0",
+    "selected_base_fee": "0",
+    "selected_block_number": 8,
+    "selected_timestamp": 1700000100,
+    "steps_tracing": true
+  },
+  "setup_profile": {
+    "schema": "scope11-setup-receipts-v2",
+    "observer": {
+      "schema": "scope-latency-v2-deadline-wait",
+      "method": "serial-direct-receipt-rpc",
+      "poll_interval_ms": 25,
+      "timeout_ms": 10000,
+      "rpc_timeout_ms": 1000,
+      "max_attempts": 401,
+      "schedule": "immediate first query; subsequent query after prior completion + interval",
+      "retry_rpc_errors": false,
+      "max_wakeups_per_wait": 32,
+      "wait_algorithm": "monotonic-not-before-deadline-with-bounded-resleep"
+    },
+    "submission_timeout_ms": 1000,
+    "validation_timeout_ms": 10000,
+    "rpc_timeout_ms": 1000,
+    "resubmit": false,
+    "measurement": "setup diagnostic only; excludes selected-action research latency"
+  },
+  "environment": {
+    "dependencies": {
+      "openzeppelin-contracts": "e4f70216d759d8e6a64144a9e1f7bbeed78e7079",
+      "forge-std": "77041d2ce690e692d6e03cc812b57d1ddaa4d505"
+    },
+    "forge": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist\n",
+    "anvil": "anvil Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist\n",
+    "solc": "solc, the solidity compiler commandline interface\nVersion: 0.8.26+commit.8a97fa7a.Linux.g++\n",
+    "node": "v22.22.2",
+    "viem": "2.55.8",
+    "binaries": {
+      "forge": "4f77da0810de94325734855d0ad58d70640aa8a5b2a837608ddf8c26da34355c",
+      "anvil": "10c1c727d6c1de973aeb160e59875b9a9a23464d6e74149ee8abb30b3500311b",
+      "solc": "d5f23436f443edb85d8e76906d12f0a86ce0490e7663a9e608efeb7a93f149ef",
+      "node": "81925c0995b5c1427b5d538e6a90ca2fdc4daffb786b09af749beaf7369d4e90"
+    }
+  },
+  "sources": {
+    "web/scripts/scope11-setup-conformance.mjs": "64ba38496fae24e694c70e3d0eaaa510aac0c9ef99d61863cae90945025f8bf9",
+    "web/scripts/scope11-setup-conformance.test.mjs": "02871096dfbebf0743be611e59c408bcfbb08de2d192d5a4aed2dc2cd53adabb"
+  },
+  "approval_basis": "User approved deterministic V2 and V1.1 setup conformance only. No selected research transactions; stop on first failure.",
+  "activation_hash": "e7958ab3b08d6b901565fead7d4478bf824d90e6beef116bf9a691d6d5b7ec0f"
+}
+

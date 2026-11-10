@@ -1,0 +1,14 @@
+{
+  "status": "PASS_OFFLINE_ONLY",
+  "protected_existing_files_unchanged": 1015,
+  "original_baseline_files_unchanged": 333,
+  "accepted_pilot_evidence_files_unchanged": 44,
+  "accepted_pilot_hash": "6dd5ce1655e1a608da41dbfc6399a3a7266ea30cbe724666ef8eb5f596f450c6",
+  "refs_unchanged": true,
+  "branch": "research/scope",
+  "new_Anvil_processes": 0,
+  "new_research_transactions": 0,
+  "primary_PEC": null,
+  "primary_NE": null,
+  "calibration_approved": false
+}

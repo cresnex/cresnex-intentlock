@@ -1,0 +1,1520 @@
+{
+  "status": "SOURCE_IDENTIFIABLE_ATTRIBUTION_WITH_EXPLICIT_REMAINDERS",
+  "buildId": "771df028a5d937c7",
+  "buildSha256": "939eaf5c0431802eebbf511cd1fe4a7729d4ac6a2fa93302f84ae268627fe784",
+  "analyzerSha256": "a3d7d548884b70d9fecb11e65596ac8718a151e8ba64de7c46c9e9b47091bdfb",
+  "rawProfileSha256": "36f4c78b62393ae71de5de5021999ad104a9a6e077b42ce875c88fe655a4eb63",
+  "results": [
+    {
+      "key": "PILOT-03/D/MEASURED/1",
+      "transactionGas": "216507",
+      "grossExecutionGas": "187519",
+      "categories": {
+        "externalPolicy": "6855",
+        "internalPolicySource": "120",
+        "nonpolicySource": "9398",
+        "policySupport": "0",
+        "unassigned": "171146"
+      },
+      "PEC": {
+        "attributedPolicyGas": "6975",
+        "attributedPolicyWei": "8505936737550",
+        "attributedPolicyETH": "0.000008505936737550",
+        "separatePolicySupportGas": "0",
+        "completePolicyGas": null,
+        "convention": "Gross exclusive external-validator frame plus uniquely AST-owned internal policy opcodes; refunds remain transaction-level.",
+        "attributionCoverage": 0.08731381886635488,
+        "uncertainty": "Optimizer-generated/shared code is not assigned to policy by proximity. Internal policy helper/support costs can remain unassigned."
+      },
+      "externalValidatorEntries": {
+        "validateShape": 1,
+        "validateCalls": 1
+      },
+      "internalPredicates": {
+        "observedComparisonEvaluations": 18,
+        "observedGuardOrReturnComparisons": 14,
+        "loopControlComparisons": 4,
+        "retainedBoolHelperInvocations": {
+          "byFunction": {
+            "fun_hasAsset_31645": 1
+          },
+          "total": 1,
+          "unit": "Actual entries into compiler-retained bool-returning functions; excludes inlined predicates and generic comparison opcodes."
+        },
+        "definitions": [
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58215",
+            "operator": "==",
+            "range": [
+              2009,
+              52,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "policy.module == IntentTypesV2.PolicyModule.Transfer",
+            "count": 1,
+            "pcs": [
+              217
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58361",
+            "operator": "<",
+            "range": [
+              3275,
+              24,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "loop_control",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.assets.length",
+            "count": 2,
+            "pcs": [
+              270
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58400",
+            "operator": "<",
+            "range": [
+              3496,
+              28,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "loop_control",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.allowances.length",
+            "count": 1,
+            "pcs": [
+              425
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58517",
+            "operator": "!=",
+            "range": [
+              4290,
+              15,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "target != token",
+            "count": 1,
+            "pcs": [
+              769
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58521",
+            "operator": "!=",
+            "range": [
+              4309,
+              29,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "selector != TRANSFER_SELECTOR",
+            "count": 1,
+            "pcs": [
+              758
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62406",
+            "operator": "<",
+            "range": [
+              38008,
+              24,
+              85
+            ],
+            "owner": "_hasAsset",
+            "role": "loop_control",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.assets.length",
+            "count": 1,
+            "pcs": [
+              12754
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62423",
+            "operator": "==",
+            "range": [
+              38150,
+              19,
+              85
+            ],
+            "owner": "_hasAsset",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "item.token == token",
+            "count": 1,
+            "pcs": [
+              12802
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62427",
+            "operator": "<=",
+            "range": [
+              38173,
+              24,
+              85
+            ],
+            "owner": "_hasAsset",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "item.maxSpend <= maximum",
+            "count": 1,
+            "pcs": [
+              12894
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62432",
+            "operator": "==",
+            "range": [
+              38201,
+              27,
+              85
+            ],
+            "owner": "_hasAsset",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "item.recipient == recipient",
+            "count": 1,
+            "pcs": [
+              12879
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60002",
+            "operator": "!=",
+            "range": [
+              16865,
+              17,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "calls.length != 1",
+            "count": 1,
+            "pcs": [
+              12288
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60008",
+            "operator": "!=",
+            "range": [
+              16886,
+              25,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "calls[0].target != target",
+            "count": 1,
+            "pcs": [
+              12726
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60077",
+            "operator": "!=",
+            "range": [
+              17436,
+              15,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "target != token",
+            "count": 1,
+            "pcs": [
+              12546
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60081",
+            "operator": "!=",
+            "range": [
+              17455,
+              29,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "selector != TRANSFER_SELECTOR",
+            "count": 1,
+            "pcs": [
+              12537
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60089",
+            "operator": "!=",
+            "range": [
+              17488,
+              26,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "calls[0].data.length != 68",
+            "count": 1,
+            "pcs": [
+              12510
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62713",
+            "operator": ">=",
+            "range": [
+              40251,
+              16,
+              85
+            ],
+            "owner": "_selector",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "data.length >= 4",
+            "count": 1,
+            "pcs": [
+              12452
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60098",
+            "operator": "!=",
+            "range": [
+              17534,
+              36,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "_selector(calls[0].data) != selector",
+            "count": 1,
+            "pcs": [
+              12474
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60153",
+            "operator": ">",
+            "range": [
+              18017,
+              16,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "amount > maximum",
+            "count": 1,
+            "pcs": [
+              12406
+            ]
+          }
+        ],
+        "unmappedDefinitions": [
+          "src/policies/Phase4PolicyValidator.sol:61947",
+          "src/policies/Phase4PolicyValidator.sol:62019",
+          "src/policies/Phase4PolicyValidator.sol:62252"
+        ],
+        "completePredicateCount": null,
+        "unit": "Executed EQ/LT/GT/SLT/SGT opcode exactly mapped to a unique atomic comparison AST node. This is not a whole-program logical predicate-invocation total."
+      },
+      "sourceStepDiagnostics": {
+        "executeIntent": 93,
+        "_authenticate": 306,
+        "_validatePayrollPayment": 67,
+        "executeIsolated": 40,
+        "hashCalls": 52,
+        "hashExecutionCall": 35,
+        "_boundedCall": 2,
+        "hashPolicy": 221,
+        "_validateOutcomes": 36,
+        "hashIntent": 18,
+        "_selector": 24,
+        "_decodePolicyViolation": 22,
+        "validateShape": 245,
+        "_hasAsset": 91,
+        "validateCalls": 7,
+        "_validateTransfer": 147,
+        "_validateApproval": 18,
+        "_validatePayment": 10,
+        "_validateAdminCall": 2,
+        "_validateDeposit": 5,
+        "_violate": 8
+      }
+    },
+    {
+      "key": "PILOT-01/D/MEASURED/1",
+      "transactionGas": "138876",
+      "grossExecutionGas": "109876",
+      "categories": {
+        "externalPolicy": "6619",
+        "internalPolicySource": "1546",
+        "nonpolicySource": "11980",
+        "policySupport": "1074",
+        "unassigned": "88657"
+      },
+      "PEC": {
+        "attributedPolicyGas": "8165",
+        "attributedPolicyWei": "9736346117660",
+        "attributedPolicyETH": "0.000009736346117660",
+        "separatePolicySupportGas": "1074",
+        "completePolicyGas": null,
+        "convention": "Gross exclusive external-validator frame plus uniquely AST-owned internal policy opcodes; refunds remain transaction-level.",
+        "attributionCoverage": 0.1931176963122065,
+        "uncertainty": "Optimizer-generated/shared code is not assigned to policy by proximity. Internal policy helper/support costs can remain unassigned."
+      },
+      "externalValidatorEntries": {
+        "validateShape": 1,
+        "validateCalls": 1
+      },
+      "internalPredicates": {
+        "observedComparisonEvaluations": 31,
+        "observedGuardOrReturnComparisons": 21,
+        "loopControlComparisons": 7,
+        "retainedBoolHelperInvocations": {
+          "byFunction": {
+            "fun_hasAsset_31645": 1
+          },
+          "total": 1,
+          "unit": "Actual entries into compiler-retained bool-returning functions; excludes inlined predicates and generic comparison opcodes."
+        },
+        "definitions": [
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58215",
+            "operator": "==",
+            "range": [
+              2009,
+              52,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "policy.module == IntentTypesV2.PolicyModule.Transfer",
+            "count": 1,
+            "pcs": [
+              217
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58361",
+            "operator": "<",
+            "range": [
+              3275,
+              24,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "loop_control",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.assets.length",
+            "count": 2,
+            "pcs": [
+              270
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58400",
+            "operator": "<",
+            "range": [
+              3496,
+              28,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "loop_control",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.allowances.length",
+            "count": 1,
+            "pcs": [
+              425
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58517",
+            "operator": "!=",
+            "range": [
+              4290,
+              15,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "target != token",
+            "count": 1,
+            "pcs": [
+              769
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58521",
+            "operator": "!=",
+            "range": [
+              4309,
+              29,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "selector != TRANSFER_SELECTOR",
+            "count": 1,
+            "pcs": [
+              758
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62406",
+            "operator": "<",
+            "range": [
+              38008,
+              24,
+              85
+            ],
+            "owner": "_hasAsset",
+            "role": "loop_control",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.assets.length",
+            "count": 1,
+            "pcs": [
+              12754
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62423",
+            "operator": "==",
+            "range": [
+              38150,
+              19,
+              85
+            ],
+            "owner": "_hasAsset",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "item.token == token",
+            "count": 1,
+            "pcs": [
+              12802
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62427",
+            "operator": "<=",
+            "range": [
+              38173,
+              24,
+              85
+            ],
+            "owner": "_hasAsset",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "item.maxSpend <= maximum",
+            "count": 1,
+            "pcs": [
+              12894
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62432",
+            "operator": "==",
+            "range": [
+              38201,
+              27,
+              85
+            ],
+            "owner": "_hasAsset",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "item.recipient == recipient",
+            "count": 1,
+            "pcs": [
+              12879
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54427",
+            "operator": ">",
+            "range": [
+              38961,
+              26,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "other_boolean",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "nativeBefore > nativeAfter",
+            "count": 1,
+            "pcs": [
+              3192
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54438",
+            "operator": ">",
+            "range": [
+              39034,
+              46,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "nativeSpent > policy.nativeConstraint.maxSpend",
+            "count": 1,
+            "pcs": [
+              3215
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54459",
+            "operator": "<",
+            "range": [
+              39263,
+              53,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "nativeAfter < policy.nativeConstraint.minFinalBalance",
+            "count": 1,
+            "pcs": [
+              3229
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54486",
+            "operator": "<",
+            "range": [
+              39561,
+              24,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "loop_control",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.assets.length",
+            "count": 2,
+            "pcs": [
+              3258
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54530",
+            "operator": ">",
+            "range": [
+              39849,
+              31,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "other_boolean",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "accountBefore[i] > accountAfter",
+            "count": 1,
+            "pcs": [
+              3454
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54549",
+            "operator": ">",
+            "range": [
+              39984,
+              35,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "other_boolean",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "recipientAfter > recipientBefore[i]",
+            "count": 1,
+            "pcs": [
+              3504
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54561",
+            "operator": ">",
+            "range": [
+              40079,
+              18,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "spent > a.maxSpend",
+            "count": 1,
+            "pcs": [
+              3542
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54581",
+            "operator": "<",
+            "range": [
+              40234,
+              23,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "received < a.minReceive",
+            "count": 1,
+            "pcs": [
+              3557
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54601",
+            "operator": "<",
+            "range": [
+              40398,
+              32,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "accountAfter < a.minFinalBalance",
+            "count": 1,
+            "pcs": [
+              3571
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54627",
+            "operator": "<",
+            "range": [
+              40601,
+              28,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "loop_control",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.allowances.length",
+            "count": 1,
+            "pcs": [
+              3983
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54683",
+            "operator": "==",
+            "range": [
+              41036,
+              58,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "policy.module == IntentTypesV2.PolicyModule.YieldRebalance",
+            "count": 1,
+            "pcs": [
+              4266
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54689",
+            "operator": "==",
+            "range": [
+              41114,
+              55,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "policy.module == IntentTypesV2.PolicyModule.NftPurchase",
+            "count": 1,
+            "pcs": [
+              4400
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60002",
+            "operator": "!=",
+            "range": [
+              16865,
+              17,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "calls.length != 1",
+            "count": 1,
+            "pcs": [
+              12288
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60008",
+            "operator": "!=",
+            "range": [
+              16886,
+              25,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "calls[0].target != target",
+            "count": 1,
+            "pcs": [
+              12726
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60077",
+            "operator": "!=",
+            "range": [
+              17436,
+              15,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "target != token",
+            "count": 1,
+            "pcs": [
+              12546
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60081",
+            "operator": "!=",
+            "range": [
+              17455,
+              29,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "selector != TRANSFER_SELECTOR",
+            "count": 1,
+            "pcs": [
+              12537
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60089",
+            "operator": "!=",
+            "range": [
+              17488,
+              26,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "calls[0].data.length != 68",
+            "count": 1,
+            "pcs": [
+              12510
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62713",
+            "operator": ">=",
+            "range": [
+              40251,
+              16,
+              85
+            ],
+            "owner": "_selector",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "data.length >= 4",
+            "count": 1,
+            "pcs": [
+              12452
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60098",
+            "operator": "!=",
+            "range": [
+              17534,
+              36,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "_selector(calls[0].data) != selector",
+            "count": 1,
+            "pcs": [
+              12474
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:60153",
+            "operator": ">",
+            "range": [
+              18017,
+              16,
+              85
+            ],
+            "owner": "_validateTransfer",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "amount > maximum",
+            "count": 1,
+            "pcs": [
+              12406
+            ]
+          }
+        ],
+        "unmappedDefinitions": [
+          "src/policies/Phase4PolicyValidator.sol:61947",
+          "src/policies/Phase4PolicyValidator.sol:62019",
+          "src/policies/Phase4PolicyValidator.sol:62252"
+        ],
+        "completePredicateCount": null,
+        "unit": "Executed EQ/LT/GT/SLT/SGT opcode exactly mapped to a unique atomic comparison AST node. This is not a whole-program logical predicate-invocation total."
+      },
+      "sourceStepDiagnostics": {
+        "executeIntent": 40,
+        "_authenticate": 281,
+        "_validatePayrollPayment": 85,
+        "executeIsolated": 309,
+        "hashCalls": 52,
+        "hashExecutionCall": 35,
+        "_boundedCall": 34,
+        "hashPolicy": 221,
+        "_validateOutcomes": 372,
+        "hashIntent": 15,
+        "_recordSuccessfulPolicy": 20,
+        "validateShape": 245,
+        "_hasAsset": 91,
+        "_validateStatefulPolicy": 20,
+        "validateCalls": 6,
+        "_validateTransfer": 150,
+        "_validateApproval": 18,
+        "_selector": 12
+      }
+    },
+    {
+      "key": "PILOT-01/A/MEASURED/1",
+      "transactionGas": "86553",
+      "grossExecutionGas": "65033",
+      "categories": {
+        "externalPolicy": "0",
+        "internalPolicySource": "0",
+        "nonpolicySource": "0",
+        "policySupport": "0",
+        "unassigned": "65033"
+      },
+      "PEC": {
+        "attributedPolicyGas": null,
+        "attributedPolicyWei": null,
+        "attributedPolicyETH": null,
+        "separatePolicySupportGas": "0",
+        "completePolicyGas": null,
+        "convention": "Gross exclusive external-validator frame plus uniquely AST-owned internal policy opcodes; refunds remain transaction-level.",
+        "attributionCoverage": 0,
+        "uncertainty": "Optimizer-generated/shared code is not assigned to policy by proximity. Internal policy helper/support costs can remain unassigned."
+      },
+      "externalValidatorEntries": {},
+      "internalPredicates": {
+        "observedComparisonEvaluations": null,
+        "observedGuardOrReturnComparisons": null,
+        "loopControlComparisons": null,
+        "retainedBoolHelperInvocations": {
+          "byFunction": {},
+          "total": null,
+          "unit": "Actual entries into compiler-retained bool-returning functions; excludes inlined predicates and generic comparison opcodes."
+        },
+        "definitions": [],
+        "unmappedDefinitions": [],
+        "completePredicateCount": null,
+        "unit": "Executed EQ/LT/GT/SLT/SGT opcode exactly mapped to a unique atomic comparison AST node. This is not a whole-program logical predicate-invocation total."
+      },
+      "sourceStepDiagnostics": {}
+    },
+    {
+      "key": "PILOT-01/C/MEASURED/1",
+      "transactionGas": "87211",
+      "grossExecutionGas": "65491",
+      "categories": {
+        "externalPolicy": "0",
+        "internalPolicySource": "0",
+        "nonpolicySource": "0",
+        "policySupport": "0",
+        "unassigned": "65491"
+      },
+      "PEC": {
+        "attributedPolicyGas": null,
+        "attributedPolicyWei": null,
+        "attributedPolicyETH": null,
+        "separatePolicySupportGas": "0",
+        "completePolicyGas": null,
+        "convention": "Gross exclusive external-validator frame plus uniquely AST-owned internal policy opcodes; refunds remain transaction-level.",
+        "attributionCoverage": 0,
+        "uncertainty": "Optimizer-generated/shared code is not assigned to policy by proximity. Internal policy helper/support costs can remain unassigned."
+      },
+      "externalValidatorEntries": {},
+      "internalPredicates": {
+        "observedComparisonEvaluations": null,
+        "observedGuardOrReturnComparisons": null,
+        "loopControlComparisons": null,
+        "retainedBoolHelperInvocations": {
+          "byFunction": {},
+          "total": null,
+          "unit": "Actual entries into compiler-retained bool-returning functions; excludes inlined predicates and generic comparison opcodes."
+        },
+        "definitions": [],
+        "unmappedDefinitions": [],
+        "completePredicateCount": null,
+        "unit": "Executed EQ/LT/GT/SLT/SGT opcode exactly mapped to a unique atomic comparison AST node. This is not a whole-program logical predicate-invocation total."
+      },
+      "sourceStepDiagnostics": {}
+    },
+    {
+      "key": "PILOT-05/D/MEASURED/1",
+      "transactionGas": "359500",
+      "grossExecutionGas": "325776",
+      "categories": {
+        "externalPolicy": "8432",
+        "internalPolicySource": "2309",
+        "nonpolicySource": "20657",
+        "policySupport": "2148",
+        "unassigned": "292230"
+      },
+      "PEC": {
+        "attributedPolicyGas": "10741",
+        "attributedPolicyWei": "12129919236309",
+        "attributedPolicyETH": "0.000012129919236309",
+        "separatePolicySupportGas": "2148",
+        "completePolicyGas": null,
+        "convention": "Gross exclusive external-validator frame plus uniquely AST-owned internal policy opcodes; refunds remain transaction-level.",
+        "attributionCoverage": 0.10297259466627376,
+        "uncertainty": "Optimizer-generated/shared code is not assigned to policy by proximity. Internal policy helper/support costs can remain unassigned."
+      },
+      "externalValidatorEntries": {
+        "validateShape": 1,
+        "validateCalls": 1
+      },
+      "internalPredicates": {
+        "observedComparisonEvaluations": 33,
+        "observedGuardOrReturnComparisons": 15,
+        "loopControlComparisons": 13,
+        "retainedBoolHelperInvocations": {
+          "byFunction": {
+            "fun_hasToken": 1,
+            "fun_hasAsset": 1
+          },
+          "total": 2,
+          "unit": "Actual entries into compiler-retained bool-returning functions; excludes inlined predicates and generic comparison opcodes."
+        },
+        "definitions": [
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58215",
+            "operator": "==",
+            "range": [
+              2009,
+              52,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "policy.module == IntentTypesV2.PolicyModule.Transfer",
+            "count": 1,
+            "pcs": [
+              217
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58361",
+            "operator": "<",
+            "range": [
+              3275,
+              24,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "loop_control",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.assets.length",
+            "count": 3,
+            "pcs": [
+              270
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58400",
+            "operator": "<",
+            "range": [
+              3496,
+              28,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "loop_control",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.allowances.length",
+            "count": 2,
+            "pcs": [
+              425
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:58590",
+            "operator": "==",
+            "range": [
+              4822,
+              15,
+              85
+            ],
+            "owner": "validateShape",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "input == output",
+            "count": 1,
+            "pcs": [
+              947
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62464",
+            "operator": "<",
+            "range": [
+              38482,
+              24,
+              85
+            ],
+            "owner": "_hasToken",
+            "role": "loop_control",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.assets.length",
+            "count": 1,
+            "pcs": [
+              13561
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62474",
+            "operator": "==",
+            "range": [
+              38531,
+              31,
+              85
+            ],
+            "owner": "_hasToken",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "policy.assets[i].token == token",
+            "count": 1,
+            "pcs": [
+              13597
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62406",
+            "operator": "<",
+            "range": [
+              38008,
+              24,
+              85
+            ],
+            "owner": "_hasAsset",
+            "role": "loop_control",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.assets.length",
+            "count": 2,
+            "pcs": [
+              12932
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62423",
+            "operator": "==",
+            "range": [
+              38150,
+              19,
+              85
+            ],
+            "owner": "_hasAsset",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "item.token == token",
+            "count": 2,
+            "pcs": [
+              12974
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:62432",
+            "operator": "==",
+            "range": [
+              38201,
+              27,
+              85
+            ],
+            "owner": "_hasAsset",
+            "role": "policy_guard",
+            "policy": false,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "item.recipient == recipient",
+            "count": 1,
+            "pcs": [
+              13050
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54427",
+            "operator": ">",
+            "range": [
+              38961,
+              26,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "other_boolean",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "nativeBefore > nativeAfter",
+            "count": 1,
+            "pcs": [
+              3192
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54438",
+            "operator": ">",
+            "range": [
+              39034,
+              46,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "nativeSpent > policy.nativeConstraint.maxSpend",
+            "count": 1,
+            "pcs": [
+              3215
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54459",
+            "operator": "<",
+            "range": [
+              39263,
+              53,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "nativeAfter < policy.nativeConstraint.minFinalBalance",
+            "count": 1,
+            "pcs": [
+              3229
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54486",
+            "operator": "<",
+            "range": [
+              39561,
+              24,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "loop_control",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < policy.assets.length",
+            "count": 2,
+            "pcs": [
+              3258
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54530",
+            "operator": ">",
+            "range": [
+              39849,
+              31,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "other_boolean",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "accountBefore[i] > accountAfter",
+            "count": 2,
+            "pcs": [
+              3454
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54549",
+            "operator": ">",
+            "range": [
+              39984,
+              35,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "other_boolean",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "recipientAfter > recipientBefore[i]",
+            "count": 2,
+            "pcs": [
+              3504
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54561",
+            "operator": ">",
+            "range": [
+              40079,
+              18,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "spent > a.maxSpend",
+            "count": 2,
+            "pcs": [
+              3542
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54581",
+            "operator": "<",
+            "range": [
+              40234,
+              23,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "received < a.minReceive",
+            "count": 2,
+            "pcs": [
+              3557
+            ]
+          },
+          {
+            "id": "src/CresnexIntentLockAccountV2.sol:54601",
+            "operator": "<",
+            "range": [
+              40398,
+              32,
+              63
+            ],
+            "owner": "_validateOutcomes",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "accountAfter < a.minFinalBalance",
+            "count": 1,
+            "pcs": [
+              3571
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:59624",
+            "operator": "<",
+            "range": [
+              13132,
+              16,
+              85
+            ],
+            "owner": "validateCalls",
+            "role": "loop_control",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "i < calls.length",
+            "count": 3,
+            "pcs": [
+              3640
+            ]
+          },
+          {
+            "id": "src/policies/Phase4PolicyValidator.sol:59633",
+            "operator": "==",
+            "range": [
+              13177,
+              25,
+              85
+            ],
+            "owner": "validateCalls",
+            "role": "policy_guard",
+            "policy": true,
+            "unit": "source-identified comparison opcode evaluation",
+            "snippet": "calls[i].target == router",
+            "count": 2,
+            "pcs": [
+              3720
+            ]
+          }
+        ],
+        "unmappedDefinitions": [
+          "src/policies/Phase4PolicyValidator.sol:61947",
+          "src/policies/Phase4PolicyValidator.sol:62019",
+          "src/policies/Phase4PolicyValidator.sol:62252"
+        ],
+        "completePredicateCount": null,
+        "unit": "Executed EQ/LT/GT/SLT/SGT opcode exactly mapped to a unique atomic comparison AST node. This is not a whole-program logical predicate-invocation total."
+      },
+      "sourceStepDiagnostics": {
+        "executeIntent": 93,
+        "_authenticate": 360,
+        "_validatePayrollPayment": 127,
+        "executeIsolated": 511,
+        "hashCalls": 79,
+        "hashExecutionCall": 70,
+        "_boundedCall": 67,
+        "hashPolicy": 357,
+        "_validateOutcomes": 526,
+        "hashIntent": 18,
+        "_selector": 12,
+        "_decodePolicyViolation": 22,
+        "validateShape": 392,
+        "_hasToken": 37,
+        "_hasAsset": 137,
+        "_validateStatefulPolicy": 20,
+        "_violate": 3,
+        "validateCalls": 64
+      }
+    },
+    {
+      "key": "PILOT-01/B/MEASURED/1",
+      "transactionGas": "86097",
+      "grossExecutionGas": "65009",
+      "categories": {
+        "externalPolicy": "0",
+        "internalPolicySource": "0",
+        "nonpolicySource": "0",
+        "policySupport": "0",
+        "unassigned": "65009"
+      },
+      "PEC": {
+        "attributedPolicyGas": null,
+        "attributedPolicyWei": null,
+        "attributedPolicyETH": null,
+        "separatePolicySupportGas": "0",
+        "completePolicyGas": null,
+        "convention": "Gross exclusive external-validator frame plus uniquely AST-owned internal policy opcodes; refunds remain transaction-level.",
+        "attributionCoverage": 0,
+        "uncertainty": "Optimizer-generated/shared code is not assigned to policy by proximity. Internal policy helper/support costs can remain unassigned."
+      },
+      "externalValidatorEntries": {},
+      "internalPredicates": {
+        "observedComparisonEvaluations": null,
+        "observedGuardOrReturnComparisons": null,
+        "loopControlComparisons": null,
+        "retainedBoolHelperInvocations": {
+          "byFunction": {},
+          "total": null,
+          "unit": "Actual entries into compiler-retained bool-returning functions; excludes inlined predicates and generic comparison opcodes."
+        },
+        "definitions": [],
+        "unmappedDefinitions": [],
+        "completePredicateCount": null,
+        "unit": "Executed EQ/LT/GT/SLT/SGT opcode exactly mapped to a unique atomic comparison AST node. This is not a whole-program logical predicate-invocation total."
+      },
+      "sourceStepDiagnostics": {}
+    }
+  ],
+  "limitations": [
+    "No new measurements; replay of saved smoke traces only.",
+    "Codegen/shared helpers and short-circuit/optimized predicates prevent certified complete totals; remaining nulls are intentional."
+  ]
+}

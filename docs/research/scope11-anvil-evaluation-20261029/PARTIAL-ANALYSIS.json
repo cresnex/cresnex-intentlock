@@ -1,0 +1,145 @@
+{
+  "status": "STOPPED_NO_RETRY",
+  "candidate": "9cf8cdbfe0389bcd26dd596f4acd1393c444a81f0eb30a93afe3503a8b5b1bc8",
+  "experiment_freeze": "985a29f4231c340ddcd4fe2d0cb541b4ac6d382882014dd178f0eebd87f045d7",
+  "counts": {
+    "successful_setup_receipts": 7,
+    "setup_submitted_incompletely_observed": 1,
+    "selected_submitted": 1,
+    "selected_receipt_success": 1,
+    "selected_not_submitted": 5,
+    "retries": 0,
+    "paired_comparisons_complete": 0
+  },
+  "first_selected": {
+    "id": "scope11/swap-k2-early/V2",
+    "hash": "0x9b9494a73e5129bb0c534dcc76c6d425b8084d6434047ff94717a11973e839e3",
+    "metrics": {
+      "actual_receipt_gas": 222366,
+      "effective_gas_price_wei": 2000000000,
+      "paid_fee_wei": 444732000000000,
+      "calldata_bytes": 2180,
+      "cancun_intrinsic_transaction_gas": 36584,
+      "historical_Foundry_account_call_gas": 198482,
+      "receipt_minus_historical_call_gas": 23884,
+      "unexplained_reconciliation_residual_if_subtract_intrinsic": -12700,
+      "reconciliation_certified": false,
+      "V11_receipt_gas": null,
+      "paired_delta_gas": null,
+      "paired_delta_percent": null,
+      "complete_PEC": null,
+      "whole_program_NE": null,
+      "precise_mining_latency": null
+    },
+    "latency": {
+      "summary": {
+        "schema": "scope-latency-summary-v1",
+        "submission_ns": "4999873",
+        "receipt_observation_ns": "34142469",
+        "broadcast_to_receipt_ns": "39142342",
+        "total_processing_ns": "252912009",
+        "preparation_ns": "59032325",
+        "signing_ns": "656007",
+        "post_state_validation_ns": "149914840",
+        "mining_latency_ns": null,
+        "submission_ms": 4.999873,
+        "receipt_observation_ms": 34.142469,
+        "total_processing_ms": 252.912009,
+        "availability_bracket": {
+          "last_absent_query_start_ns": "7979484686986",
+          "first_present_response_end_ns": "7979518678396",
+          "interpretation": "RPC receipt availability only; not exact mining/inclusion time"
+        }
+      },
+      "phases": {
+        "preparation_start": "7979420503085",
+        "signing_start": "7979472725956",
+        "signing_end": "7979473381963",
+        "preparation_end": "7979479535410",
+        "broadcast_start": "7979479543448",
+        "broadcast_response": "7979484543321",
+        "receipt_observed": "7979518685790",
+        "fee_validation_start": "7979518709979",
+        "fee_validation_end": "7979523492212",
+        "post_state_validation_start": "7979523500254",
+        "post_state_validation_end": "7979673415094"
+      },
+      "polls": [
+        {
+          "start_ns": "7979484686986",
+          "end_ns": "7979485608193",
+          "available": false,
+          "error": null,
+          "elapsed_ns": "921207",
+          "rpc_budget_ms": 1000,
+          "transaction_hash": "0x9b9494a73e5129bb0c534dcc76c6d425b8084d6434047ff94717a11973e839e3",
+          "overall_deadline_ns": "7989484543321"
+        },
+        {
+          "start_ns": "7979510966010",
+          "end_ns": "7979518678396",
+          "available": true,
+          "error": null,
+          "elapsed_ns": "7712386",
+          "rpc_budget_ms": 1000,
+          "transaction_hash": "0x9b9494a73e5129bb0c534dcc76c6d425b8084d6434047ff94717a11973e839e3",
+          "overall_deadline_ns": "7989484543321"
+        }
+      ],
+      "waits": [
+        {
+          "start_ns": "7979485608193",
+          "entered_ns": "7979485784610",
+          "end_ns": "7979510951179",
+          "deadline_ns": "7979510608193",
+          "overall_deadline_ns": "7989484543321",
+          "requested_ms": 25,
+          "requested_duration_ns": "25000000",
+          "elapsed_ns": "25342986",
+          "wakeups": [
+            {
+              "start_ns": "7979485784610",
+              "end_ns": "7979510951179",
+              "requested_ms": 25,
+              "elapsed_ns": "25166569",
+              "error": null
+            }
+          ],
+          "status": "SATISFIED",
+          "error": null,
+          "transaction_hash": "0x9b9494a73e5129bb0c534dcc76c6d425b8084d6434047ff94717a11973e839e3"
+        }
+      ],
+      "query_gap_ns": [
+        25357817
+      ],
+      "persistence": {
+        "status": "PASS",
+        "buffered_entries": 330,
+        "flushed_entries": 330,
+        "after_timing": true
+      }
+    },
+    "expected_outcome_verified": true,
+    "cross_arm_economic_equivalence": null,
+    "reset_verified": true
+  },
+  "incomplete_setup": {
+    "id": "scope11/swap-k2-early/V1.1",
+    "hash": "0xd1420f93e65cc4c05a0afc0c2f63c2e8039d4c75e0b7b837a679058799795850",
+    "owner_nonce": 0,
+    "classification": "SETUP_SUBMITTED_BUT_INCOMPLETELY_OBSERVED",
+    "receipt": null,
+    "cause": "single immediate setup receipt lookup returned null; mining versus receipt-visibility cause not observed",
+    "selected_action_submitted": false
+  },
+  "preservation": {
+    "checked_files": 1914,
+    "changed_files": [],
+    "git_refs_unchanged": true
+  },
+  "limitations": [
+    "Raw per-action economic_equivalence=true verifies expected fixture effects only; no matched V1.1 action exists, so cross-arm equivalence is N/A.",
+    "No gas comparison, ARR/LCR/RC population, PEC/NE certification or performance significance is supported."
+  ]
+}

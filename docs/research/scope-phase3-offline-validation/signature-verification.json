@@ -1,0 +1,8 @@
+{
+  "origin": "OFFLINE_SIGNATURE_AND_ABI_VALIDATION_ONLY",
+  "verified_cases": 6300,
+  "workload_hash": "c2c4f11c570e89050c86a74c377eb35ce6bf232533563acb3cb29c031bc92d97",
+  "binding_content_hash": "3324de1ea19e1840d99ec11e7d0a72ee19ac840f04d447c6bda875f492b6a59f",
+  "deployments": 0,
+  "transactions_submitted": 0
+}

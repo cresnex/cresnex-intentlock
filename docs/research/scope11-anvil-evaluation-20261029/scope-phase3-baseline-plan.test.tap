@@ -1,0 +1,86 @@
+TAP version 13
+# Subtest: deterministic complete offline plan has explicit N/A denominators
+ok 1 - deterministic complete offline plan has explicit N/A denominators
+  ---
+  duration_ms: 518.688081
+  type: 'test'
+  ...
+# Subtest: all supported ABI/signature bindings verify with zero submissions
+ok 2 - all supported ABI/signature bindings verify with zero submissions
+  ---
+  duration_ms: 466.514256
+  type: 'test'
+  ...
+# Subtest: same inner transfer bytes across A/B/C/D; outer signed calls intentionally differ
+ok 3 - same inner transfer bytes across A/B/C/D; outer signed calls intentionally differ
+  ---
+  duration_ms: 0.257786
+  type: 'test'
+  ...
+# Subtest: nonce/block setup alignment is explicit and unsupported security state is not fabricated
+ok 4 - nonce/block setup alignment is explicit and unsupported security state is not fabricated
+  ---
+  duration_ms: 0.143948
+  type: 'test'
+  ...
+# Subtest: paired order is balanced and generated nonces are distinct except intentional replay
+ok 5 - paired order is balanced and generated nonces are distinct except intentional replay
+  ---
+  duration_ms: 0.832424
+  type: 'test'
+  ...
+# Subtest: non-equivalent precondition and ordinary-failure comparisons remain N/A
+ok 6 - non-equivalent precondition and ordinary-failure comparisons remain N/A
+  ---
+  duration_ms: 0.099548
+  type: 'test'
+  ...
+# Subtest: replay uses identical packet and signature, with next-block timing
+ok 7 - replay uses identical packet and signature, with next-block timing
+  ---
+  duration_ms: 0.12958
+  type: 'test'
+  ...
+# Subtest: postcondition binding really signs the failing minimum-output condition
+ok 8 - postcondition binding really signs the failing minimum-output condition
+  ---
+  duration_ms: 3.00961
+  type: 'test'
+  ...
+# Subtest: plan, eligibility and compiler-pin tampering fail closed
+ok 9 - plan, eligibility and compiler-pin tampering fail closed
+  ---
+  duration_ms: 176.213074
+  type: 'test'
+  ...
+# Subtest: re-signed-looking altered nonce cannot pass independent binding verification
+ok 10 - re-signed-looking altered nonce cannot pass independent binding verification
+  ---
+  duration_ms: 135.709582
+  type: 'test'
+  ...
+# Subtest: bad signatures are real recoverable wrong-owner signatures; specified error bytes are ABI-derived
+ok 11 - bad signatures are real recoverable wrong-owner signatures; specified error bytes are ABI-derived
+  ---
+  duration_ms: 448.341359
+  type: 'test'
+  ...
+# Subtest: unsupported context counts cannot expand the preparation into a benchmark schedule
+ok 12 - unsupported context counts cannot expand the preparation into a benchmark schedule
+  ---
+  duration_ms: 0.24453
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1758.515909
+(node:31) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[LOCAL_PATH] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [LOCAL_PATH]
+(Use `node --trace-warnings ...` to show where the warning was created)

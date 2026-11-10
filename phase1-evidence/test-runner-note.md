@@ -1,0 +1,1 @@
+The embedded node:test run({isolation:"none"}) stream timed out in the persistent JavaScript tool. No test result was inferred. The same reusable assertion cases are now invoked sequentially in-process; npm test retains a standard node:test wrapper for a standalone Node installation. No transport/RPC test uses a real wallet or network.

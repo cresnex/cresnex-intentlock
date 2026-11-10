@@ -1,0 +1,10 @@
+Running as unit: run-p37915-i37916.service; invocation ID: e13c522b0dd648cc85741889a065f913
+(node:38679) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[LOCAL_PATH] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [LOCAL_PATH]
+(Use `node --trace-warnings ...` to show where the warning was created)
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 18.535s
+             CPU time consumed: 22.956s
+                   Memory peak: 421.9M (swap: 0B)

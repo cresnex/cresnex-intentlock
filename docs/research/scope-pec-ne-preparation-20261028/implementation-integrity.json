@@ -1,0 +1,9 @@
+{
+  "new_source_files": {
+    "web/scripts/scope-pec-ne-offline.mjs": "712727a3b225931cdf2425bb4355060c1b60d471aa150f305cec671fd3b45cfb",
+    "web/scripts/scope-pec-ne-fixtures.mjs": "638c5bd898f39529117fef537c7b03ccb947fe95fb220a8c6cdbdd51423d1f48",
+    "web/scripts/scope-pec-ne-offline.test.mjs": "a538eede7697556554da9fe922a4b4722f9a3a415d70406c74fc08a1c6612f1b"
+  },
+  "existing_source_edits": [],
+  "proposal_hash": "a5e103bf53e5dd94ff3c6bdb3fa85b523f58f4520c4824570a4b108fb6919ac1"
+}

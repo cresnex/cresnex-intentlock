@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="760" height="280" preserveAspectRatio="xMinYMin meet" viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="760" height="280"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-280)" style="clip-path: url(#clip)">
+		<g transform="">
+			<path d="M 65,73.421053 L 730,73.421053 Z" style="stroke: rgb(84%,87%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="43.995" y="70.42105263157895" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,140) scale(1,-1)">-50</text>
+			<path d="M 65,115.526316 L 730,115.526316 Z" style="stroke: rgb(84%,87%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="51.996" y="112.52631578947368" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,225) scale(1,-1)">0</text>
+			<path d="M 65,157.631579 L 730,157.631579 Z" style="stroke: rgb(84%,87%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="46.992" y="154.63157894736844" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,309) scale(1,-1)">50</text>
+			<path d="M 65,199.736842 L 730,199.736842 Z" style="stroke: rgb(84%,87%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="41.988" y="196.73684210526315" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,393) scale(1,-1)">100</text>
+			<rect x="93" y="115.52631578947368" width="50" height="96.48835536842095" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,29%,27%); fill-rule: evenodd;"/>
+			<text x="95.768" y="42" style="font-family: Helvetica; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,84) scale(1,-1)">B1 reject AB</text>
+			<text x="104.113" y="217.01467115789464" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,434) scale(1,-1)">+114.6</text>
+			<rect x="203" y="115.52631578947368" width="50" height="30.27802610526315" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,29%,27%); fill-rule: evenodd;"/>
+			<text x="211.324" y="42" style="font-family: Helvetica; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,84) scale(1,-1)">B1 k2 AB</text>
+			<text x="216.615" y="150.80434189473684" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,301) scale(1,-1)">+36.0</text>
+			<rect x="313" y="115.52631578947368" width="50" height="95.77620799999998" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,29%,27%); fill-rule: evenodd;"/>
+			<text x="321.324" y="42" style="font-family: Helvetica; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,84) scale(1,-1)">B1 k8 BA</text>
+			<text x="324.113" y="216.30252378947367" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,432) scale(1,-1)">+113.7</text>
+			<rect x="423" y="115.52631578947368" width="50" height="45.968280421052626" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,29%,27%); fill-rule: evenodd;"/>
+			<text x="429.1" y="42" style="font-family: Helvetica; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,84) scale(1,-1)">B11 k2 BA</text>
+			<text x="436.615" y="166.4945962105263" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,332) scale(1,-1)">+54.6</text>
+			<rect x="533" y="94.63591494736839" width="50" height="20.890400842105294" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,52%,41%); fill-rule: evenodd;"/>
+			<text x="539.1" y="42" style="font-family: Helvetica; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,84) scale(1,-1)">B11 k8 AB</text>
+			<text x="547.7445" y="82.63591494736839" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,165) scale(1,-1)">-24.8</text>
+			<rect x="643" y="77.0656934736842" width="50" height="38.46062231578948" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,52%,41%); fill-rule: evenodd;"/>
+			<text x="643.544" y="42" style="font-family: Helvetica; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,84) scale(1,-1)">B11 reject BA</text>
+			<text x="657.7445" y="65.0656934736842" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,130) scale(1,-1)">-45.7</text>
+			<text x="215.641" y="260" style="font-family: Helvetica; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,520) scale(1,-1)">All validation pairs: positive values are slower for SCOPE</text>
+			<text x="264.7695" y="17" style="font-family: Helvetica; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,34) scale(1,-1)">SCOPE minus V2 total processing latency (ms)</text>
+		</g>
+	</g>
+</svg>

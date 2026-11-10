@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "freeze_id": "9cf8cdbfe0389bcd26dd596f4acd1393c444a81f0eb30a93afe3503a8b5b1bc8",
+  "files_verified": 167,
+  "workspace_source_bindings_verified": 131,
+  "read_only_guard_verified": true,
+  "execution_authorized": false
+}

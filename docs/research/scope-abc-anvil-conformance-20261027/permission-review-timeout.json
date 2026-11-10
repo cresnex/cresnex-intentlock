@@ -1,0 +1,6 @@
+{
+  "action": "initial ABC local conformance command",
+  "result": "automatic permission review did not finish before deadline",
+  "process_started": false,
+  "resolution": "retried once as permitted; approved command ran successfully; no contract trial was replaced"
+}

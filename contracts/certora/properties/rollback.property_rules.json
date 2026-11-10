@@ -1,0 +1,10 @@
+{
+  "title": "Rollback of unauthorized asset transfers",
+  "rules": [
+    "returnedFailureRollsBackAssetState",
+    "successfulExecutionRespectsAssetBounds"
+  ],
+  "reachability": [
+    "containedFailureIsReachable"
+  ]
+}

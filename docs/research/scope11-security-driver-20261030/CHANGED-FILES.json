@@ -1,0 +1,15 @@
+{
+  "new_source_test_files": [
+    "contracts/test/research/ScopeSecurityDriverConformance.t.sol",
+    "web/scripts/scope11-security-plan.mjs",
+    "web/scripts/scope11-security-freeze.mjs",
+    "web/scripts/scope11-security-outcomes.mjs",
+    "web/scripts/scope11-security-driver.mjs",
+    "web/scripts/scope11-security-driver-fixtures.mjs",
+    "web/scripts/scope11-security-driver.test.mjs",
+    "scripts/paper/scope3_security_diagnostics.py",
+    "scripts/paper/test_scope3_security_diagnostics.py"
+  ],
+  "modified_preexisting_files": [],
+  "new_package": "docs/research/scope11-security-driver-20261030"
+}

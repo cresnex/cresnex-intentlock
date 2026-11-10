@@ -1,0 +1,23 @@
+{
+  "files": [
+    "research/scope-v1_1/CresnexIntentLockAccountScopeV11.sol:CresnexIntentLockAccountScopeV11",
+    "research/scope-v1_1/ScopeV11PolicyValidator.sol:ScopeV11PolicyValidator",
+    "src/IntentTypesV2.sol:IntentTypesV2",
+    "certora/harnesses/FormalTokens.sol:FormalInputToken",
+    "certora/harnesses/FormalTokens.sol:FormalOutputToken",
+    "src/mocks/MockDexRouter.sol:MockDexRouter"
+  ],
+  "verify": "CresnexIntentLockAccountScopeV11:certora/specs/quarantine.spec",
+  "solc": "solc8.26",
+  "solc_optimize": "200",
+  "solc_via_ir": true,
+  "packages": [
+    "@openzeppelin/contracts=lib/openzeppelin-contracts/contracts"
+  ],
+  "link": [
+    "CresnexIntentLockAccountScopeV11:phase4Validator=ScopeV11PolicyValidator"
+  ],
+  "rule_sanity": "basic",
+  "wait_for_results": "all",
+  "msg": "IntentLock SCOPE-v1.1 quarantine; draft pending autosetup and typecheck"
+}

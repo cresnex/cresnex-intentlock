@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "freeze_id": "2702f54bb455702d3784b5771d263e6b6d6d9224531689530ea620aa84944ad7",
+  "sequences": [
+    "auth/V2",
+    "auth/V1.1",
+    "containment/V2",
+    "containment/V1.1"
+  ],
+  "actions": [
+    "V2/auth/bad-owner-signature",
+    "V1.1/auth/bad-owner-signature",
+    "V2/containment/1-overspend",
+    "V2/containment/2-wrong-recipient",
+    "V2/containment/3-insufficient-output",
+    "V2/containment/4-quarantined-legitimate-denied",
+    "V1.1/containment/1-overspend",
+    "V1.1/containment/2-wrong-recipient",
+    "V1.1/containment/3-insufficient-output",
+    "V1.1/containment/4-quarantined-legitimate-denied"
+  ],
+  "selected": 10,
+  "setup": 28,
+  "source_changes": false,
+  "successor_required": false
+}

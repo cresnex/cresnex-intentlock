@@ -1,0 +1,67 @@
+name: SDK internal release candidate checks
+# Prepared only. No push/PR trigger and no publication step.
+on:
+  workflow_dispatch:
+    inputs:
+      allow_registry_access:
+        description: Explicitly authorize dependency downloads and advisory audit
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdk
+    steps:
+      - name: Require explicit registry permission
+        working-directory: .
+        env:
+          ALLOW_REGISTRY: ${{ inputs.allow_registry_access }}
+        run: test "$ALLOW_REGISTRY" = true
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.22.1
+          cache: npm
+          cache-dependency-path: sdk/package-lock.json
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Pin npm CLI
+        run: npm install --global npm@10.9.2 --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Install exact dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - run: npm run check:lock
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:exports
+      - run: npm run check:secrets
+      - name: Dependency advisory gate
+        run: npm audit --audit-level=high --registry=https://registry.npmjs.org
+      - name: Validate npm package contents
+        run: |
+          npm pack --dry-run --ignore-scripts --json > pack-dryrun.json
+          node tools/validate-pack.mjs pack-dryrun.json
+      - name: Local Anvil integration
+        env:
+          INTENTLOCK_EVIDENCE_DIR: release-evidence/anvil-ci
+        run: npm run test:anvil
+      - name: Local packed consumer
+        run: bash tools/test-consumer.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sdk-rc-evidence
+          path: |
+            sdk/release-evidence/*.log
+            sdk/release-evidence/*.json
+            sdk/release-evidence/anvil/*.json
+            sdk/pack-dryrun.json
+          retention-days: 14

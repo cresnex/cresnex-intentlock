@@ -1,0 +1,18 @@
+{
+  "chainId": 84532,
+  "consumer": null,
+  "v3": null,
+  "validator": null,
+  "forwarder": "0xF8344CFd5c43616a4366C34E3EEE75af79a74482",
+  "workflowId": null,
+  "workflowOwner": null,
+  "workflowHash": null,
+  "graphEndpoint": "https://api.studio.thegraph.com/query/<SUBGRAPH_ID>/<SUBGRAPH_SLUG>/<VERSION>",
+  "deployBlock": null,
+  "consumerDeployTx": null,
+  "v3DeployTx": null,
+  "gateConfigTx": null,
+  "workflowConfigTx": null,
+  "firstReportTx": null,
+  "firstV3ExecutionTx": null
+}

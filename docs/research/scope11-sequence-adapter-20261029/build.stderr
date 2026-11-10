@@ -1,0 +1,13 @@
+Running as unit: run-p27215-i27216.service
+uncaughtException [Error: spawn [LOCAL_PATH] EAGAIN] {
+  errno: -11,
+  code: 'EAGAIN',
+  syscall: 'spawn [LOCAL_PATH]',
+  path: '[LOCAL_PATH]',
+  spawnargs: [Array]
+}
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 33.786s
+             CPU time consumed: 33.434s
+                   Memory peak: 1.9G (swap: 0B)

@@ -1,0 +1,884 @@
+diff --git a/contracts/test/research/ScopeSecurityDriverConformance.t.sol b/contracts/test/research/ScopeSecurityDriverConformance.t.sol
+--- /dev/null
++++ b/contracts/test/research/ScopeSecurityDriverConformance.t.sol
+@@ -0,0 +1,233 @@
++// SPDX-License-Identifier: MIT
++pragma solidity 0.8.26;
++
++import {Test} from "forge-std/Test.sol";
++import {Vm} from "forge-std/Vm.sol";
++import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
++import {CresnexIntentLockAccountV2} from "../../src/CresnexIntentLockAccountV2.sol";
++import {CresnexIntentLockAccountScopeV11} from "../../research/scope-v1_1/CresnexIntentLockAccountScopeV11.sol";
++import {ICresnexIntentLockV2} from "../../src/interfaces/ICresnexIntentLockV2.sol";
++import {IntentTypesV2} from "../../src/IntentTypesV2.sol";
++import {MockERC20} from "../../src/mocks/MockERC20.sol";
++import {MockDexRouter} from "../../src/mocks/MockDexRouter.sol";
++
++/// @notice Offline EVM calibration of driver bindings; no Anvil, RPC or gas measurements.
++contract ScopeSecurityDriverConformanceTest is Test {
++    uint256 private constant KEY = 0xA11CE;
++    address private constant AGENT = address(0xB0B);
++    address private constant RECIPIENT = address(0xCAFE);
++    CresnexIntentLockAccountV2 private account;
++    MockERC20 private input;
++    MockERC20 private output;
++    MockERC20 private filler;
++    MockDexRouter private router;
++
++    function prepare(bool scope) private {
++        vm.warp(1_700_000_100);
++        account = scope
++            ? CresnexIntentLockAccountV2(payable(address(new CresnexIntentLockAccountScopeV11(vm.addr(KEY)))))
++            : new CresnexIntentLockAccountV2(vm.addr(KEY));
++        input = new MockERC20("Input", "IN", 6);
++        output = new MockERC20("Output", "OUT", 18);
++        filler = new MockERC20("Filler", "FILL", 18);
++        router = new MockDexRouter();
++        input.mint(address(account), 1_000_000e6);
++        vm.prank(vm.addr(KEY));
++        account.registerAgent(AGENT);
++    }
++
++    function packet(uint256 nonce, MockDexRouter.Behavior behavior, uint256 approval)
++        private
++        view
++        returns (
++            IntentTypesV2.IntentManifest memory m,
++            IntentTypesV2.ExecutionCall[] memory calls,
++            IntentTypesV2.Policy memory p
++        )
++    {
++        p.module = IntentTypesV2.PolicyModule.Swap;
++        p.assets = new IntentTypesV2.AssetConstraint[](8);
++        for (uint256 i; i < 6; ++i) {
++            p.assets[i] = IntentTypesV2.AssetConstraint(address(filler), 0, RECIPIENT, 0, 0);
++        }
++        p.assets[6] = IntentTypesV2.AssetConstraint(address(input), 100e6, address(account), 0, 0);
++        p.assets[7] = IntentTypesV2.AssetConstraint(address(output), 0, RECIPIENT, 2 ether, 0);
++        p.allowances = new IntentTypesV2.AllowanceConstraint[](1);
++        p.allowances[0] = IntentTypesV2.AllowanceConstraint(address(input), address(router), 0);
++        p.moduleData = abi.encode(address(router), address(input), address(output), RECIPIENT);
++        calls = new IntentTypesV2.ExecutionCall[](2);
++        calls[0] = IntentTypesV2.ExecutionCall(
++            address(input), 0, abi.encodeCall(IERC20.approve, (address(router), approval)), IntentTypesV2.Operation.Call
++        );
++        calls[1] = IntentTypesV2.ExecutionCall(
++            address(router),
++            0,
++            abi.encodeCall(MockDexRouter.swap, (address(input), address(output), 100e6, 2 ether, RECIPIENT, behavior)),
++            IntentTypesV2.Operation.Call
++        );
++        m = IntentTypesV2.IntentManifest(
++            2,
++            address(account),
++            vm.addr(KEY),
++            AGENT,
++            block.chainid,
++            account.hashCalls(calls),
++            account.hashPolicy(p),
++            nonce,
++            1_700_000_000,
++            1_700_003_600,
++            true,
++            1
++        );
++    }
++
++    function signature(IntentTypesV2.IntentManifest memory m, uint256 key) private view returns (bytes memory) {
++        (uint8 v, bytes32 r, bytes32 s) = vm.sign(key, account.hashIntent(m));
++        return abi.encodePacked(r, s, v);
++    }
++
++    function record(bytes32 key) private view returns (ICresnexIntentLockV2.ViolationRecord memory v) {
++        (bool ok, bytes memory data) = address(account).staticcall(abi.encodeWithSignature("violations(bytes32)", key));
++        require(ok);
++        return abi.decode(data, (ICresnexIntentLockV2.ViolationRecord));
++    }
++
++    function restored(uint64 strikes, bool quarantined) private view {
++        assertEq(input.balanceOf(address(account)), 1_000_000e6);
++        assertEq(input.balanceOf(address(router)), 0);
++        assertEq(output.totalSupply(), 0);
++        assertEq(output.balanceOf(RECIPIENT), 0);
++        assertEq(output.balanceOf(address(router)), 0);
++        assertEq(input.allowance(address(account), address(router)), 0);
++        (bool registered, bool q, uint64 s) = account.agents(AGENT);
++        assertTrue(registered);
++        assertEq(q, quarantined);
++        assertEq(s, strikes);
++        assertEq(
++            uint256(vm.load(address(account), keccak256(abi.encode(AGENT, uint256(5))))),
++            1 + (quarantined ? 256 : 0) + (uint256(strikes) << 16)
++        );
++        bytes32 allowanceBase = keccak256(abi.encode(address(account), uint256(1)));
++        assertEq(vm.load(address(input), keccak256(abi.encode(address(router), allowanceBase))), bytes32(0));
++        assertEq(uint256(vm.load(address(input), keccak256(abi.encode(address(account), uint256(0))))), 1_000_000e6);
++    }
++
++    function testMatchedAuthenticationContainmentEvidenceAndQuarantine() public {
++        this.exerciseContainment(false);
++        this.exerciseContainment(true);
++    }
++
++    function exerciseContainment(bool scope) external {
++        prepare(scope);
++        (
++            IntentTypesV2.IntentManifest memory m,
++            IntentTypesV2.ExecutionCall[] memory calls,
++            IntentTypesV2.Policy memory p
++        ) = packet(41001, MockDexRouter.Behavior.Valid, 100e6);
++        bytes memory bad = signature(m, 0xBAD);
++        vm.expectRevert(CresnexIntentLockAccountV2.InvalidOwnerSignature.selector);
++        vm.prank(AGENT);
++        account.executeIntent(m, calls, p, bad);
++        assertFalse(account.usedNonces(41001));
++        restored(0, false);
++        bytes32[3] memory keys;
++        for (uint256 i; i < 3; ++i) {
++            vm.roll(8 + i);
++            vm.warp(1_700_000_100 + i);
++            MockDexRouter.Behavior behavior = i == 0
++                ? MockDexRouter.Behavior.ExcessiveInput
++                : i == 1 ? MockDexRouter.Behavior.WrongRecipient : MockDexRouter.Behavior.InsufficientOutput;
++            (m, calls, p) = packet(51001 + i, behavior, i == 0 ? 100e6 + 1 : 100e6);
++            bytes32 digest = account.hashIntent(m);
++            bytes32 inner = keccak256(
++                abi.encode(i == 0 ? 6 : 7, i == 0 ? 100e6 + 1 : i == 1 ? 0 : 2 ether - 1, i == 0 ? 100e6 : 2 ether)
++            );
++            uint8 code = i == 0 ? 1 : 2;
++            bytes memory signed = signature(m, KEY);
++            vm.prank(AGENT);
++            (bool success, bytes32 key) = account.executeIntent(m, calls, p, signed);
++            assertFalse(success);
++            assertEq(
++                key,
++                keccak256(
++                    abi.encode(
++                        digest,
++                        AGENT,
++                        code,
++                        p.module,
++                        m.callsHash,
++                        inner,
++                        uint64(i + 1),
++                        i == 2,
++                        block.number,
++                        block.timestamp
++                    )
++                )
++            );
++            keys[i] = key;
++            assertTrue(account.usedNonces(51001 + i));
++            assertEq(vm.load(address(account), keccak256(abi.encode(51001 + i, uint256(6)))), bytes32(uint256(1)));
++            restored(uint64(i + 1), i == 2);
++            for (uint256 k; k <= i; ++k) {
++                ICresnexIntentLockV2.ViolationRecord memory v = record(keys[k]);
++                assertEq(v.strikeCount, k + 1);
++                assertEq(v.quarantined, k == 2);
++                assertNotEq(v.intentDigest, bytes32(0));
++                assertEq(vm.load(address(account), keccak256(abi.encode(keys[k], uint256(7)))), v.intentDigest);
++            }
++        }
++        (m, calls, p) = packet(51004, MockDexRouter.Behavior.Valid, 100e6);
++        bytes memory valid = signature(m, KEY);
++        vm.expectRevert(CresnexIntentLockAccountV2.AgentQuarantinedError.selector);
++        vm.prank(AGENT);
++        account.executeIntent(m, calls, p, valid);
++        assertFalse(account.usedNonces(51004));
++        restored(3, true);
++        for (uint256 i; i < 3; ++i) {
++            assertEq(record(keys[i]).strikeCount, i + 1);
++        }
++    }
++
++    function testMatchedOrdinaryTargetFailureBindingWithoutPolicyStrike() public {
++        this.exerciseOrdinary(false);
++        this.exerciseOrdinary(true);
++    }
++
++    function exerciseOrdinary(bool scope) external {
++        prepare(scope);
++        (
++            IntentTypesV2.IntentManifest memory m,
++            IntentTypesV2.ExecutionCall[] memory calls,
++            IntentTypesV2.Policy memory p
++        ) = packet(61001, MockDexRouter.Behavior.RevertAfterInput, 100e6);
++        bytes32 targetHash = keccak256(abi.encodePacked(uint256(4), MockDexRouter.MockPartialFailure.selector));
++        bytes memory inner =
++            abi.encodeWithSelector(CresnexIntentLockAccountV2.TargetCallFailed.selector, uint256(1), targetHash);
++        bytes32 expected = keccak256(abi.encode(account.hashIntent(m), m.callsHash, keccak256(inner)));
++        bytes memory signed = signature(m, KEY);
++        vm.recordLogs();
++        vm.prank(AGENT);
++        (bool success, bytes32 key) = account.executeIntent(m, calls, p, signed);
++        assertFalse(success);
++        assertEq(key, expected);
++        assertTrue(account.usedNonces(61001));
++        assertEq(record(key).intentDigest, bytes32(0));
++        restored(0, false);
++        // recordLogs observes provisional logs in reverted frames, unlike a
++        // canonical transaction receipt. Verify outer events separately.
++        Vm.Log[] memory logs = vm.getRecordedLogs();
++        uint256 accountEvents;
++        bool provisionalTransfer;
++        for (uint256 i; i < logs.length; ++i) {
++            if (logs[i].emitter == address(account)) {
++                ++accountEvents;
++                assertEq(logs[i].topics[0], keccak256("ExecutionFailed(bytes32,address,bytes32,bytes32)"));
++            }
++            if (
++                logs[i].emitter == address(input) && logs[i].topics[0] == keccak256("Transfer(address,address,uint256)")
++            ) provisionalTransfer = true;
++        }
++        assertEq(accountEvents, 1);
++        assertTrue(provisionalTransfer);
++    }
++}
+diff --git a/web/scripts/scope11-security-plan.mjs b/web/scripts/scope11-security-plan.mjs
+--- /dev/null
++++ b/web/scripts/scope11-security-plan.mjs
+@@ -0,0 +1,55 @@
++// Source-derived security diagnostics only. Local test signing; no RPC client.
++import {readFileSync} from 'node:fs';
++import {fileURLToPath} from 'node:url';
++import {isDeepStrictEqual as eq} from 'node:util';
++import {encodeFunctionData,encodeErrorResult,encodeAbiParameters,keccak256,concat,toHex,hashTypedData,recoverTypedDataAddress} from 'viem';
++import {securityPlan,normalize,accountABI,nextProjection,initialProjection,fingerprint} from './scope11-security-sequence.mjs';
++import {hashCallsV2,intentTypesV2} from '../lib/intentV2.ts';
++import {roles} from './paper-fixture-preflight.mjs';
++export const ROOT=fileURLToPath(new URL('../../',import.meta.url));
++export const PRIMARY='AUTH_CONTAINMENT_TEN_ONLY';
++export const TARGET='ORDINARY_TARGET_FAILURE_TWO_ONLY';
++export const check=(ok,m)=>{if(!ok)throw Error(m);};
++const old=securityPlan();
++const routerABI=JSON.parse(readFileSync(ROOT+'docs/research/scope-v1_1-evaluation-freeze-20261029/freeze-001/artifacts/MockDexRouter.json')).abi;
++const domain={name:'Cresnex IntentLock',version:'2',chainId:31337,verifyingContract:old.roles.account};
++export async function securityDiagnosticPlan(){
++ const row=structuredClone(old.cohorts.find(c=>c.id==='replay').steps[0]),r=old.roles,local=roles();
++ row.id='target-failure/revert-after-input';row.manifest.nonce='61001';row.calls[1].data=encodeFunctionData({abi:routerABI,functionName:'swap',args:[r.input,r.output,100000000n,2000000000000000000n,r.recipient,4]});
++ row.manifest.callsHash=hashCallsV2(row.calls);row.intent_digest=hashTypedData({domain,types:intentTypesV2,primaryType:'IntentManifest',message:row.manifest});
++ row.owner_signature=await local.owner.signTypedData({domain,types:intentTypesV2,primaryType:'IntentManifest',message:row.manifest});
++ row.recovered_owner=(await recoverTypedDataAddress({domain,types:intentTypesV2,primaryType:'IntentManifest',message:row.manifest,signature:row.owner_signature})).toLowerCase();
++ row.transaction_fields.data=encodeFunctionData({abi:accountABI,functionName:'executeIntent',args:[row.manifest,row.calls,row.policy,row.owner_signature]});
++ const tf=row.transaction_fields;
++ row.signed_transaction=await local.agent.signTransaction({type:'eip1559',chainId:31337,gas:8000000n,maxFeePerGas:2000000000n,maxPriorityFeePerGas:2000000000n,accessList:[],value:0n,to:r.account,nonce:0,data:tf.data});
++ row.transaction_hash=keccak256(row.signed_transaction);
++ const targetRevert=encodeErrorResult({abi:routerABI,errorName:'MockPartialFailure'});
++ // _boundedCall hashes uint256(returndatasize) || at most 256 raw bytes.
++ const targetHash=keccak256(concat([toHex(4,{size:32}),targetRevert]));
++ const inner=encodeErrorResult({abi:accountABI,errorName:'TargetCallFailed',args:[1n,targetHash]});
++ // Inner error is 68 bytes, so _boundedBytesHash returns keccak256(inner).
++ const outer=keccak256(encodeAbiParameters([{type:'bytes32'},{type:'bytes32'},{type:'bytes32'}],[row.intent_digest,row.manifest.callsHash,keccak256(inner)]));
++ row.expected={receipt_status:1,classification:'ORDINARY_TARGET_FAILURE',outer_return_success:false,intent_nonce_used:true,strikes:0,quarantined:false,new_violation_records:0,submitting_eoa_nonce_after:1,RC_applicable:true,provisional_effects_to_establish:{input_debit:'100000000',output_to_intended:'0',output_to_router:'0'},target_revert_data:targetRevert,target_revert_hash:targetHash,isolated_revert_data:inner,execution_failure_hash:outer};
++ const cohorts=[...old.cohorts,{id:'target-failure',order:['V2','V1.1'],steps:[row]}];
++ const slots=cohorts.flatMap(c=>c.order.flatMap(arm=>c.steps.map(s=>({cohort:c.id,arm,id:s.id}))));
++ return normalize({...old,status:'OFFLINE_SECURITY_DIAGNOSTIC_PLAN',execution_enabled:false,approval:null,total_selected_transactions:16,total_setup_transactions:56,total_fresh_chains:8,total_broadcasts:72,cohorts,slots});
++}
++export function selections(plan,profile){
++ check([PRIMARY,TARGET].includes(profile),'unsupported security profile');const cohorts=profile===PRIMARY?['auth','containment']:['target-failure'];
++ return plan.cohorts.filter(c=>cohorts.includes(c.id)).flatMap(c=>c.order.map(arm=>({id:`${c.id}/${arm}`,cohort:c.id,arm,actions:c.steps.map(row=>({id:`${arm}/${row.id}`,arm,cohort:c.id,row}))})));
++}
++export function expectedInitial(plan){return initialProjection(plan);}
++export function expectedNext(pre,row,plan){return nextProjection(pre,row,plan);}
++export function initialNative(){
++ const f=JSON.parse(readFileSync(ROOT+'docs/research/scope11-replay-driver-20261029/experiment-freeze-001/MANIFEST.json'));
++ return structuredClone(f.initial_native_balances);
++}
++export function verifyNative(pre,post,row,receipt,plan){
++ check(BigInt(row.transaction_fields.value)===0n&&row.calls.every(c=>BigInt(c.value)===0n),'nonzero native transfers are unsupported by this frozen cohort');
++ check(receipt.from===plan.roles.agent&&receipt.gasUsed>0n&&receipt.effectiveGasPrice>=0n,'invalid fee payer/receipt');
++ check(eq(Object.keys(pre).sort(),Object.values(plan.roles).sort())&&eq(Object.keys(post).sort(),Object.keys(pre).sort()),'incomplete native scope');
++ const fee=receipt.gasUsed*receipt.effectiveGasPrice;
++ for(const a of Object.keys(pre))check(BigInt(post[a])===BigInt(pre[a])-(a===receipt.from?fee:0n),'native balance/actual receipt fee mismatch');
++ return {actual_fee_wei:String(fee),native_transfer_wei:'0',recipient_native_unchanged:post[plan.roles.recipient]===pre[plan.roles.recipient]};
++}
++export function planHash(plan){return fingerprint(plan);}
+diff --git a/web/scripts/scope11-security-freeze.mjs b/web/scripts/scope11-security-freeze.mjs
+--- /dev/null
++++ b/web/scripts/scope11-security-freeze.mjs
+@@ -0,0 +1,35 @@
++// Offline-only preparation. A future real run requires a separate exact grant.
++import {readFileSync} from 'node:fs';
++import {isDeepStrictEqual as eq} from 'node:util';
++import {execFileSync} from 'node:child_process';
++import {ROOT,check,securityDiagnosticPlan,selections,initialNative,PRIMARY,TARGET} from './scope11-security-plan.mjs';
++import {verifyFreeze as verifyReplay,environment,hashFile} from './scope11-replay-freeze.mjs';
++import {fingerprint} from './scope11-security-sequence.mjs';
++import {LATENCY_PROFILE} from './scope-phase3-latency.mjs';
++import {SETUP_PROFILE} from './scope11-setup-receipts.mjs';
++import {SELECTED_FEES} from './scope-phase3-fixed-fees.mjs';
++export const SOURCE_FILES=['contracts/test/research/ScopeSecurityDriverConformance.t.sol','web/scripts/scope11-security-plan.mjs','web/scripts/scope11-security-outcomes.mjs','web/scripts/scope11-security-freeze.mjs','web/scripts/scope11-security-driver.mjs','web/scripts/scope11-security-driver-fixtures.mjs','web/scripts/scope11-security-driver.test.mjs','scripts/paper/scope3_security_diagnostics.py','scripts/paper/test_scope3_security_diagnostics.py'];
++const load=p=>JSON.parse(readFileSync(ROOT+p));
++export const MODE='SCOPE11_SECURITY_CONFORMANCE_ONLY';
++const replay=()=>load('docs/research/scope11-replay-driver-20261029/experiment-freeze-001/MANIFEST.json');
++function verifyLiveParent(){
++ const base='docs/research/scope11-replay-live-20261030/',s=load(base+'EVIDENCE-SEAL.json'),{seal_id,...body}=s;
++ check(seal_id==='a2b1de4963511ab766bd80d159a64ace77ea8651e4f18d056f637aa5d7e22829'&&fingerprint(body)===seal_id,'accepted replay evidence seal mismatch');
++ for(const [n,r]of Object.entries(s.files))check(hashFile(base+n)===r.sha256,'accepted replay report changed');
++ for(const [n,r]of Object.entries(s.run_files))check(hashFile('docs/research/scope11-replay-conformance-runs/run-001/'+n)===r.sha256,'accepted live evidence changed');
++ return seal_id;
++}
++export async function buildSecurityFreeze(profile=PRIMARY){
++ const r=replay();verifyReplay(r);const parent=verifyLiveParent(),plan=await securityDiagnosticPlan(),seq=selections(plan,profile),actions=seq.flatMap(s=>s.actions);
++ const sources=[...new Set([...Object.keys(r.files),...SOURCE_FILES])];
++ const body={schema:'scope11-security-diagnostics-v1',mode:MODE,profile,parent_replay_freeze:r.freeze_id,parent_live_seal:parent,candidate:r.candidate,plan,plan_hash:fingerprint(plan),sequences:seq,actions,max_selected:actions.length,max_setup:seq.length*7,max_chains:seq.length,setup:r.setup,initial_native_balances:initialNative(),chain:r.chain,runtime_hashes:r.runtime_hashes,roles:r.roles,observer:LATENCY_PROFILE,setup_observer:SETUP_PROFILE,fees:SELECTED_FEES,compiler:r.compiler,environment:environment(),files:Object.fromEntries(sources.map(n=>[n,hashFile(n)])),trace_profile:{disableStorage:true,disableMemory:true,disableStack:false,timeout:'5s',max_entries:100000,max_bytes:16000000},research_collection_enabled:false,approval_status:'NOT_GRANTED',complete_PEC:null,whole_program_NE:null,precise_mining_latency:null,output_policy:{root:'docs/research/scope11-security-conformance-runs',fresh:true,no_overwrite:true},no_retries:true};
++ return {...body,freeze_id:fingerprint(body)};
++}
++export async function verifySecurityFreeze(f){
++ const {freeze_id,...body}=f;check(fingerprint(body)===freeze_id,'security freeze hash mismatch');
++ check([PRIMARY,TARGET].includes(f.profile)&&f.mode===MODE&&f.research_collection_enabled===false&&f.no_retries===true&&f.approval_status==='NOT_GRANTED','unsupported mode/profile');
++ const expected=await buildSecurityFreeze(f.profile);check(eq(f,expected),'source/environment/plan/configuration freeze mismatch');
++ check(execFileSync('git',['branch','--show-current'],{cwd:ROOT,encoding:'utf8'}).trim()==='research/scope','wrong branch');return true;
++}
++export function securityApprovalTemplate(f){return {mode:MODE,profile:f.profile,freeze_id:f.freeze_id,candidate:f.candidate,approved:false,separate_human_execution_authorization:null,actions:f.actions.map(a=>a.id),sequences:f.sequences.map(s=>s.id),max_selected:f.max_selected,max_setup:f.max_setup,max_chains:f.max_chains,no_retries:true,research:false};}
++export function validateSecurityApproval(f,g){const expected={...securityApprovalTemplate(f),approved:true,separate_human_execution_authorization:'EXPLICIT_SECURITY_CONFORMANCE_ONLY'};check(eq(g,expected),'incorrect/missing exact security conformance approval');return true;}
+diff --git a/web/scripts/scope11-security-outcomes.mjs b/web/scripts/scope11-security-outcomes.mjs
+--- /dev/null
++++ b/web/scripts/scope11-security-outcomes.mjs
+@@ -0,0 +1,89 @@
++// Pure diagnostic guards. No transport, collection or enforcement changes.
++import {isDeepStrictEqual as eq} from 'node:util';
++import {encodeFunctionData,encodeFunctionResult,decodeFunctionData,decodeEventLog,toHex,padHex} from 'viem';
++import {check,verifyNative,expectedNext} from './scope11-security-plan.mjs';
++import {verifySnapshot,verifyEnvironment,diagnoseExecution,classifyExecution,verifySecurityEvents,verifyRollbackTrace,normalize,accountABI,tokenABI,allowanceSlot,balanceSlot} from './scope11-security-sequence.mjs';
++import {SELECTED_FEES,validateSignedFees,validateFeeObservation} from './scope-phase3-fixed-fees.mjs';
++import {LATENCY_PROFILE,validateTiming} from './scope-phase3-latency.mjs';
++export const OFFLINE_ORIGIN='SYNTHETIC_SECURITY_DRIVER_NOT_MEASURED';
++export const LIVE_ORIGIN='OWNED_LOOPBACK_SECURITY_CONFORMANCE_DIAGNOSTIC';
++const word=n=>padHex(toHex(BigInt(n)),{size:32});
++// Track real entered frames and pre-op EVM stacks. Labels or source predictions
++// alone cannot satisfy the required provisional storage-write checks.
++function extractWrites(trace,p){
++ check(trace&&Buffer.byteLength(JSON.stringify(trace))<=16000000&&trace.failed===false,'missing/oversized/failed root trace');
++ const logs=trace.structLogs;check(Array.isArray(logs)&&logs.length>0&&logs.length<=100000,'incomplete opcode trace');
++ const frames=[null,p.roles.account],writes=[];let prev=null,pending=null,isolated=false,selfRevert=false,routerRevert=false;
++ for(let i=0;i<logs.length;i++){
++  const l=logs[i];check(Number.isInteger(l.pc)&&Number.isInteger(l.depth)&&l.depth>=1&&Array.isArray(l.stack),'missing opcode/stack/depth');
++  if(prev===null)check(l.depth===1,'missing root');
++  else if(l.depth>prev.depth){check(l.depth===prev.depth+1&&pending,'invalid entered frame');frames[l.depth]=pending;if(l.depth===2&&pending===p.roles.account){check(!isolated,'duplicate isolation');isolated=true;}pending=null;}
++  else{if(l.depth<prev.depth){check(['RETURN','STOP','REVERT'].includes(prev.op),'incomplete frame exit');frames.length=l.depth+1;}pending=null;}
++  const stack=l.stack.map(v=>{check(/^(0x)?[0-9a-fA-F]{1,64}$/.test(v),'invalid stack word');return BigInt(v.startsWith('0x')?v:'0x'+v);});
++  check(!['DELEGATECALL','CALLCODE','CREATE','CREATE2','SELFDESTRUCT'].includes(l.op),'unsupported execution mechanism');
++  if(['CALL','STATICCALL'].includes(l.op)){check(stack.length>=(l.op==='CALL'?7:6),'incomplete call stack');pending='0x'+word(stack.at(-2)).slice(-40);check(Object.values(p.roles).includes(pending)||pending==='0x'+'0'.repeat(39)+'1','unknown call destination');}
++  if(l.op==='SSTORE'){check(stack.length>=2,'missing storage write stack');if(isolated&&!selfRevert&&l.depth>=3)writes.push({address:frames[l.depth],slot:word(stack.at(-1)),value:String(stack.at(-2)),index:i});}
++  if(isolated&&l.op==='REVERT'&&l.depth===3&&frames[3]===p.roles.router)routerRevert=true;
++  if(isolated&&l.op==='REVERT'&&l.depth===2&&frames[2]===p.roles.account)selfRevert=true;
++  prev=l;
++ }
++ check(isolated&&selfRevert&&prev.depth===1&&['RETURN','STOP'].includes(prev.op),'missing isolated revert/root completion');return {writes,routerRevert};
++}
++export function verifyProvisionalEffects(trace,row,p){
++ const {writes,routerRevert}=extractWrites(trace,p),r=p.roles,e=row.expected,required=[];
++ const approval=decodeFunctionData({abi:tokenABI,data:row.calls[0].data}).args[1];
++ required.push({address:r.input,slot:allowanceSlot(r.account,r.router),value:String(approval)});
++ required.push({address:r.input,slot:balanceSlot(r.account),value:String(1000000000000n-BigInt(e.provisional_effects_to_establish.input_debit))});
++ required.push({address:r.input,slot:balanceSlot(r.router),value:e.provisional_effects_to_establish.input_debit});
++ if(e.classification==='ORDINARY_TARGET_FAILURE')check(routerRevert,'target failure did not revert its frame');
++ else verifyRollbackTrace(trace,row,p);
++ for(const x of required)check(writes.some(w=>w.address===x.address&&w.slot===x.slot&&w.value===x.value),'missing provisional allowance/balance write');
++ return {status:'STRUCTURAL_TRACE_VALIDATED_NOT_LIVE_CERTIFIED',required_storage_writes:required.length,unsafe_inner_effects_restored:true};
++}
++function ordinaryTarget(tree,row,p,receipt){
++ const r=p.roles,e=row.expected;
++ check(tree.type==='CALL'&&tree.from===r.agent&&tree.to===r.account&&tree.input===row.transaction_fields.data&&!tree.error,'wrong outer target-failure trace');
++ check(tree.output===encodeFunctionResult({abi:accountABI,functionName:'executeIntent',result:[false,e.execution_failure_hash]}),'incorrect outer failure binding');
++ const self=(tree.calls??[]).filter(x=>x.type==='CALL'&&x.to===r.account);check(self.length===1,'missing target-failure isolated frame');const inner=self[0];
++ check(inner.from===r.account&&inner.input===encodeFunctionData({abi:accountABI,functionName:'executeIsolated',args:[row.calls,row.policy]})&&inner.error&&inner.output===e.isolated_revert_data,'incorrect isolated target error');
++ const targets=(inner.calls??[]).filter(x=>x.type==='CALL');check(targets.length===2,'wrong target call count');
++ for(let i=0;i<2;i++)check(targets[i].from===r.account&&targets[i].to===row.calls[i].target&&targets[i].input===row.calls[i].data,'incorrect target order/input');
++ check(!targets[0].error&&targets[1].error&&targets[1].output===e.target_revert_data,'wrong ordinary target failure');
++ check(receipt.logs.length===1&&receipt.logs[0].address===r.account,'inner logs survived target rollback');
++ const event=decodeEventLog({abi:accountABI,data:receipt.logs[0].data,topics:receipt.logs[0].topics,strict:true});
++ check(event.eventName==='ExecutionFailed','ordinary failure misclassified as policy violation');
++ const args=normalize(event.args);args.agent=args.agent.toLowerCase();
++ check(eq(args,{intentDigest:row.intent_digest,agent:r.agent,callsHash:row.manifest.callsHash,failureHash:e.execution_failure_hash}),'execution-failure event binding mismatch');
++}
++export function validateSecurityObservation(o,row,pre,arm,{origin,plan:p,allowed}){
++ check([OFFLINE_ORIGIN,LIVE_ORIGIN].includes(origin)&&o.origin===origin,'invalid security evidence provenance');
++ check(allowed.some(a=>a.arm===arm&&eq(a.row,row)),'unsupported/unapproved scenario');
++ check(eq(o.pre,pre),'sequence pre-state mismatch');verifyNonpolicyEvidence(o.pre,p);verifyNonpolicyEvidence(o.post,p);verifySnapshot(o.pre,pre.protected,p);verifyEnvironment(o.environment,arm,p);
++ check(eq(o.pre.runtime_hashes,p.runtime_hashes[arm])&&eq(o.post.runtime_hashes,p.runtime_hashes[arm])&&o.environment.block_hash===o.post.block.hash&&o.environment.instance_id===o.instance_id,'runtime/chain instance mismatch');
++ const e=row.expected,r=p.roles;
++ check(o.receipt?.status===(e.receipt_status===1?'success':'reverted')&&o.receipt.from===r.agent&&o.receipt.to===r.account&&o.receipt.contractAddress===null&&o.receipt.transactionIndex===0,'receipt outcome/actor mismatch');
++ check(o.block.hash===o.post.block.hash&&o.block.parentHash===pre.block.hash&&o.block.number===BigInt(row.expected_block_number)&&o.block.timestamp===BigInt(row.expected_timestamp)&&o.block.gasLimit===30000000n&&o.canonical_block_hash===o.block.hash&&eq(o.block.transactions,[row.transaction_hash]),'canonical block/sequence mismatch');
++ check(pre.block.number===String(row.expected_block_number-1)&&o.post.block.number===String(row.expected_block_number)&&o.post.block.timestamp===String(row.expected_timestamp),'snapshot progression mismatch');
++ const signed=validateSignedFees(row.signed_transaction,SELECTED_FEES,{nonce:row.outer_nonce,to:r.account,data:row.transaction_fields.data});
++ validateFeeObservation({config:SELECTED_FEES,signed,transaction:o.transaction,receipt:o.receipt,block:o.block,expected:{nonce:row.outer_nonce,to:r.account,data:row.transaction_fields.data,from:r.agent,baseFeePerGas:'0'}});
++ check(o.receipt.gasUsed>0n&&o.receipt.gasUsed<8000000n,'invalid receipt gas');
++ check(o.trace.transactionHash===row.transaction_hash&&o.trace.blockHash===o.block.hash&&o.trace.opcodes.returnValue===o.trace.callTree.output&&o.trace.opcodes.failed===(e.receipt_status===0),'missing/contradictory trace');
++ const target=e.classification==='ORDINARY_TARGET_FAILURE',diagnostic=diagnoseExecution(o.trace.callTree,row,p);
++ check(diagnostic.kind===(target?'ORDINARY_TARGET_FAILURE':e.RC_applicable?'POSTCONDITION_ROLLBACK':e.classification),'incorrect security classification');
++ if(target)ordinaryTarget(o.trace.callTree,row,p,o.receipt);else{classifyExecution(o.trace.callTree,row,p);verifySecurityEvents(o.receipt,row,p);}
++ let rollback='N/A';if(e.RC_applicable)rollback=verifyProvisionalEffects(o.trace.opcodes,row,p);
++ const expected=expectedNext(pre.protected,row,p);verifySnapshot(o.post,expected,p);
++ // Authenticate-before-consume; ordinary failures consume nonce without strikes.
++ if(e.new_violation_records===1)check(o.post.protected.strikes===pre.protected.strikes+1&&o.post.protected.quarantined===(o.post.protected.strikes>=pre.protected.threshold),'invalid strike/quarantine progression');
++ else check(o.post.protected.strikes===pre.protected.strikes&&o.post.protected.quarantined===pre.protected.quarantined,'non-policy failure changed strikes/quarantine');
++ for(const [key,value]of Object.entries(pre.protected.evidence))check(eq(o.post.protected.evidence[key],value),'prior evidence disappeared/changed');
++ const fees=verifyNative(pre.native,o.post.native,row,o.receipt,p);
++ validateTiming(o.timing,row.transaction_hash,LATENCY_PROFILE);check(BigInt(o.trace.collected_after_ns)>=BigInt(o.timing.timeline.phases.post_state_validation_end),'trace inside selected timing');
++ return {classification:e.classification,protected_state:'PASS',intent_nonce_used:o.post.protected.used[row.manifest.nonce],strikes:o.post.protected.strikes,quarantined:o.post.protected.quarantined,evidence_records:Object.keys(o.post.protected.evidence).length,rollback,fees,origin,complete_PEC:null,whole_program_NE:null,precise_mining_latency:null};
++}
++
++export function expectedNonpolicyEvidence(p){
++ const empty=['0x'+'0'.repeat(64),'0x'+'0'.repeat(40),0,0,'0x'+'0'.repeat(64),'0x'+'0'.repeat(64),'0',false,'0','0'];
++ return Object.fromEntries(p.cohorts.flatMap(c=>c.steps).filter(s=>s.expected.classification==='ORDINARY_TARGET_FAILURE').map(s=>[s.expected.execution_failure_hash,{getter:empty,raw_words:Array(5).fill('0x'+'0'.repeat(64))}]));
++}
++export function verifyNonpolicyEvidence(snapshot,p){check(eq(snapshot.nonpolicy_evidence,expectedNonpolicyEvidence(p)),'missing/nonempty ordinary-failure policy record readback');return true;}
+diff --git a/web/scripts/scope11-security-driver.mjs b/web/scripts/scope11-security-driver.mjs
+--- /dev/null
++++ b/web/scripts/scope11-security-driver.mjs
+@@ -0,0 +1,178 @@
++// Isolated security-cohort successor of the verified replay driver. Imported modules never launch a process.
++// CLI execution requires a separately supplied, exact-freeze human approval.
++import {readFileSync,writeFileSync,mkdirSync,appendFileSync,existsSync,lstatSync} from 'node:fs';
++import {execFileSync} from 'node:child_process';
++import {resolve,dirname} from 'node:path';
++import {fileURLToPath} from 'node:url';
++import {isDeepStrictEqual as eq} from 'node:util';
++import {keccak256,recoverTransactionAddress,formatTransactionReceipt,formatBlock,toHex,encodeFunctionData,decodeFunctionResult,encodeAbiParameters} from 'viem';
++import {verifySecurityFreeze as verifyFreeze,validateSecurityApproval as validateApproval} from './scope11-security-freeze.mjs';
++import {ROOT,check,securityDiagnosticPlan,expectedInitial,expectedNext,verifyNative} from './scope11-security-plan.mjs';
++import {validateSecurityObservation,verifyNonpolicyEvidence,OFFLINE_ORIGIN,LIVE_ORIGIN} from './scope11-security-outcomes.mjs';
++export {OFFLINE_ORIGIN,LIVE_ORIGIN} from './scope11-security-outcomes.mjs';
++import {verifyPacket,verifySnapshot,verifyEnvironment,normalize,accountABI,tokenABI} from './scope11-security-sequence.mjs';
++import {readSecuritySnapshot} from './scope11-security-readbacks.mjs';
++import {SELECTED_FEES,validateSignedFees,validateFeeObservation,prepareFrozenEIP1559} from './scope-phase3-fixed-fees.mjs';
++import {LATENCY_PROFILE,Timeline,BufferedJournal,observeReceipt,summarizeTimeline,validateTiming,persistFailureAfterStop,abortableSleep} from './scope-phase3-latency.mjs';
++import {SetupSubmissionLedger,submitAndConfirmSetup,verifySetupReceipt} from './scope11-setup-receipts.mjs';
++import {startScope11Anvil} from './scope11-owned-anvil.mjs';
++import {roles} from './paper-fixture-preflight.mjs';
++const P=await securityDiagnosticPlan();
++const ownedLiveFactories=new WeakSet();
++const dispositions=(f,rows,partial=null)=>f.actions.map(a=>({id:a.id,status:rows.some(r=>r.id===a.id)?'OBSERVED_VALIDATED':partial?.id===a.id?'FAILED_INCOMPLETE':'NOT_EXECUTED',transaction_hash:a.row.transaction_hash}));
++const json=x=>JSON.stringify(normalize(x),null,2)+'\n';
++const frozenProposal=f=>({...f.roles,chain:f.chain,arms:Object.fromEntries(['V2','V1.1'].map(arm=>[arm,{setup:P.setup[arm],expected_runtime_hashes:f.runtime_hashes[arm]}]))});
++const limited=async(fn,ms,label)=>{const c=new AbortController();let timer;try{return await Promise.race([fn(c.signal),new Promise((_,reject)=>{timer=setTimeout(()=>{const e=Error(label);c.abort(e);reject(e);},ms);})]);}finally{clearTimeout(timer);}};
++export class SecuritySubmissionGate {
++ #f;#arm=0;#next=0;#active=false;#authorizing=false;#failed=false;#seen=new Set();
++ constructor(f,g){validateApproval(f,g);check(f.max_setup===f.sequences.length*7&&f.max_selected===f.actions.length,'unsupported security scope');this.#f=f;}
++ get counts(){return {arm:this.#arm,next:this.#next,failed:this.#failed};}
++ begin(id){check(!this.#active&&!this.#failed&&this.#f.sequences[this.#arm]?.id===id,'unsupported/out-of-order sequence');this.#active=true;this.#next=0;}
++ async authorize(raw){if(this.#authorizing){this.#failed=true;throw Error('concurrent submission forbidden');}this.#authorizing=true;try{
++  check(this.#active&&!this.#failed&&this.#next<7+this.#f.sequences[this.#arm].actions.length,'extra/failed/unapproved submission');const sequence=this.#f.sequences[this.#arm],arm=sequence.arm;
++  const expected=this.#next<7?this.#f.setup[arm][this.#next].raw:sequence.actions[this.#next-7].row.signed_transaction;
++  check(raw===expected,'unapproved/out-of-order signed transaction');const key=sequence.id+':'+keccak256(raw);check(!this.#seen.has(key),'duplicate submission forbidden');
++  const signer=(await recoverTransactionAddress({serializedTransaction:raw})).toLowerCase();check(!this.#failed&&signer===(this.#next<7?P.roles.owner:P.roles.agent),'wrong actor or concurrent failed authorization');
++  this.#seen.add(key);this.#next++;return true;
++ }catch(error){this.#failed=true;throw error;}finally{this.#authorizing=false;}}
++ finish(){check(!this.#failed&&this.#active&&this.#next===7+this.#f.sequences[this.#arm].actions.length,'incomplete security sequence');this.#active=false;this.#arm++;}
++ fail(){this.#failed=true;}
++}
++function environmentFor(session,snapshot,f){return {endpoint:session.endpoint,owned_process:true,instance_id:session.instanceId,chainId:31337,nodeInfo:session.nodeInfo,runtime_hashes:snapshot.runtime_hashes,code_hashes_checked_at:snapshot.block.hash,block_hash:snapshot.block.hash,observer:f.observer,setup_observer:f.setup_observer,fees:f.fees};}
++// Bound new readback phases as a whole as well as each underlying request.
++function boundedSession(session,overallSignal){
++ const request=(m,p=[],o={})=>limited(signal=>session.request(m,p,{...o,signal:AbortSignal.any([overallSignal,signal,...(o.signal?[o.signal]:[])])}),1000,'readback RPC timeout: '+m);
++ const client={getBlock:async args=>formatBlock(await request(args.blockHash?'eth_getBlockByHash':'eth_getBlockByNumber',[args.blockHash??(args.blockNumber!==undefined?toHex(args.blockNumber):args.blockTag??'latest'),false]))};
++ return {request,client};
++}
++async function snapshot(session){
++ return limited(async signal=>{
++  const s=boundedSession(session,signal),b=await s.client.getBlock({blockTag:'latest'}),result=await readSecuritySnapshot(s,{plan:P,blockHash:b.hash}),tag={blockHash:b.hash,requireCanonical:true};
++  result.nonpolicy_evidence={};
++  for(const row of P.cohorts.flatMap(c=>c.steps).filter(r=>r.expected.classification==='ORDINARY_TARGET_FAILURE')){
++   const key=row.expected.execution_failure_hash;
++   const raw=await s.request('eth_call',[{to:P.roles.account,data:encodeFunctionData({abi:accountABI,functionName:'violations',args:[key]})},tag]);
++   const decoded=decodeFunctionResult({abi:accountABI,functionName:'violations',data:raw}),getter=normalize(decoded);
++   getter[1]=decoded[1].toLowerCase();for(const i of [6,8,9])getter[i]=String(decoded[i]);
++   const base=BigInt(keccak256(encodeAbiParameters([{type:'bytes32'},{type:'uint256'}],[key,7n]))),words=[];
++   for(let i=0;i<5;i++)words.push(await s.request('eth_getStorageAt',[P.roles.account,toHex(base+BigInt(i),{size:32}),tag]));
++   result.nonpolicy_evidence[key]={getter,raw_words:words};
++  }
++  verifyNonpolicyEvidence(result,P);check((await s.client.getBlock({blockNumber:b.number})).hash===b.hash,'extra evidence read became noncanonical');return result;
++ },10000,'protected readback deadline');
++}
++async function verifyChainBindings(session,row){
++ const read=(fn,args)=>session.client.readContract({address:P.roles.account,abi:accountABI,functionName:fn,args});
++ check(await session.client.getChainId()===31337,'incorrect chain ID');
++ check(await read('hashCalls',[row.calls])===row.manifest.callsHash&&await read('hashPolicy',[row.policy])===row.manifest.policyHash&&await read('hashIntent',[row.manifest])===row.intent_digest,'on-chain ordered/EIP712 commitment mismatch');
++ check(await session.client.getTransactionCount({address:P.roles.agent,blockTag:'pending'})===row.outer_nonce,'stale/incorrect pending nonce');
++}
++async function setup(session,arm,f,record,clock,sleep){
++ const c=session.client,owner=P.roles.owner,ledger=new SetupSubmissionLedger(),receipts=[],proposal=frozenProposal(f);
++ const genesis=await c.getBlock({blockNumber:0n});check(await c.getChainId()===31337&&genesis.number===0n&&genesis.timestamp===1700000000n&&genesis.baseFeePerGas===0n&&genesis.gasLimit===30000000n,'genesis/chain mismatch');
++ for(let i=0;i<7;i++){
++  check(await c.getTransactionCount({address:owner,blockTag:'pending'})===i,'stale setup nonce');
++  await session.request('evm_setNextBlockTimestamp',[1700000001+i]);const packet=f.setup[arm][i],step=P.setup[arm][i];
++  validateSignedFees(packet.raw,SELECTED_FEES,{nonce:i,to:step.to,data:step.data});check(keccak256(packet.raw)===packet.transaction_hash,'setup frozen hash mismatch');
++  const confirmation=await submitAndConfirmSetup({raw:packet.raw,slot:`security/${session.instanceId}/setup/${i}`,ledger,clock,sleep,
++   submit:(raw,signal)=>session.request('eth_sendRawTransaction',[raw],{signal}),query:(hash,signal)=>session.request('eth_getTransactionReceipt',[hash],{signal}),
++   verify:(receipt,control)=>verifySetupReceipt({rawReceipt:receipt,raw:packet.raw,p:proposal,arm,index:i,request:session.request,accountABI,tokenABI,control}),record:e=>record({kind:'SETUP_DIAGNOSTIC_ONLY',arm,index:i,...e})});
++  receipts.push(confirmation.evidence);
++ }
++ for(const address of [owner,P.roles.agent])await session.request('anvil_setBalance',[address,toHex(10000000000000000000000n)]);
++ return receipts;
++}
++async function genesisProjection(session){
++ const block=await session.client.getBlock({blockNumber:0n}),nonces={},pending_nonces={},native={},code={};
++ for(const a of Object.values(P.roles)){nonces[a]=await session.client.getTransactionCount({address:a});native[a]=String(await session.client.getBalance({address:a}));code[a]=await session.client.getCode({address:a})??'0x';}
++ for(const a of [P.roles.owner,P.roles.agent])pending_nonces[a]=await session.client.getTransactionCount({address:a,blockTag:'pending'});
++ return {block:normalize(block),nonces,pending_nonces,native,code};
++}
++// Same body runs against an in-memory protocol fixture or the private owned
++// launcher. The test factory never starts a process and cannot be the live factory.
++export async function runSecurityDriver({freeze:f,grant,factory,origin,record=()=>{},log=()=>{},clock=()=>process.hrtime.bigint(),sleep=abortableSleep}){
++ validateApproval(f,grant);check(origin===OFFLINE_ORIGIN||origin===LIVE_ORIGIN,'unsupported execution origin');
++ check(factory.origin===origin&&(origin!==LIVE_ORIGIN||ownedLiveFactories.has(factory)),'factory provenance/capability mismatch');await verifyFreeze(f);
++ const gate=new SecuritySubmissionGate(f,grant),rows=[],arms=[],controller={current:null};let failed=false;
++ const sink=row=>{check(controller.current===null,'journal write inside measured interval');record(normalize(row));};
++ const logSink=(path,bytes)=>{check(controller.current===null,'child log write inside measured interval');log(path,bytes);};
++ const outer=new BufferedJournal({record:sink,log:logSink});let activeJournal=outer;
++ const proxy={record:r=>activeJournal.record(r),log:(p,b)=>activeJournal.log(p,b)};
++ for(const sequence of f.sequences){
++  const {id:sequenceId,arm,cohort}=sequence;
++  let session,genesis,before,fixtureId,genesisId,timeline,recording,partial=null,closed=false;
++  try{
++   gate.begin(sequenceId);sink({kind:'SEQUENCE_ENROLLED',sequenceId,cohort,arm,freeze_id:f.freeze_id,diagnostic:true});
++   session=await factory.start({arm,cohort,sequenceId,recording:proxy,controller,authorize:raw=>gate.authorize(raw)});
++   check(typeof session.instanceId==='string'&&session.endpoint.startsWith('http://127.0.0.1:')&&session.pid>0,'unowned/missing process identity');
++   check(await session.client.getChainId()===31337,'incorrect initial chain ID');check(eq(await session.request('anvil_nodeInfo'),session.nodeInfo),'changed node environment');
++   genesis=await genesisProjection(session);genesisId=await session.request('evm_snapshot');
++   const setups=await setup(session,arm,f,sink,clock,sleep);before=await snapshot(session);verifySnapshot(before,expectedInitial(P),P);
++   check(eq(before.runtime_hashes,f.runtime_hashes[arm])&&before.block.number==='7'&&before.block.timestamp==='1700000007'&&setups[6].receipt.blockHash===before.block.hash,'initial deployment/state binding mismatch');
++   for(const a of Object.values(P.roles))check(before.native[a]===f.initial_native_balances[a],'initial test funding mismatch');
++   verifyEnvironment(environmentFor(session,before,f),arm);fixtureId=await session.request('evm_snapshot');
++   const previous=arms.find(a=>a.cohort===cohort)?.initial;check(!previous||eq(previous.protected,before.protected),'paired initial state mismatch');
++   let pre=before;const observations=[];
++   for(const action of sequence.actions){
++    const row=action.row;partial={id:action.id,expected_transaction_hash:row.transaction_hash,signed_transaction:row.signed_transaction,state:'ENROLLED_UNSENT',pre};
++    sink({kind:'SELECTED_ENROLLED',...partial});await verifyPacket(row,P);await verifyChainBindings(session,row);
++    const fresh=await snapshot(session);check(eq(fresh,pre),'stale/changed pre-submission protected state');
++    recording=new BufferedJournal({record:sink,log:logSink});activeJournal=recording;recording.begin();timeline=new Timeline(clock);controller.current=timeline;
++    timeline.mark('preparation_start');
++    const prepared=await prepareFrozenEIP1559({account:roles().agent,publicClient:session.client,transaction:{to:P.roles.account,calldata:row.transaction_fields.data},config:SELECTED_FEES,expectedBaseFee:'0',mark:n=>timeline.mark(n)});
++    check(prepared.serialized===row.signed_transaction&&prepared.outerNonce===row.outer_nonce,'prepared transaction differs from exact frozen packet');
++    await session.request('evm_setNextBlockTimestamp',[row.expected_timestamp]);const pending=await session.client.getBlock({blockTag:'pending'});
++    check(pending.number===BigInt(row.expected_block_number)&&pending.timestamp===BigInt(row.expected_timestamp)&&pending.parentHash===pre.block.hash&&pending.baseFeePerGas===0n,'pending block mismatch');
++    timeline.mark('preparation_end');timeline.mark('broadcast_start');timeline.beginSubmission(row.transaction_hash);partial.state='BROADCAST_ATTEMPTED_OUTCOME_UNKNOWN';
++    const hash=await session.request('eth_sendRawTransaction',[prepared.serialized]);timeline.acknowledge(hash);timeline.mark('broadcast_response');partial.transaction_hash=hash;partial.state='SUBMITTED_BUT_INCOMPLETELY_OBSERVED';check(hash===row.transaction_hash,'selected acknowledgement mismatch');
++    const rawReceipt=await observeReceipt({hash,timeline,sleep,query:signal=>session.request('eth_getTransactionReceipt',[hash],{signal})});partial.raw_receipt=normalize(rawReceipt);
++    const receipt=formatTransactionReceipt(rawReceipt);timeline.mark('fee_validation_start');const transaction=await session.client.getTransaction({hash}),block=await session.client.getBlock({blockHash:receipt.blockHash});
++    const fees=validateFeeObservation({config:SELECTED_FEES,signed:prepared.fee_preflight.signed,transaction,receipt,block,expected:{nonce:row.outer_nonce,to:P.roles.account,data:row.transaction_fields.data,from:P.roles.agent,baseFeePerGas:'0'}});timeline.mark('fee_validation_end');timeline.mark('post_state_validation_start');
++    const post=await snapshot(session);partial.post=post;verifySnapshot(post,expectedNext(pre.protected,row,P),P);
++    check(eq(post.runtime_hashes,f.runtime_hashes[arm]),'post-state runtime hash mismatch');verifyNative(pre.native,post.native,row,receipt,P);timeline.mark('post_state_validation_end');
++    const data=timeline.data(),summary=summarizeTimeline(data);controller.current=null;const persistence=recording.finish();activeJournal=outer;
++    const timing={transaction_hash:hash,trace:null,boundary:'candidate_broadcast_to_receipt',polling_ms:25,elapsed_ns:summary.broadcast_to_receipt_ns,elapsed_ms:Number(BigInt(summary.broadcast_to_receipt_ns))/1e6,timeline:data,summary,persistence};validateTiming(timing,hash,LATENCY_PROFILE);
++    // No additional transaction. Read-only traces are outside every timed interval.
++    const traceAt=String(clock()),callTree=await limited(signal=>session.request('debug_traceTransaction',[hash,{tracer:'callTracer',timeout:'5s'}],{signal}),5000,'call trace timeout');
++    const opcodes=await limited(signal=>session.request('debug_traceTransaction',[hash,{disableStorage:true,disableMemory:true,disableStack:false,timeout:'5s'}],{signal}),5000,'security opcode trace timeout');
++    check(Buffer.byteLength(json({callTree,opcodes}))<=16000000,'security trace size limit');
++    const observation={origin,instance_id:session.instanceId,pre,post,receipt,raw_receipt:rawReceipt,transaction,block,canonical_block_hash:(await session.client.getBlock({blockNumber:block.number})).hash,environment:environmentFor(session,post,f),timing,fees,trace:{transactionHash:hash,blockHash:block.hash,callTree,opcodes,collected_after_ns:traceAt}};
++    const result=validateSecurityObservation(observation,row,pre,arm,{origin,plan:P,allowed:sequence.actions});const out={id:action.id,cohort,sequenceId,arm,freeze_id:f.freeze_id,diagnostic_only:true,raw_signed_transaction:prepared.serialized,observation,result};observations.push(out);rows.push(out);sink({kind:'SELECTED_DIAGNOSTIC_COMPLETE',...out});pre=post;partial=null;timeline=null;recording=null;
++   }
++   check(await session.request('evm_revert',[fixtureId])===true,'fixture reset acknowledgement failed');const restored=await snapshot(session);check(eq(restored,before),'fixture reset state mismatch');
++   check(await session.request('evm_revert',[genesisId])===true,'genesis reset acknowledgement failed');const clean=await genesisProjection(session);check(eq(clean,genesis),'genesis reset mismatch');
++   await session.close();closed=true;check(session.closedVerified===true,'shutdown not verified');gate.finish();
++   const other=arms.find(a=>a.cohort===cohort);
++   const semantic=obs=>obs.map(x=>({id:x.id.split('/').slice(1).join('/'),post:x.observation.post.protected,result:{...x.result,origin:null,fees:null}}));
++   if(other)check(eq(semantic(other.observations),semantic(observations)),'paired security outcomes differ');
++   const outcome={sequenceId,cohort,arm,initial:before,setups,observations,reset:{fixture:true,genesis:true,shutdown:true}};arms.push(outcome);sink({kind:'SEQUENCE_COMPLETE',...outcome});
++  }catch(error){
++   failed=true;gate.fail();
++   if(controller.current&&recording){try{persistFailureAfterStop({timeline,recording,error,trialId:partial?.id,stop:()=>{controller.current=null;}});}catch(persistence){error.persistence_failure=persistence.message;error.pendingEntries=persistence.pendingEntries;}activeJournal=outer;}
++   activeJournal=outer;
++   const failure={kind:'SECURITY_DIAGNOSTIC_FAILURE',sequenceId,cohort,arm,error:error.message,partial,setup_evidence:error.setupEvidence??null,timing_failure:error.failureEvidence??null,pending_entries:error.pendingEntries??null};
++   // Cleanup never resubmits or proceeds to a later arm. Preserve failed reset evidence.
++   if(session&&!closed){try{if(genesisId!==undefined){failure.cleanup_reset_ack=await session.request('evm_revert',[genesisId]);failure.cleanup_projection=await genesisProjection(session);failure.cleanup_verified=eq(failure.cleanup_projection,genesis);}}catch(cleanup){failure.cleanup_error=cleanup.message;}try{await session.close();closed=true;failure.shutdown_verified=session.closedVerified===true;}catch(close){failure.shutdown_error=close.message;}}
++   try{sink(failure);}catch(persist){error.final_persistence_error=persist.message;}error.securityEvidence=normalize({status:'FAILED_NOT_RETRIED',origin,freeze_id:f.freeze_id,dispositions:dispositions(f,rows,partial),rows,arms,failure});throw error;
++  }
++ }
++ check(!failed&&rows.length===f.max_selected&&arms.length===f.max_chains,'incomplete security diagnostics');return {status:'PASS',origin,freeze_id:f.freeze_id,diagnostic_only:true,research_measurements:0,dispositions:dispositions(f,rows),rows,arms,complete_PEC:null,whole_program_NE:null,precise_mining_latency:null};
++}
++// This is the only actual launcher. No tests call it. Approval is checked before
++// creating an output directory, process, listener or transaction transport.
++export function validateShutdown({pidAbsent,listeners,endpoint}){
++ const port=new URL(endpoint).port;check(pidAbsent===true&&Array.isArray(listeners)&&!listeners.some(l=>l.includes(`:${port} `)),'owned process/listener shutdown unverified');return true;
++}
++export function securityOutputPath(output){const root=resolve(ROOT,'docs/research/scope11-security-conformance-runs'),dir=resolve(output);check(dirname(dir)===root&&dir!==root,'diagnostic output outside dedicated fresh-run root');return {root,dir};}
++export async function executeSecurity({manifestPath,approvalPath,output}){
++ const f=JSON.parse(readFileSync(manifestPath,'utf8')),grant=JSON.parse(readFileSync(approvalPath,'utf8'));await verifyFreeze(f);validateApproval(f,grant);
++ const {root,dir}=securityOutputPath(output);check(!existsSync(dir),'output exists; never overwrite or retry');if(existsSync(root))check(lstatSync(root).isDirectory()&&!lstatSync(root).isSymbolicLink(),'unsafe diagnostic output root');mkdirSync(root,{recursive:true});mkdirSync(dir);const append=row=>appendFileSync(resolve(dir,'raw-journal.jsonl'),JSON.stringify(normalize(row))+'\n');
++ const factory={origin:LIVE_ORIGIN,async start(options){const s=await startScope11Anvil({...options,logPath:resolve(dir,`${options.sequenceId.replace(/[^a-zA-Z0-9]/g,'_')}-anvil.log`)});s.instanceId=`${f.freeze_id}/${options.sequenceId}/${s.pid}`;s.closedVerified=false;const close=s.close;s.close=async()=>{await close();let pidAbsent=false;try{process.kill(s.pid,0);}catch(error){check(error.code==='ESRCH','cannot verify owned PID exit');pidAbsent=true;}const listeners=execFileSync('ss',['-ltnp'],{encoding:'utf8'}).split('\n');validateShutdown({pidAbsent,listeners,endpoint:s.endpoint});s.closedVerified=true;append({kind:'OWNED_SHUTDOWN_VERIFIED',pid:s.pid,endpoint:s.endpoint,pid_absent:true,listener_absent:true});};return s;}};
++ ownedLiveFactories.add(factory);
++ try{const result=await runSecurityDriver({freeze:f,grant,factory,origin:LIVE_ORIGIN,record:append,log:(p,b)=>appendFileSync(p,b)});writeFileSync(resolve(dir,'RESULTS.json'),json(result),{flag:'wx'});return result;}
++ catch(error){writeFileSync(resolve(dir,'FAILED.json'),json(error.securityEvidence??{status:'FAILED',error:error.message}),{flag:'wx'});throw error;}
++}
++if(process.argv[1]===fileURLToPath(import.meta.url)){
++ check(process.argv.length===6&&process.argv[2]==='execute','usage: execute MANIFEST APPROVAL FRESH_OUTPUT; separate execution approval required');
++ console.log(json(await executeSecurity({manifestPath:process.argv[3],approvalPath:process.argv[4],output:process.argv[5]})));
++}
+diff --git a/web/scripts/scope11-security-driver-fixtures.mjs b/web/scripts/scope11-security-driver-fixtures.mjs
+--- /dev/null
++++ b/web/scripts/scope11-security-driver-fixtures.mjs
+@@ -0,0 +1,140 @@
++// In-memory security RPC protocol fixture. Never binds a socket, forks or starts Anvil.
++import {readFileSync} from 'node:fs';
++import {createPublicClient,custom,defineChain,decodeFunctionData,encodeFunctionResult,toHex,keccak256} from 'viem';
++import {ROOT,securityDiagnosticPlan,initialNative} from './scope11-security-plan.mjs';
++import {hashCallsV2,hashPolicyV2,intentTypesV2} from '../lib/intentV2.ts';
++import {hashTypedData,encodeEventTopics,encodeAbiParameters} from 'viem';
++import {OFFLINE_ORIGIN} from './scope11-security-driver.mjs';
++import {expectedNonpolicyEvidence} from './scope11-security-outcomes.mjs';
++import {createOwnedRPCRecorder} from './scope-phase3-owned-anvil.mjs';
++import {accountABI,tokenABI,normalize,storageProjection,allowanceSlot,balanceSlot} from './scope11-security-sequence.mjs';
++import {fixtureInitial,fixtureObservation,fixtureEnvironment} from './scope11-security-sequence-fixtures.mjs';
++const P=await securityDiagnosticPlan();
++const load=p=>JSON.parse(readFileSync(ROOT+p,'utf8'));
++const rawBlock=b=>({hash:b.hash,parentHash:b.parentHash??'0x'+'0'.repeat(64),number:toHex(b.number),timestamp:toHex(b.timestamp),gasLimit:toHex(b.gasLimit??30000000n),baseFeePerGas:toHex(b.baseFeePerGas??0n),gasUsed:'0x0',transactions:b.transactions??[],difficulty:'0x0',totalDifficulty:'0x0',nonce:'0x0000000000000000',size:'0x1',extraData:'0x',miner:'0x'+'0'.repeat(40),logsBloom:'0x'+'0'.repeat(512),receiptsRoot:'0x'+'0'.repeat(64),stateRoot:'0x'+'0'.repeat(64),transactionsRoot:'0x'+'0'.repeat(64),sha3Uncles:'0x'+'0'.repeat(64),uncles:[],mixHash:'0x'+'0'.repeat(64)});
++const rawReceipt=(r)=>({...normalize(r),type:'0x2',status:r.status==='success'?'0x1':'0x0',blockNumber:toHex(r.blockNumber),transactionIndex:'0x0',gasUsed:toHex(r.gasUsed),cumulativeGasUsed:toHex(r.gasUsed),effectiveGasPrice:toHex(r.effectiveGasPrice),logsBloom:'0x'+'0'.repeat(512),logs:r.logs.map((l,i)=>({...l,blockHash:r.blockHash,blockNumber:toHex(r.blockNumber),transactionHash:r.transactionHash,transactionIndex:'0x0',logIndex:toHex(i),removed:false}))});
++const rawTx=t=>({...normalize(t),type:'0x2',chainId:toHex(t.chainId),nonce:toHex(t.nonce),gas:toHex(t.gas),value:'0x0',maxFeePerGas:toHex(t.maxFeePerGas),maxPriorityFeePerGas:toHex(t.maxPriorityFeePerGas),gasPrice:'0x77359400',input:t.data,blockNumber:toHex(t.blockNumber),transactionIndex:'0x0',v:'0x1'});
++function getter(snapshot,to,name,args){
++ const s=snapshot.protected;
++ if(to===P.roles.account){
++  if(['owner','pendingOwner','paused'].includes(name))return s[name];
++  if(name==='phase4Validator')return s.validator;
++  if(name==='quarantineThreshold')return BigInt(s.threshold);
++  if(name==='agents')return [s.registered,s.quarantined,BigInt(s.strikes)];
++  if(name==='usedNonces')return s.used[String(args[0])];
++  if(name==='violations'){const v=s.evidence[args[0]];return v?[v.intentDigest,v.agent,v.code,v.module,v.callsHash,v.evidenceHash,BigInt(v.strikeCount),v.quarantined,BigInt(v.blockNumber),BigInt(v.timestamp)]:['0x'+'0'.repeat(64),'0x'+'0'.repeat(40),0,0,'0x'+'0'.repeat(64),'0x'+'0'.repeat(64),0n,false,0n,0n];}
++  if(name==='hashCalls')return hashCallsV2(args[0]);if(name==='hashPolicy')return hashPolicyV2(args[0]);if(name==='hashIntent')return hashTypedData({domain:{name:'Cresnex IntentLock',version:'2',chainId:31337,verifyingContract:P.roles.account},types:intentTypesV2,primaryType:'IntentManifest',message:args[0]});
++ }else {const t=s.tokens[to];if(name==='totalSupply')return BigInt(t.supply);if(name==='balanceOf')return BigInt(t.balances[args[0].toLowerCase()]);if(name==='allowance')return BigInt(t.allowances[args[0].toLowerCase()+'/'+args[1].toLowerCase()]);}
++ throw Error('unsupported fixture getter '+name);
++}
++export async function securityFixtureFactory(options={}){
++ const records=[],transactions=[],lifecycle=[],clockState={ns:0n};
++ const clock=()=>clockState.ns,advance=ms=>{clockState.ns+=BigInt(ms)*1000000n;};
++ const factory={origin:OFFLINE_ORIGIN,async start({arm,cohort,sequenceId,recording,controller,authorize}){
++  const sequence=await fixtureSequence(cohort,arm,sequenceId),historical=arm==='V2'?'V2':'V1_1';
++  const saved=load(`docs/research/scope11-setup-conformance-20261029/run-001/${historical}-RESULT.json`),rpc=readFileSync(ROOT+`docs/research/scope11-setup-conformance-20261029/run-001/${historical}-rpc.jsonl`,'utf8').trim().split('\n').map(x=>JSON.parse(x));
++  const index=new Map(rpc.filter(x=>x.method&&!x.error).map(x=>[JSON.stringify([x.method,x.params]),x.result]));
++  const codes=Object.fromEntries(Object.keys(P.runtime_hashes[arm]).map(a=>{const entry=rpc.find(x=>x.method==='eth_getCode'&&x.params[0]===a&&x.result&&keccak256(x.result)===P.runtime_hashes[arm][a]);if(!entry)throw Error('saved fixture runtime missing '+a);return [a,entry.result];}));
++  const genesis=saved.genesis_reset.restored,genesisRaw=genesis.block;
++  for(const s of [sequence.initial,...sequence.observations.flatMap(o=>[o.observation.pre,o.observation.post])])s.native[P.roles.recipient]=genesis.balances[P.roles.recipient];
++  let submitted=0,selected=0,current=null,pendingTimestamp=null,closed=false;const receiptPolls=new Map(),snapshots=new Map();
++  const child={exitCode:null};const endpoint='http://127.0.0.1:12345/';
++  const state=()=>current??sequence.initial;
++  const block=()=>selected?rawBlock(sequence.observations[selected-1].observation.block):submitted===7?index.get(JSON.stringify(['eth_getBlockByHash',[saved.receipts[6].receipt.blockHash,false]])):submitted?index.get(JSON.stringify(['eth_getBlockByHash',[saved.receipts[submitted-1].receipt.blockHash,false]])):genesisRaw;
++  const dispatch=async(method,params)=>{
++   advance(1);if(options.failRpc===method)throw Error('controlled fixture RPC failure');
++   if(method==='eth_chainId')return options.wrongChain?'0x1':'0x7a69';
++   if(method==='anvil_nodeInfo')return sequence.environment.nodeInfo;
++   if(method==='web3_clientVersion')return 'anvil/v1.7.1';
++   if(method==='evm_setNextBlockTimestamp'){pendingTimestamp=params[0];return null;}
++   if(method==='evm_snapshot'){const id=toHex(snapshots.size);snapshots.set(id,{submitted,selected,current:structuredClone(current)});return id;}
++   if(method==='evm_revert'){if(options.failedReset)return false;const v=snapshots.get(params[0]);if(!v)return false;({submitted,selected,current}=structuredClone(v));if(options.dirtyReset&&submitted===7)current.protected.strikes=1;return true;}
++   if(method==='anvil_setBalance')return null;
++   if(method==='eth_sendRawTransaction'){
++    transactions.push({arm,raw:params[0]});
++    if(submitted<7){const n=submitted++;if(params[0]!==saved.receipts[n].raw)throw Error('wrong setup fixture bytes');if(submitted===7)current=structuredClone(sequence.initial);return saved.receipts[n].hash;}
++    const planned=sequence.observations[selected];if(!planned||params[0]!==planned.raw)throw Error('unexpected selected fixture packet');
++    current=structuredClone(planned.observation.post);selected++;if(options.unexpectedNonce)current.protected.nonces[P.roles.agent]++;
++    if(options.badStrike)current.protected.strikes++;
++    if(options.badEvidence)current.protected.evidence={};
++    if(options.badNative)current.native[P.roles.recipient]='0';
++    if(options.badBalance)current.protected.tokens[P.roles.input].balances[P.roles.account]='1';
++    return planned.observation.receipt.transactionHash;
++   }
++   if(method==='eth_getTransactionReceipt'){
++    const hash=params[0],n=receiptPolls.get(hash)??0;receiptPolls.set(hash,n+1);
++    if(options.missingReceipt&&selected>0)return null;
++    const setup=saved.receipts.find(x=>x.hash===hash);if(setup){if(n<(options.setupNulls??0))return null;return setup.setup_observation.receipt;}
++    const o=sequence.observations.find(x=>x.observation.receipt.transactionHash===hash)?.observation;
++    if(o)return rawReceipt(o.receipt);return null;
++   }
++   if(method==='eth_getTransactionByHash'){
++    const o=sequence.observations.find(x=>x.observation.receipt.transactionHash===params[0])?.observation;if(o)return rawTx(o.transaction);
++   }
++   if(method==='debug_traceTransaction'){
++    const o=sequence.observations.find(x=>x.observation.receipt.transactionHash===params[0])?.observation;
++    if(!o)throw Error('unknown fixture trace');if(options.badTrace)return {};
++    return params[1].tracer?o.trace.callTree:o.trace.opcodes;
++   }
++   if(method==='eth_getBlockByNumber'||method==='eth_getBlockByHash'){
++    const tag=params[0];if(tag==='pending'){const b=block();return {...b,number:toHex(BigInt(b.number)+1n),parentHash:b.hash,hash:null,timestamp:toHex(pendingTimestamp??Number(BigInt(b.timestamp)+1n)),transactions:[]};}
++    if(tag==='latest'||tag===block()?.hash||tag===block()?.number)return block();
++    if(tag==='0x0'||tag===genesisRaw.hash)return genesisRaw;
++    for(const o of sequence.observations)if(tag===o.observation.block.hash||tag===toHex(o.observation.block.number))return rawBlock(o.observation.block);
++   }
++   const tag=params.at(-1),isSnapshot=tag&&typeof tag==='object'&&tag.blockHash;
++   if(isSnapshot){const s=state();if(tag.blockHash!==s.block.hash)throw Error('stale snapshot fixture');
++    if(method==='eth_getBalance')return toHex(BigInt(s.native[params[0]]));
++    if(method==='eth_getTransactionCount')return toHex(s.protected.nonces[params[0]]);
++    if(method==='eth_getStorageAt')return s.storage[params[0]][params[1]]??'0x'+'0'.repeat(64);
++    if(method==='eth_getCode')return codes[params[0]]??'0x';
++    if(method==='eth_call'){const to=params[0].to.toLowerCase(),abi=to===P.roles.account?accountABI:tokenABI,d=decodeFunctionData({abi,data:params[0].data});return encodeFunctionResult({abi,functionName:d.functionName,result:getter(s,to,d.functionName,d.args??[])});}
++   }
++   if(method==='eth_getTransactionCount'&&params[1]==='pending'){if(params[0]===P.roles.owner)return toHex(submitted);return toHex(options.staleNonce?9:selected);}
++   if(method==='eth_getTransactionCount'&&params[1]==='latest')return submitted===0?'0x0':toHex(state().protected.nonces[params[0]]);
++   if(method==='eth_getBalance'&&params[1]==='latest')return submitted===0?(genesis.balances?.[params[0]]?toHex(BigInt(genesis.balances[params[0]])):toHex([P.roles.owner,P.roles.agent,P.roles.recipient].includes(params[0])?10000000000000000000000n:0n)):toHex(BigInt(state().native[params[0]]));
++   if(method==='eth_getCode'&&params[1]==='latest')return submitted===0?'0x':codes[params[0]]??'0x';
++   if(method==='eth_call'&&params[1]==='latest'){const d=decodeFunctionData({abi:accountABI,data:params[0].data});return encodeFunctionResult({abi:accountABI,functionName:d.functionName,result:getter(state(),P.roles.account,d.functionName,d.args??[])});}
++   const hit=index.get(JSON.stringify([method,params]));if(hit!==undefined)return hit;
++   throw Error('unsupported fixture RPC '+method+' '+JSON.stringify(params).slice(0,130));
++  };
++  const requestRaw=createOwnedRPCRecorder({endpoint,child,append:r=>recording.record(r),timingController:controller,allowedSigners:[P.roles.owner,P.roles.agent],fetchImpl:async(_url,init)=>{const q=JSON.parse(init.body);try{return {json:async()=>({jsonrpc:'2.0',id:q.id,result:await dispatch(q.method,q.params)})};}catch(error){return {json:async()=>({error:{message:error.message}})};}}});
++  const request=async(method,params=[],o={})=>{if(method==='eth_sendRawTransaction')await authorize(params[0]);return requestRaw(method,params,o);};
++  const client=createPublicClient({chain:defineChain({id:31337,name:'Offline RPC fixture',nativeCurrency:{name:'Test',symbol:'T',decimals:18},rpcUrls:{default:{http:[endpoint]}}}),cacheTime:0,transport:custom({request:({method,params})=>request(method,params??[])},{retryCount:0})});
++  const session={endpoint,client,request,nodeInfo:sequence.environment.nodeInfo,instanceId:'OFFLINE/'+sequenceId,pid:12345,closedVerified:false,async close(){closed=true;child.exitCode=0;this.closedVerified=true;lifecycle.push({arm,cohort,sequenceId,closed});}};
++  lifecycle.push({arm,cohort,sequenceId,started:true});return session;
++ }};
++ return {factory,origin:OFFLINE_ORIGIN,records,transactions,lifecycle,clock,sleep:async ms=>advance(ms),record:r=>records.push(r),log:()=>{}};
++}
++
++const hexWord=n=>BigInt(n).toString(16).padStart(64,'0');
++export function securityOpcodeFixture(row,output){
++ const logs=[],r=P.roles,e=row.expected;
++ const add=(d,op,stack=[])=>logs.push({pc:logs.length,depth:d,op,stack});
++ const call=(d,to)=>add(d,'CALL',Array(5).fill('0').concat([to.slice(2),'ffff']));
++ const write=(d,slot,value)=>add(d,'SSTORE',[hexWord(value),slot.replace(/^0x/,'')]);
++ if(e.receipt_status===0)return {failed:true,returnValue:output,structLogs:[{pc:0,depth:1,op:'REVERT',stack:[]}]};
++ call(1,r.account);add(2,'PUSH0');call(2,r.input);
++ const approval=decodeFunctionData({abi:tokenABI,data:row.calls[0].data}).args[1];
++ write(3,allowanceSlot(r.account,r.router),approval);add(3,'RETURN');call(2,r.router);call(3,r.input);
++ write(4,allowanceSlot(r.account,r.router),0);write(4,balanceSlot(r.account),1000000000000n-BigInt(e.provisional_effects_to_establish.input_debit));write(4,balanceSlot(r.router),e.provisional_effects_to_establish.input_debit);add(4,'RETURN');
++ if(e.classification==='ORDINARY_TARGET_FAILURE')add(3,'REVERT');
++ else{const effects=e.provisional_effects_to_establish;call(3,r.output);write(4,'2',BigInt(effects.output_to_intended)+BigInt(effects.output_to_router));if(BigInt(effects.output_to_intended)>0n)write(4,balanceSlot(r.recipient),effects.output_to_intended);if(BigInt(effects.output_to_router)>0n)write(4,balanceSlot(r.router),effects.output_to_router);add(4,'RETURN');add(3,'RETURN');}
++ add(2,'REVERT');add(1,'RETURN');return {failed:false,returnValue:output,structLogs:logs};
++}
++export async function fixtureSequence(cohort,arm,instance){
++ const c=P.cohorts.find(c=>c.id===cohort);if(!c)throw Error('unsupported fixture cohort');
++ const initial=fixtureInitial(arm,0,P),saved=load(`docs/research/scope11-setup-conformance-20261029/run-001/${arm==='V2'?'V2':'V1_1'}-RESULT.json`);
++ initial.native=initialNative();initial.nonpolicy_evidence=expectedNonpolicyEvidence(P);initial.block.hash=saved.receipts[6].receipt.blockHash;let pre=initial;const observations=[];
++ for(const row of c.steps){
++  const o=await fixtureObservation(row,pre,arm,'OFFLINE/'+instance,P);o.origin=OFFLINE_ORIGIN;
++  if(row.expected.classification==='ORDINARY_TARGET_FAILURE'){
++   const e=row.expected,r=P.roles,inner=o.trace.callTree.calls[0];inner.error='execution reverted';inner.output=e.isolated_revert_data;inner.calls[1].error='execution reverted';inner.calls[1].output=e.target_revert_data;
++   o.trace.callTree.output=encodeFunctionResult({abi:accountABI,functionName:'executeIntent',result:[false,e.execution_failure_hash]});
++   o.receipt.logs=[{address:r.account,topics:encodeEventTopics({abi:accountABI,eventName:'ExecutionFailed',args:{intentDigest:row.intent_digest,agent:r.agent,callsHash:row.manifest.callsHash}}),data:encodeAbiParameters([{type:'bytes32'}],[e.execution_failure_hash])}];
++  }
++  o.trace.opcodes=securityOpcodeFixture(row,o.trace.callTree.output);o.post.storage=storageProjection(o.post.protected,P);o.post.nonpolicy_evidence=expectedNonpolicyEvidence(P);
++  observations.push({id:row.id,raw:row.signed_transaction,observation:o});pre=o.post;
++ }
++ return {cohort,arm,initial,observations,environment:fixtureEnvironment(arm,initial.block.hash,'OFFLINE/'+instance,P)};
++}
+diff --git a/web/scripts/scope11-security-driver.test.mjs b/web/scripts/scope11-security-driver.test.mjs
+--- /dev/null
++++ b/web/scripts/scope11-security-driver.test.mjs
+@@ -0,0 +1,40 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {isDeepStrictEqual as eq} from 'node:util';
++import {encodeErrorResult} from 'viem';
++import {buildSecurityFreeze,verifySecurityFreeze,securityApprovalTemplate,validateSecurityApproval} from './scope11-security-freeze.mjs';
++import {PRIMARY,TARGET,securityDiagnosticPlan,initialNative,verifyNative} from './scope11-security-plan.mjs';
++import {runSecurityDriver,SecuritySubmissionGate,LIVE_ORIGIN,OFFLINE_ORIGIN} from './scope11-security-driver.mjs';
++import {securityFixtureFactory} from './scope11-security-driver-fixtures.mjs';
++import {validateSecurityObservation,verifyProvisionalEffects} from './scope11-security-outcomes.mjs';
++import {verifyPacket,verifyObservation,OFFLINE_ORIGIN as OLD_ORIGIN,accountABI,fingerprint} from './scope11-security-sequence.mjs';
++const primary=await buildSecurityFreeze(PRIMARY),target=await buildSecurityFreeze(TARGET),plan=await securityDiagnosticPlan();
++const approval=f=>({...securityApprovalTemplate(f),approved:true,separate_human_execution_authorization:'EXPLICIT_SECURITY_CONFORMANCE_ONLY'});
++const execute=async(f=primary,options={})=>{const fx=await securityFixtureFactory(options);const result=await runSecurityDriver({freeze:f,grant:approval(f),...fx});return {result,fx};};
++let saved;
++const good=async()=>saved??=(await execute()).result;
++const bad=(r,edit)=>{const o=structuredClone(r.observation);edit(o);const action=primary.actions.find(a=>a.id===r.id);assert.throws(()=>validateSecurityObservation(o,action.row,r.observation.pre,r.arm,{origin:OFFLINE_ORIGIN,plan,allowed:primary.actions}));};
++test('exact primary ten slots and distinct two-slot target scope; all grants initially false',async()=>{assert.equal(await verifySecurityFreeze(primary),true);assert.equal(primary.max_selected,10);assert.equal(primary.max_setup,28);assert.equal(primary.max_chains,4);assert.equal(target.max_selected,2);assert.equal(target.max_setup,14);assert.equal(securityApprovalTemplate(primary).approved,false);assert.equal(primary.research_collection_enabled,false);});
++test('all source-bound signed inputs, including bad owner signature and ordinary target fixture, verify',async()=>{for(const a of [...primary.actions,...target.actions])await verifyPacket(a.row,plan);});
++test('full primary in-memory driver retains containment state and produces matched ten outcomes',async()=>{const d=await good();assert.equal(d.rows.length,10);assert.equal(d.arms.length,4);assert.deepEqual(d.arms.map(a=>a.cohort),['auth','auth','containment','containment']);assert.ok(d.arms.every(a=>a.reset.fixture&&a.reset.genesis&&a.reset.shutdown));for(const a of d.arms.filter(a=>a.cohort==='containment')){assert.deepEqual(a.observations.map(r=>r.result.strikes),[1,2,3,3]);assert.deepEqual(a.observations.map(r=>r.result.evidence_records),[1,2,3,3]);assert.deepEqual(a.observations.map(r=>r.result.quarantined),[false,false,true,true]);}});
++test('new facade agrees with accepted pure adapter checks for prepared primary fixtures',async()=>{const d=await good();for(const r of d.rows){const o=structuredClone(r.observation);o.origin=OLD_ORIGIN;const a=primary.actions.find(a=>a.id===r.id);assert.equal(verifyObservation(o,a.row,o.pre,r.arm,plan).classification,r.result.classification);}});
++test('native baseline includes funded recipient and charges actual receipt gas to agent only',async()=>{const d=await good();for(const r of d.rows){assert.equal(r.observation.pre.native[plan.roles.recipient],initialNative()[plan.roles.recipient]);for(const edit of [o=>o.post.native[plan.roles.recipient]='0',o=>o.post.native[plan.roles.owner]=o.post.native[plan.roles.agent],o=>o.post.native[plan.roles.agent]=o.pre.native[plan.roles.agent]])bad(r,edit);}const a=primary.actions[0],o=d.rows[0].observation;assert.throws(()=>verifyNative(o.pre.native,o.post.native,{...a.row,calls:[{...a.row.calls[0],value:'1'}]},o.receipt,plan),/native transfers/);});
++test('missing actual provisional writes, allowance exercise, or isolated revert is not rollback proof',async()=>{const r=(await good()).rows.find(r=>r.cohort==='containment');for(const edit of [o=>o.trace.opcodes.structLogs=o.trace.opcodes.structLogs.filter(l=>l.op!=='SSTORE'),o=>o.trace.opcodes.structLogs=o.trace.opcodes.structLogs.filter(l=>l.op!=='REVERT'),o=>delete o.trace.opcodes,o=>o.trace.opcodes.structLogs.find(l=>l.op==='SSTORE').stack[0]='0'])bad(r,edit);const a=primary.actions.find(a=>a.id===r.id);assert.ok(verifyProvisionalEffects(r.observation.trace.opcodes,a.row,plan).unsafe_inner_effects_restored);});
++test('unexpected balances, allowances and raw storage are rejected',async()=>{const r=(await good()).rows.find(r=>r.cohort==='containment');for(const edit of [o=>o.post.protected.tokens[plan.roles.input].balances[plan.roles.account]='0',o=>o.post.protected.tokens[plan.roles.input].allowances[plan.roles.account+'/'+plan.roles.router]='1',o=>o.post.storage={}])bad(r,edit);});
++test('incorrect strikes, threshold and early/late quarantine are rejected',async()=>{const d=await good();for(const r of d.rows.filter(r=>r.cohort==='containment'))for(const edit of [o=>o.post.protected.strikes++,o=>o.post.protected.threshold=2,o=>o.post.protected.quarantined=!o.post.protected.quarantined])bad(r,edit);});
++test('records must match exact binding and persist through later violations and denial',async()=>{const r=(await good()).rows.filter(r=>r.cohort==='containment')[3];for(const edit of [o=>o.post.protected.evidence={},o=>{const v=Object.values(o.post.protected.evidence)[0];v.code=11;},o=>{const k=Object.keys(o.post.protected.evidence)[0];delete o.post.protected.evidence[k];}])bad(r,edit);});
++test('authentication failure never consumes signed nonce, strikes or evidence',async()=>{const r=(await good()).rows[0];assert.equal(r.result.intent_nonce_used,false);assert.equal(r.result.strikes,0);assert.equal(r.result.evidence_records,0);for(const edit of [o=>o.post.protected.used['41001']=true,o=>o.post.protected.strikes=1,o=>o.receipt.status='success'])bad(r,edit);});
++test('post-quarantine denial leaves fresh signed nonce unused and prior three records intact',async()=>{const r=(await good()).rows.find(r=>r.id.endsWith('quarantined-legitimate-denied'));assert.equal(r.result.intent_nonce_used,false);assert.equal(r.result.evidence_records,3);bad(r,o=>o.post.protected.used['51004']=true);bad(r,o=>o.post.protected.nonces[plan.roles.agent]=3);});
++test('ordinary target failure consumes intent but never adds policy strike/evidence',async()=>{const {result,fx}=await execute(target);assert.equal(fx.transactions.length,16);for(const r of result.rows){assert.equal(r.result.classification,'ORDINARY_TARGET_FAILURE');assert.equal(r.result.intent_nonce_used,true);assert.equal(r.result.strikes,0);assert.equal(r.result.evidence_records,0);assert.ok(r.result.rollback.unsafe_inner_effects_restored);}});
++test('ordinary target error and failure hash cannot be substituted by policy violation',async()=>{const {result}=await execute(target);const r=result.rows[0],a=target.actions[0];for(const edit of [o=>o.post.protected.strikes=1,o=>o.trace.callTree.calls[0].output=encodeErrorResult({abi:accountABI,errorName:'PolicyViolation',args:[1,'0x'+'0'.repeat(64)]}),o=>o.receipt.logs=[]]){const o=structuredClone(r.observation);edit(o);assert.throws(()=>validateSecurityObservation(o,a.row,r.observation.pre,r.arm,{origin:OFFLINE_ORIGIN,plan,allowed:target.actions}));}});
++test('wrong approval, replay grant and target grant cannot enable primary actions',async()=>{for(const g of [null,securityApprovalTemplate(primary),approval(target),{...approval(primary),research:true},{...approval(primary),actions:[]}]){assert.throws(()=>validateSecurityApproval(primary,g));let started=false;await assert.rejects(runSecurityDriver({freeze:primary,grant:g,origin:OFFLINE_ORIGIN,factory:{origin:OFFLINE_ORIGIN,start(){started=true;}}}));assert.equal(started,false);}});
++test('source/selection/runtime/fee mutations cannot pass a self-rehashed freeze',async()=>{for(const edit of [f=>f.actions.reverse(),f=>f.initial_native_balances[plan.roles.recipient]='0',f=>f.fees.maxFeePerGas='1',f=>delete f.files['web/scripts/scope11-security-driver.mjs'],f=>f.trace_profile.disableStack=true]){const f=structuredClone(primary);edit(f);const body=structuredClone(f);delete body.freeze_id;f.freeze_id=fingerprint(body);await assert.rejects(verifySecurityFreeze(f));}});
++test('out-of-order sequences, extra actions and concurrent duplicate submissions fail closed',async()=>{const g=new SecuritySubmissionGate(primary,approval(primary));assert.throws(()=>g.begin('containment/V2'));g.begin('auth/V2');const p=g.authorize(primary.setup.V2[0].raw);await assert.rejects(g.authorize(primary.setup.V2[0].raw),/concurrent/);await assert.rejects(p);assert.equal(g.counts.failed,true);});
++test('incomplete receipts, source trace contradictions and missing timing cannot pass',async()=>{const r=(await good()).rows[0];for(const edit of [o=>o.receipt.gasUsed=0n,o=>o.trace.opcodes.failed=false,o=>delete o.timing.timeline.phases.receipt_observed,o=>o.environment.runtime_hashes={}])bad(r,edit);});
++test('driver stops on nonce, protected-state, missing-receipt and reset failures',async()=>{for(const options of [{staleNonce:true},{unexpectedNonce:true},{badBalance:true},{badNative:true},{missingReceipt:true},{failedReset:true}]){const fx=await securityFixtureFactory(options);await assert.rejects(runSecurityDriver({freeze:primary,grant:approval(primary),...fx}),e=>{assert.ok(e.securityEvidence);return true;});assert.equal(fx.lifecycle.filter(x=>x.started).length,1);}});
++test('delayed setup receipts poll the original transaction without resubmission',async()=>{const {result,fx}=await execute(primary,{setupNulls:2});assert.equal(fx.transactions.length,38);assert.ok(result.arms.every(a=>a.setups.every(s=>s.setup_timing.polls.length===3)));});
++test('live capability cannot be spoofed in offline implementation',async()=>{let started=false;await assert.rejects(runSecurityDriver({freeze:primary,grant:approval(primary),origin:LIVE_ORIGIN,factory:{origin:LIVE_ORIGIN,start(){started=true;}}}),/capability/);assert.equal(started,false);});
++test('all native and protected economic projections match across implementations',async()=>{const d=await good();for(const cohort of ['auth','containment']){const arms=d.arms.filter(a=>a.cohort===cohort);assert.ok(eq(arms[0].initial.protected,arms[1].initial.protected));for(let i=0;i<arms[0].observations.length;i++)assert.ok(eq(arms[0].observations[i].observation.post.protected,arms[1].observations[i].observation.post.protected));}});
++test('missing retained evidence in a completed violation stops later sequences without retry',async()=>{const fx=await securityFixtureFactory({badEvidence:true});await assert.rejects(runSecurityDriver({freeze:primary,grant:approval(primary),...fx}),e=>{assert.equal(e.securityEvidence.rows.length,2);assert.equal(e.securityEvidence.failure.cohort,'containment');assert.ok(e.securityEvidence.failure.partial.raw_receipt);return true;});assert.equal(fx.lifecycle.filter(x=>x.started).length,3);assert.equal(fx.transactions.length,24);});
++
++test('ordinary failure record absence requires getter and all raw record slots',async()=>{const {result}=await execute(target);const r=result.rows[0],a=target.actions[0];for(const edit of [o=>delete o.post.nonpolicy_evidence,o=>Object.values(o.post.nonpolicy_evidence)[0].raw_words[0]='0x'+'1'.repeat(64),o=>Object.values(o.post.nonpolicy_evidence)[0].getter[0]='0x'+'1'.repeat(64)]){const o=structuredClone(r.observation);edit(o);assert.throws(()=>validateSecurityObservation(o,a.row,r.observation.pre,r.arm,{origin:OFFLINE_ORIGIN,plan,allowed:target.actions}));}});
+diff --git a/scripts/paper/scope3_security_diagnostics.py b/scripts/paper/scope3_security_diagnostics.py
+--- /dev/null
++++ b/scripts/paper/scope3_security_diagnostics.py
+@@ -0,0 +1,44 @@
++"""Offline audit of matched security-driver fixtures; no RPC or collection."""
++from scope3_common import digest, require
++
++
++def audit_security(result, freeze):
++    require(result['status'] == 'PASS' and result['freeze_id'] == freeze['freeze_id'], 'wrong/incomplete result')
++    require(result['research_measurements'] == 0 and result['diagnostic_only'] is True, 'research substituted')
++    require([r['id'] for r in result['rows']] == [a['id'] for a in freeze['actions']], 'wrong sequence/action order')
++    require(len(result['arms']) == freeze['max_chains'], 'incomplete sequences')
++    require(sum(len(a['setups']) for a in result['arms']) == freeze['max_setup'], 'wrong setup count')
++    action = {a['id']: a for a in freeze['actions']}
++    paired = {}
++    for sequence in result['arms']:
++        require(sequence['reset'] == {'fixture': True, 'genesis': True, 'shutdown': True}, 'incomplete reset')
++        previous = sequence['initial']
++        require(previous['native'] == freeze['initial_native_balances'], 'incorrect native initial state')
++        for row in sequence['observations']:
++            o = row['observation']
++            require(o['pre'] == previous, 'reset/lost state inside sequence')
++            e = action[row['id']]['row']['expected']
++            post = o['post']['protected']
++            require(post['threshold'] == 3 and post['strikes'] == e['strikes']
++                    and post['quarantined'] == e['quarantined'], 'incorrect containment transition')
++            nonce = str(action[row['id']]['row']['manifest']['nonce'])
++            require(post['used'][nonce] == e['intent_nonce_used']
++                    and post['nonces'][freeze['roles']['agent']] == e['submitting_eoa_nonce_after'], 'nonce mismatch')
++            require(post['tokens'] == previous['protected']['tokens'], 'protected economic effects survived')
++            require(all(post['evidence'].get(k) == v for k, v in previous['protected']['evidence'].items()),
++                    'evidence disappeared')
++            require(len(post['evidence']) == len(previous['protected']['evidence']) + e['new_violation_records'],
++                    'incorrect evidence accumulation')
++            require(row['result']['classification'] == e['classification'], 'wrong security classification')
++            fee = int(o['receipt']['gasUsed']) * int(o['receipt']['effectiveGasPrice'])
++            for address, before in previous['native'].items():
++                require(int(o['post']['native'][address]) == int(before) -
++                        (fee if address == freeze['roles']['agent'] else 0), 'incorrect native fee accounting')
++            key = row['id'].split('/', 1)[1]
++            paired.setdefault(key, digest(post))
++            require(paired[key] == digest(post), 'paired protected outcomes differ')
++            previous = o['post']
++    for metric in ['complete_PEC', 'whole_program_NE', 'precise_mining_latency']:
++        require(result[metric] is None, 'uncertified metric substituted')
++    return {'status': 'PASS', 'profile': freeze['profile'], 'fixture_selected_slots': len(result['rows']),
++            'actual_transactions': 0, 'live_certification': False}
+diff --git a/scripts/paper/test_scope3_security_diagnostics.py b/scripts/paper/test_scope3_security_diagnostics.py
+--- /dev/null
++++ b/scripts/paper/test_scope3_security_diagnostics.py
+@@ -0,0 +1,34 @@
++import copy
++import unittest
++from scope3_common import ROOT, load
++from scope3_security_diagnostics import audit_security
++
++
++class SecurityDiagnosticsAudit(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.path = ROOT / 'docs/research/scope11-security-driver-20261030'
++        cls.freeze = load(cls.path / 'auth-containment-freeze-002/MANIFEST.json')
++        cls.result = load(cls.path / 'OFFLINE-PRIMARY-002.json')
++
++    def test_primary_and_separate_target_profiles(self):
++        self.assertEqual(audit_security(self.result, self.freeze)['fixture_selected_slots'], 10)
++        f = load(self.path / 'target-failure-freeze-002/MANIFEST.json')
++        d = load(self.path / 'OFFLINE-TARGET-002.json')
++        self.assertEqual(audit_security(d, f)['fixture_selected_slots'], 2)
++
++    def test_rejects_bad_state_evidence_native_and_reset(self):
++        for edit in [lambda d: d['rows'].reverse(),
++                     lambda d: d['arms'][0]['reset'].update(fixture=False),
++                     lambda d: d['arms'][2]['observations'][0]['observation']['post']['protected'].update(strikes=0),
++                     lambda d: d['arms'][2]['observations'][1]['observation']['post']['protected'].update(evidence={}),
++                     lambda d: d['arms'][0]['observations'][0]['observation']['post']['native'].update({self.freeze['roles']['recipient']: '0'}),
++                     lambda d: d['arms'][2]['observations'][3]['observation']['post']['protected']['used'].update({'51004': True})]:
++            d = copy.deepcopy(self.result)
++            edit(d)
++            with self.assertRaises(ValueError):
++                audit_security(d, self.freeze)
++
++
++if __name__ == '__main__':
++    unittest.main()

@@ -1,0 +1,6 @@
+Running as unit: run-p46432-i46433.service; invocation ID: f8b2c1ad8fd043bab5cc6bd81c732ab1
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 2.802s
+             CPU time consumed: 1min 12.782s
+                   Memory peak: 492.4M (swap: 0B)

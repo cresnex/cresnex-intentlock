@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "selected_transactions": 6,
+  "successful_legitimate_receipts": 4,
+  "expected_structural_revert_receipts": 2,
+  "setup_transactions": 42,
+  "setup_receipt_queries": 46,
+  "selected_receipt_queries": 12,
+  "selected_null_receipts": 6,
+  "min_selected_query_gap_ns": "25159270",
+  "rebroadcasts": 0,
+  "rpc_errors": 0,
+  "exclusions": 0,
+  "timeouts": 0,
+  "lifecycles": [
+    {
+      "id": "scope11/swap-k2-early/V2",
+      "pid": 11417,
+      "endpoint": "http://127.0.0.1:37641/",
+      "exitCode": 0
+    },
+    {
+      "id": "scope11/swap-k2-early/V1.1",
+      "pid": 11439,
+      "endpoint": "http://127.0.0.1:41273/",
+      "exitCode": 0
+    },
+    {
+      "id": "scope11/swap-k8-late/V1.1",
+      "pid": 11460,
+      "endpoint": "http://127.0.0.1:43317/",
+      "exitCode": 0
+    },
+    {
+      "id": "scope11/swap-k8-late/V2",
+      "pid": 11482,
+      "endpoint": "http://127.0.0.1:39891/",
+      "exitCode": 0
+    },
+    {
+      "id": "scope11/reject-missing-input-k8/V2",
+      "pid": 11507,
+      "endpoint": "http://127.0.0.1:34601/",
+      "exitCode": 0
+    },
+    {
+      "id": "scope11/reject-missing-input-k8/V1.1",
+      "pid": 11590,
+      "endpoint": "http://127.0.0.1:40009/",
+      "exitCode": 0
+    }
+  ],
+  "complete_PEC": null,
+  "whole_program_NE": null,
+  "precise_mining_latency": null
+}

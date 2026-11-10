@@ -1,0 +1,136 @@
+{
+  "schema": "scope11-setup-correction-freeze-v2",
+  "mode": "OFFLINE_SETUP_CORRECTION_ONLY",
+  "candidate": "9cf8cdbfe0389bcd26dd596f4acd1393c444a81f0eb30a93afe3503a8b5b1bc8",
+  "proposal_hash": "ec46e7c9ec7b4c200c24004e1098075a4cc432a2c8544398516a3032104a16fa",
+  "proposal_file_sha256": "e06863ff89bb469e6f5bbb22bb6e80dcca7b32bb1e87ca12939dde1ce94d6a00",
+  "order": [
+    "scope11/swap-k2-early/V2",
+    "scope11/swap-k2-early/V1.1",
+    "scope11/swap-k8-late/V1.1",
+    "scope11/swap-k8-late/V2",
+    "scope11/reject-missing-input-k8/V2",
+    "scope11/reject-missing-input-k8/V1.1"
+  ],
+  "environment": {
+    "dependencies": {
+      "openzeppelin-contracts": "e4f70216d759d8e6a64144a9e1f7bbeed78e7079",
+      "forge-std": "77041d2ce690e692d6e03cc812b57d1ddaa4d505"
+    },
+    "forge": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist\n",
+    "anvil": "anvil Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist\n",
+    "solc": "solc, the solidity compiler commandline interface\nVersion: 0.8.26+commit.8a97fa7a.Linux.g++\n",
+    "node": "v22.22.2",
+    "viem": "2.55.8",
+    "binaries": {
+      "forge": "4f77da0810de94325734855d0ad58d70640aa8a5b2a837608ddf8c26da34355c",
+      "anvil": "10c1c727d6c1de973aeb160e59875b9a9a23464d6e74149ee8abb30b3500311b",
+      "solc": "d5f23436f443edb85d8e76906d12f0a86ce0490e7663a9e608efeb7a93f149ef",
+      "node": "81925c0995b5c1427b5d538e6a90ca2fdc4daffb786b09af749beaf7369d4e90"
+    }
+  },
+  "files": {
+    "web/scripts/scope11-experiment.mjs": "c2390436a88cd02102b96eda44628ff7fbf1b2c560da19972e508c694664402f",
+    "web/scripts/scope11-experiment.test.mjs": "b09f7d4b7fd703d16524f64245dc2422e7247cf7cbd91102b139086e4f5ece86",
+    "web/scripts/scope11-owned-anvil.mjs": "c33af69b64a93c39cf6318285cab0861109c2555a4a81d4532c2e4ecb8d6abd6",
+    "contracts/test/research/Scope11EvaluationReadiness.t.sol": "168da0e9b47c1174c8e5d5f7a4ddf50722e46116f2e0a4f678d8a4052ea5cc0d",
+    "web/scripts/scope-phase3-latency.mjs": "21d3eeb9bfe2d8a8c0667ffc5cde65d5beadca1f8e2349dfbfdd35fce2a7f638",
+    "web/scripts/scope-phase3-fixed-fees.mjs": "c5716efc991fd5352842b0818c1789dce66d42932e7e154d8c92e6c6d783266e",
+    "web/scripts/scope-phase3-owned-anvil.mjs": "974a0819a9cece9ada614ba4a4517b816a617e3197486b3b244ad9f577f5dfb6",
+    "web/scripts/paper-fixture-preflight.mjs": "7fa5717ac2427216e419fb70c26ea28c24b602cbc8699a9851cc55a43aeabf48",
+    "contracts/foundry.toml": "c13fdcc6c301c129b7bf7d7c8d5ee0e2c466f8f04ec6bf1a434d4cf3ff981c39",
+    "web/package-lock.json": "11dc5ee25db2c290686ea761bf8d3d446d7c84426a32b7b687fe5a127a41219f",
+    "web/scripts/scope-phase3-v2-adapter.mjs": "a9eff3662ac292540ee634bb65ba723396dddd3096afefc73e44924f01626cba",
+    "docs/research/scope11-anvil-evaluation-20261029/storage-layout-input.json": "e425975aeb6a74bd6a759658a2f8b92309cf408dbc91ab146a6efb3d4ae821b1",
+    "docs/research/scope11-anvil-evaluation-20261029/storage-layout-output.json": "08418ac8a362fc22fffd80b746c93e330c4f4420056a778ab690a009baff4af1",
+    "docs/research/scope11-anvil-evaluation-20261029/full-contract-final.json": "160756d7905258f887cb9b2c2c3f645de8f4d432393d4237b98b3724510d86d6",
+    "docs/research/scope11-anvil-evaluation-20261029/node-regression-summary.json": "c3337cb71a5fb242b968504efb62e3876acd21394075abe446c9994a9b3ed9d1",
+    "docs/research/scope11-anvil-evaluation-20261029/activation-final-005.tap": "282a3a628cb79eed35527f2ff58bb03cfaa9025a873466d12bd3b764732f0c9f",
+    "web/scripts/scope11-experiment-setup-v2.mjs": "5dc1993bf0355d1738245980575a2f27abb63ecb6d22e928ac94aaf7b6a2fe91",
+    "web/scripts/scope11-setup-receipts.mjs": "0b09fa1be0a016cb55d465f43aa4d0cc7a3ac8a77ad303865110b84589a7c7f5",
+    "web/scripts/scope11-setup-receipts.test.mjs": "81242798e47c7f356d279c27c6d4dc45c57f4b6bbb30ad766388df5d72c1299b",
+    "docs/research/scope11-setup-correction-20261029/validation-summary.json": "f5c76d6832acf37f929847fb86c13c77425a1f355a50249c86e863716beefad2"
+  },
+  "chain": {
+    "host": "127.0.0.1",
+    "chainId": 31337,
+    "hardfork": "cancun",
+    "fork": null,
+    "genesis_timestamp": 1700000000,
+    "block_gas_limit": "30000000",
+    "genesis_base_fee": "0",
+    "selected_base_fee": "0",
+    "selected_block_number": 8,
+    "selected_timestamp": 1700000100,
+    "steps_tracing": true
+  },
+  "fees": {
+    "type": "eip1559",
+    "maxFeePerGas": "2000000000",
+    "maxPriorityFeePerGas": "2000000000",
+    "gas": "8000000",
+    "chainId": 31337,
+    "accessList": []
+  },
+  "observer": {
+    "schema": "scope-latency-v2-deadline-wait",
+    "method": "serial-direct-receipt-rpc",
+    "poll_interval_ms": 25,
+    "timeout_ms": 10000,
+    "rpc_timeout_ms": 1000,
+    "max_attempts": 401,
+    "schedule": "immediate first query; subsequent query after prior completion + interval",
+    "retry_rpc_errors": false,
+    "max_wakeups_per_wait": 32,
+    "wait_algorithm": "monotonic-not-before-deadline-with-bounded-resleep"
+  },
+  "setup_transactions": 42,
+  "selected_transactions": 6,
+  "no_retries": true,
+  "complete_PEC": null,
+  "whole_program_NE": null,
+  "precise_mining_latency": null,
+  "measurement": "submission=broadcast_start..RPC ack; receipt observation=ack..receipt_observed; total=preparation_start..post_state_validation_end. Buffered journal; trace after timing; direct observer unchanged.",
+  "approval_basis": "Current approval is offline correction/testing/refreeze only. No live approval is carried forward.",
+  "parent_freeze": "985a29f4231c340ddcd4fe2d0cb541b4ac6d382882014dd178f0eebd87f045d7",
+  "execution_enabled": false,
+  "conformance_authorized": false,
+  "research_authorized": false,
+  "setup_observer": {
+    "schema": "scope11-setup-receipts-v2",
+    "observer": {
+      "schema": "scope-latency-v2-deadline-wait",
+      "method": "serial-direct-receipt-rpc",
+      "poll_interval_ms": 25,
+      "timeout_ms": 10000,
+      "rpc_timeout_ms": 1000,
+      "max_attempts": 401,
+      "schedule": "immediate first query; subsequent query after prior completion + interval",
+      "retry_rpc_errors": false,
+      "max_wakeups_per_wait": 32,
+      "wait_algorithm": "monotonic-not-before-deadline-with-bounded-resleep"
+    },
+    "submission_timeout_ms": 1000,
+    "validation_timeout_ms": 10000,
+    "rpc_timeout_ms": 1000,
+    "resubmit": false,
+    "measurement": "setup diagnostic only; excludes selected-action research latency"
+  },
+  "selected_method_unchanged": true,
+  "source_snapshots": {
+    "web/scripts/scope11-experiment-setup-v2.mjs": {
+      "path": "snapshots/web/scripts/scope11-experiment-setup-v2.mjs",
+      "sha256": "5dc1993bf0355d1738245980575a2f27abb63ecb6d22e928ac94aaf7b6a2fe91"
+    },
+    "web/scripts/scope11-setup-receipts.mjs": {
+      "path": "snapshots/web/scripts/scope11-setup-receipts.mjs",
+      "sha256": "0b09fa1be0a016cb55d465f43aa4d0cc7a3ac8a77ad303865110b84589a7c7f5"
+    },
+    "web/scripts/scope11-setup-receipts.test.mjs": {
+      "path": "snapshots/web/scripts/scope11-setup-receipts.test.mjs",
+      "sha256": "81242798e47c7f356d279c27c6d4dc45c57f4b6bbb30ad766388df5d72c1299b"
+    }
+  },
+  "freeze_id": "7e4e2f220e32b668b9afbf67cb2b443b15b27ea5cbae311720f35fb8241ae3c5"
+}
+

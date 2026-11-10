@@ -1,0 +1,89 @@
+{
+  "endpoint_review": [
+    {
+      "action": "snapshot copy redacts URL; original source unchanged; no network request made",
+      "classification": "NEEDS OWNER REVIEW; likely public subgraph identifier, not verified by endpoint contact",
+      "path": "docs/ethonline-2026.md"
+    },
+    {
+      "action": "snapshot copy redacts URL; original source unchanged; no network request made",
+      "classification": "NEEDS OWNER REVIEW; likely public subgraph identifier, not verified by endpoint contact",
+      "path": "shared/deployments/base-sepolia-ethonline-2026.template.json"
+    }
+  ],
+  "excluded_candidate_paths": [
+    {
+      "path": ".gitmodules",
+      "reason": "submodule dependencies vendored at recorded revisions; avoid nested Git metadata"
+    },
+    {
+      "path": "docs/release/PRIVATE_REPO_HANDOFF.md",
+      "reason": "stale prior handoff for history-preserving migration"
+    },
+    {
+      "path": "docs/release/git-stage-files.txt",
+      "reason": "superseded by snapshot-specific explicit file manifest"
+    }
+  ],
+  "excluded_trees_and_artifacts": [
+    {
+      "count": 718,
+      "path": "sdk/release-evidence/zod-unused-optional-peer/",
+      "reason": "unrelated third-party Zod copy used for dependency troubleshooting"
+    },
+    {
+      "count": 1,
+      "path": "docs/research/scope11-swap-research-20261029/__pycache__/analyze-results.cpython-314.pyc",
+      "reason": "unsealed bytecode cache"
+    },
+    {
+      "count": 1,
+      "path": "docs/research/scope-v1_1-evaluation-freeze-20261029/validation-cache/solidity-files-cache.json",
+      "reason": "unsealed build cache"
+    },
+    {
+      "count": 32,
+      "path": "sdk/dist/",
+      "reason": "generated SDK build output excluded per instruction"
+    },
+    {
+      "count": 30,
+      "path": "docs/research/**/__pycache__/",
+      "reason": "Python bytecode/cache files referenced by protected evidence manifest, excluded per instruction"
+    },
+    {
+      "count": 1,
+      "path": "sdk/release-evidence/cresnex-intentlock-0.0.1-rc.0.tgz",
+      "reason": "temporary package archive excluded per instruction"
+    }
+  ],
+  "other_excluded_sensitive_config": [
+    {
+      "classification": "empty template; excluded by secret-file policy",
+      "path": "cre/secrets.yaml"
+    },
+    {
+      "classification": "local environment file; excluded; no value disclosed",
+      "path": "web/.env.local"
+    },
+    {
+      "classification": "deployment-specific configuration; excluded; example with placeholders included",
+      "path": "cre/intentlock-risk/config.production.json and config.staging.json"
+    }
+  ],
+  "privacy_review": {
+    "classification": "NEEDS OWNER REVIEW",
+    "detail": "Archived research and environment captures contain local home-directory paths and Git author/contact metadata. Exact values were not copied into this record; preserved files were not rewritten because they are historical/frozen evidence."
+  },
+  "restored_frozen_evidence": {
+    "count": 73,
+    "path_pattern": "archived verification *.log paths listed by the Phase 1 manifests",
+    "reason": "restored despite broad *.log ignore so archived text evidence is preserved"
+  },
+  "scan_limitations": {
+    "limitations": "Pattern scans cannot establish absence of all secrets; final owner review remains required.",
+    "local_scanners": "gitleaks, trufflehog, detect-secrets, and semgrep were not installed; none were downloaded",
+    "manual_patterns": "no private-key block, common provider-token, or credential-assignment matches identified in project files; public deterministic test fixtures are not secrets",
+    "sdk_scanner": "passed, scoped to SDK source/build files and named credential patterns"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "frozenFilesVerified": 537,
+  "frozenFilesChanged": [],
+  "scopeGas": {
+    "baseline": 274132,
+    "candidate": 264272,
+    "saving": 9860,
+    "percent": 3.5968073774677896,
+    "boundary": "archived matched cold eight-asset late-scan account-call frame, 5M gas provision; not receipt gas"
+  },
+  "archivedAnvil": {
+    "groups": 32,
+    "receipts": 36,
+    "reexecuted": false
+  },
+  "archivedRegistryAuditKnownVulnerabilities": 0,
+  "formalVerification": "NOT RUN"
+}

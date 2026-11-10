@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "protocol_id": "scope-phase2-offline-v1",
+  "dataset_role": "PHASE2_MICROBENCH",
+  "primary_parameters": ["PEC", "NE", "PO", "EL", "ARR", "LCR", "RC"],
+  "policy_stages": ["validateShape", "validateCalls", "_validateStatefulPolicy", "_validateOutcomes", "validateOutcome"],
+  "pec_primary_boundary": "validator_and_outcome_check_opcodes_exclusive",
+  "pec_support_boundary": "separately_attributed_policy_snapshot_and_child_readbacks",
+  "ne_unit": "dynamic_policy_stage_entry",
+  "predicate_count_unit": "executed_explicitly_mapped_atomic_predicate_site; separate from NE",
+  "po_unit": "unique_bound_policy_instance",
+  "po_protocol": "literal-field-conditions-v1; authorization commitments excluded; not semantic redundancy",
+  "po_empty_union": "NOT_APPLICABLE",
+  "po_modules": [0, 1, 2, 3],
+  "el_boundary": "already_signed_raw_submit_to_receipt_monotonic_ns",
+  "warmups_per_cell": 5,
+  "repetitions_per_cell": 30,
+  "order_seed": "scope-phase2-v1",
+  "cells": [
+    ["PILOT-01", "A"], ["PILOT-01", "B"], ["PILOT-01", "C"],
+    ["PILOT-01", "D"], ["PILOT-03", "D"], ["PILOT-05", "D"]
+  ],
+  "safety": "New output directories only; exclusive attempt ledger; no frozen pilot retries; trace and latency processes separate; no production source changes."
+}

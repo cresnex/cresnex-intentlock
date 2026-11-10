@@ -1,0 +1,11 @@
+{
+  "title": "Nonce replay prevention",
+  "rules": [
+    "usedNonceRejectsExecution",
+    "completedExecutionConsumesNonce",
+    "consumedNonceNeverBecomesUnused"
+  ],
+  "reachability": [
+    "acceptedAttemptIsReachable"
+  ]
+}

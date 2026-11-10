@@ -1,0 +1,107 @@
+{
+  "status": "FAILED_NOT_RETRIED",
+  "freeze_id": "2702f54bb455702d3784b5771d263e6b6d6d9224531689530ea620aa84944ad7",
+  "validated_actions": 2,
+  "submitted_actions": 3,
+  "setup_transactions": 21,
+  "unexecuted_actions": 7,
+  "reason": "security trace size limit",
+  "cleanup_verified": true,
+  "shutdown_verified": true,
+  "dispositions": [
+    {
+      "id": "V2/auth/bad-owner-signature",
+      "status": "OBSERVED_VALIDATED",
+      "transaction_hash": "0xa3a09b3a1c68aff68a94496986f0226fca8300803fc8e2533230ef541252ccc6"
+    },
+    {
+      "id": "V1.1/auth/bad-owner-signature",
+      "status": "OBSERVED_VALIDATED",
+      "transaction_hash": "0xa3a09b3a1c68aff68a94496986f0226fca8300803fc8e2533230ef541252ccc6"
+    },
+    {
+      "id": "V2/containment/1-overspend",
+      "status": "FAILED_INCOMPLETE",
+      "transaction_hash": "0xe933778c19b5212c5fc44cdaeb3514371a280756f2dfbdbd14f5fe509a770c29"
+    },
+    {
+      "id": "V2/containment/2-wrong-recipient",
+      "status": "NOT_EXECUTED",
+      "transaction_hash": "0x8c349cf6086b3ec0b8f27985b19b71a48141532a87b7c2b43481f3fa1bfca903"
+    },
+    {
+      "id": "V2/containment/3-insufficient-output",
+      "status": "NOT_EXECUTED",
+      "transaction_hash": "0xe259136664fb1f5981ca8142af70071c5ec90dc37fa655b09aced0a27e9bf351"
+    },
+    {
+      "id": "V2/containment/4-quarantined-legitimate-denied",
+      "status": "NOT_EXECUTED",
+      "transaction_hash": "0x06967e992c7e3243af282a6bd945bee1cc196d9934ef2600101404001235c319"
+    },
+    {
+      "id": "V1.1/containment/1-overspend",
+      "status": "NOT_EXECUTED",
+      "transaction_hash": "0xe933778c19b5212c5fc44cdaeb3514371a280756f2dfbdbd14f5fe509a770c29"
+    },
+    {
+      "id": "V1.1/containment/2-wrong-recipient",
+      "status": "NOT_EXECUTED",
+      "transaction_hash": "0x8c349cf6086b3ec0b8f27985b19b71a48141532a87b7c2b43481f3fa1bfca903"
+    },
+    {
+      "id": "V1.1/containment/3-insufficient-output",
+      "status": "NOT_EXECUTED",
+      "transaction_hash": "0xe259136664fb1f5981ca8142af70071c5ec90dc37fa655b09aced0a27e9bf351"
+    },
+    {
+      "id": "V1.1/containment/4-quarantined-legitimate-denied",
+      "status": "NOT_EXECUTED",
+      "transaction_hash": "0x06967e992c7e3243af282a6bd945bee1cc196d9934ef2600101404001235c319"
+    }
+  ],
+  "trace_sizes": [
+    {
+      "hash": "0xa3a09b3a1c68aff68a94496986f0226fca8300803fc8e2533230ef541252ccc6",
+      "kind": "call",
+      "compact_bytes": 10921,
+      "pretty_bytes": 11090,
+      "structLog_entries": 0
+    },
+    {
+      "hash": "0xa3a09b3a1c68aff68a94496986f0226fca8300803fc8e2533230ef541252ccc6",
+      "kind": "opcodes",
+      "compact_bytes": 3852899,
+      "pretty_bytes": 6991088,
+      "structLog_entries": 12737
+    },
+    {
+      "hash": "0xa3a09b3a1c68aff68a94496986f0226fca8300803fc8e2533230ef541252ccc6",
+      "kind": "call",
+      "compact_bytes": 10921,
+      "pretty_bytes": 11090,
+      "structLog_entries": 0
+    },
+    {
+      "hash": "0xa3a09b3a1c68aff68a94496986f0226fca8300803fc8e2533230ef541252ccc6",
+      "kind": "opcodes",
+      "compact_bytes": 3252303,
+      "pretty_bytes": 5966832,
+      "structLog_entries": 10718
+    },
+    {
+      "hash": "0xe933778c19b5212c5fc44cdaeb3514371a280756f2dfbdbd14f5fe509a770c29",
+      "kind": "call",
+      "compact_bytes": 33418,
+      "pretty_bytes": 37361,
+      "structLog_entries": 0
+    },
+    {
+      "hash": "0xe933778c19b5212c5fc44cdaeb3514371a280756f2dfbdbd14f5fe509a770c29",
+      "kind": "opcodes",
+      "compact_bytes": 8661097,
+      "pretty_bytes": 15854516,
+      "structLog_entries": 31163
+    }
+  ]
+}

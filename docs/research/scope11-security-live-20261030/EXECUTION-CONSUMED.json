@@ -1,0 +1,7 @@
+{
+  "status": "STOPPED_GUARD_FAILURE_NO_RETRY",
+  "freeze_id": "2702f54bb455702d3784b5771d263e6b6d6d9224531689530ea620aa84944ad7",
+  "authorization_for_retry": false,
+  "actual_setup": 21,
+  "actual_selected": 3
+}

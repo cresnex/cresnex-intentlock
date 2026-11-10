@@ -1,0 +1,5 @@
+algorithm,terminology,implemented_functions,passing_test_functions,machine_verified,new_contract_implementation,new_live_security_results
+SIVA,NEW_DESCRIPTIVE_PAPER_TERMINOLOGY_NOT_HISTORICAL,executeIntent; _authenticate; hashExecutionCall; hashCalls; hashPolicy; hashIntent,5,False,False,False
+OBER,NEW_DESCRIPTIVE_PAPER_TERMINOLOGY_NOT_HISTORICAL,executeIntent; executeIsolated; _validateStatefulPolicy; _validateOutcomes; _boundedCall,6,False,False,False
+EBAQ,NEW_DESCRIPTIVE_PAPER_TERMINOLOGY_NOT_HISTORICAL,executeIntent; _decodePolicyViolation; _boundedBytesHash; _authenticate,4,False,False,False
+SCOPE V1.1,EXISTING_ACCEPTED_REPOSITORY_CANDIDATE,_hasSwapShapeAssets; validateShape,5,False,False,False

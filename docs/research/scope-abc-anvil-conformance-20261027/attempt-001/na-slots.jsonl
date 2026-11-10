@@ -1,0 +1,10 @@
+{"arm":"A","context_id":"precondition/c0","status":"N/A","reason":"baseline cannot represent this spend/postcondition/evidence/quarantine security requirement","observations":null}
+{"arm":"A","context_id":"postcondition/c0","status":"N/A","reason":"baseline cannot represent this spend/postcondition/evidence/quarantine security requirement","observations":null}
+{"arm":"A","context_id":"evidence/c0","status":"N/A","reason":"baseline cannot represent this spend/postcondition/evidence/quarantine security requirement","observations":null}
+{"arm":"A","context_id":"quarantine/c0","status":"N/A","reason":"baseline cannot represent this spend/postcondition/evidence/quarantine security requirement","observations":null}
+{"arm":"B","context_id":"postcondition/c0","status":"N/A","reason":"baseline cannot represent this spend/postcondition/evidence/quarantine security requirement","observations":null}
+{"arm":"B","context_id":"evidence/c0","status":"N/A","reason":"baseline cannot represent this spend/postcondition/evidence/quarantine security requirement","observations":null}
+{"arm":"B","context_id":"quarantine/c0","status":"N/A","reason":"baseline cannot represent this spend/postcondition/evidence/quarantine security requirement","observations":null}
+{"arm":"C","context_id":"postcondition/c0","status":"N/A","reason":"baseline cannot represent this spend/postcondition/evidence/quarantine security requirement","observations":null}
+{"arm":"C","context_id":"evidence/c0","status":"N/A","reason":"baseline cannot represent this spend/postcondition/evidence/quarantine security requirement","observations":null}
+{"arm":"C","context_id":"quarantine/c0","status":"N/A","reason":"baseline cannot represent this spend/postcondition/evidence/quarantine security requirement","observations":null}

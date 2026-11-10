@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "preserved_files": 2949,
+  "accepted_evidence_seal": "8372eee86d3ece524f51a58511484757c1a7c5eca64bf47b87497ab24b119411",
+  "branch": "research/scope",
+  "refs_unchanged": true,
+  "live_execution_enabled": false,
+  "new_transactions": 0
+}

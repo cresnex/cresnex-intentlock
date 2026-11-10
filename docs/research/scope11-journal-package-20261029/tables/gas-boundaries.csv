@@ -1,0 +1,7 @@
+scenario,cohort,implementation,historical_foundry_account_call_gas,actual_receipt_gas,receipt_minus_historical_call_gas,intrinsic_transaction_gas,reconciliation_residual_not_attributed,complete_PEC,whole_program_NE
+scope11/swap-k2-early,LEGITIMATE_SWAP,V2,198482,222366,23884,36584,-12700,N/A,N/A
+scope11/swap-k2-early,LEGITIMATE_SWAP,V1.1,197311,221195,23884,36584,-12700,N/A,N/A
+scope11/swap-k8-late,LEGITIMATE_SWAP,V2,267232,300276,33044,43244,-10200,N/A,N/A
+scope11/swap-k8-late,LEGITIMATE_SWAP,V1.1,259839,292883,33044,43244,-10200,N/A,N/A
+scope11/reject-missing-input-k8,STRUCTURAL_REJECTION,V2,35146,80878,45732,43232,2500,N/A,N/A
+scope11/reject-missing-input-k8,STRUCTURAL_REJECTION,V1.1,32074,77806,45732,43232,2500,N/A,N/A

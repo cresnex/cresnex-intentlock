@@ -1,0 +1,16 @@
+Compiling 2 files with Solc 0.8.26
+Solc 0.8.26 finished in 14.41s
+Compiler run successful!
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  lastCallGas(): replaced by `lastFrameGas`
+Ran 1 test for test/research/ScopeV12Performance.t.sol:ScopeV12PerformanceTest
+[PASS] testLateEightAssetScanReducesGas() (gas: 6564084)
+Logs:
+  v1.1 validateShape frame gas: 10775
+  candidate validateShape frame gas: 8419
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.41ms (671.60µs CPU time)
+
+Ran 1 test suite in 14.38ms (1.41ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+2026-11-09T14:04:23.140887Z  WARN evm::traces: failed to flush signature cache err=failed to create file "$HOME/.foundry/cache/signatures": Read-only file system (os error 30)

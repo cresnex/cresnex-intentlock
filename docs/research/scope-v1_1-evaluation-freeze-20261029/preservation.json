@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "preexisting_protected_files_unchanged": 1562,
+  "original_baseline_files_unchanged": 333,
+  "V2_V1_V11_source_unchanged": true,
+  "accepted_V1_V11_and_pilot_manifests_verified": true,
+  "all_historical_refs_unchanged": true,
+  "branch": "research/scope",
+  "V1_2_started": false,
+  "new_Anvil_research_transactions": 0,
+  "no_push_or_merge": true
+}

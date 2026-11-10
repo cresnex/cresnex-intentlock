@@ -1,0 +1,20 @@
+{
+  "source": "docs/research/scope11-security-conformance-runs/run-001/raw-journal.jsonl",
+  "journal_kind": "SECURITY_DIAGNOSTIC_FAILURE",
+  "id": "V2/containment/1-overspend",
+  "status": "SUBMITTED_FAILED_INCOMPLETE",
+  "transaction_hash": "0xe933778c19b5212c5fc44cdaeb3514371a280756f2dfbdbd14f5fe509a770c29",
+  "submission_state": "SUBMITTED_BUT_INCOMPLETELY_OBSERVED",
+  "receipt_gas": 434188,
+  "receipt_status": "0x1",
+  "effective_gas_price_wei": 2000000000,
+  "fee_wei": 868376000000000,
+  "latency": "N/A: no completed frozen observation returned",
+  "security_classification": "UNRESOLVED: trace validation failed",
+  "failure_reason": "security trace size limit",
+  "pre_state_retained": true,
+  "post_state_retained": true,
+  "cleanup_verified": true,
+  "shutdown_verified": true,
+  "research_measurement": false
+}

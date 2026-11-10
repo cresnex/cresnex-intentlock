@@ -1,0 +1,26 @@
+No files changed, compilation skipped
+
+Ran 19 tests for test/research/ScopeV12.t.sol:ScopeV12PureShapeDifferentialTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790885)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215293)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476299)
+[PASS] testEarlyMatchesCannotSkipLaterInvalidAssetShape() (gas: 38444)
+[PASS] testEverySwapMembershipPositionAndUintBoundaries() (gas: 12007105)
+[PASS] testFuzzRawAssetWordEquivalence(uint8,uint8,uint256) (runs: 2048, μ: 57901, ~: 60159)
+[PASS] testFuzzSwapShapeEquivalence(bytes32,uint8,uint8,uint8) (runs: 2048, μ: 46419, ~: 44508)
+[PASS] testMalformedShapeFallbackEquivalence() (gas: 254441)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481018)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181734)
+[PASS] testPublicValidatorOversizedArrayFallbackEquivalent() (gas: 66390)
+[PASS] testRawDirtyAddressesAndTruncatedEncodingEquivalent() (gas: 15200221)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393038)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509767)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830432)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 310127)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348540)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199110)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 153.31ms (591.56ms CPU time)
+
+Ran 1 test suite in 154.45ms (153.31ms CPU time): 19 tests passed, 0 failed, 0 skipped (19 total tests)
+2026-11-09T14:31:11.703082Z  WARN evm::traces: failed to flush signature cache err=failed to create file "$HOME/.foundry/cache/signatures": Read-only file system (os error 30)

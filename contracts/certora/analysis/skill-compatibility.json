@@ -1,0 +1,18 @@
+{
+  "skill": "certora-autoprover",
+  "skill_version": "0.6.6",
+  "upstream_repository": "https://github.com/Certora/autoprover-skill",
+  "upstream_main_observed_sha": "76dda05a698caeacfc1d4504aaac6c74090ff24b",
+  "installed_manifest_sha256": "4ca64cecf13451c10b46630b66f76ae4e73114e26a21f3bf81e756f39b50a279",
+  "format_check": {
+    "YAML_frontmatter": true,
+    "name_field": true,
+    "description_field": true,
+    "bundled_reference_files": 6,
+    "AUTOPROVER_REF_present": true
+  },
+  "Codex_compatibility": "Static format and project-local layout compatible; upstream INSTALL supports any agent with skills; no Claude-only runtime dependency identified; full workflow NOT validated",
+  "automatic_discovery": "Not exercised in this existing chat; next turn in isolated project should discover project-local skill",
+  "official_Codex_source": "https://learn.chatgpt.com/docs/build-skills",
+  "operational_test": "BLOCKED by mandatory preflight"
+}

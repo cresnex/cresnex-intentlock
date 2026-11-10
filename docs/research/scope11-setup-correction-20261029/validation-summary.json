@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "branch": "research/scope",
+  "anvil_launched": false,
+  "selected_transactions": 0,
+  "new_research_measurements": 0,
+  "foundry": {
+    "Success": 551,
+    "Skipped": 1
+  },
+  "node_passed": 207,
+  "new_setup_tests": 29,
+  "preserved_files": 2021,
+  "changed_files": [],
+  "git_refs_unchanged": true,
+  "evidence_sha256": {
+    "foundry-tests.json": "7690f422ed52ab9b53b10e2a5c4d9afa0a970d2e853a6a15ebdd6b09bd058ddf",
+    "node-summary.json": "5005cc74d337825e49d40449d4545e17a8653fe08883a8d80403d3a9dd8b881d",
+    "setup-tests-confirmation.tap": "edd7962ba8358ab3a782ede6434c1ac65337df47bdb6f99406cf1438e9feee7b",
+    "format-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-lint.log": "b6ea64bb5df4229fda8a4d23e002e8826af7c0cc796c34bb00139a79e47cc7d9",
+    "frontend-typecheck.log": "dc7a115073f33a811b93636c7535f0c306ef184d37ca5b51ed9bfe40c425b046",
+    "frontend-build.log": "448ab079d7f9db1d157e29c96d15787b09a5bfbc255832e3c55ccedb09f9cbcc"
+  },
+  "workflow": {
+    "threads": 1,
+    "MemoryMax": "4G",
+    "MemorySwapMax": 0,
+    "fuzz_seed": "0x7fcb5c43c45f4a18702ba9d58eac77cb95c02b4f011406c4143d7483c801f5f8"
+  },
+  "complete_PEC": null,
+  "whole_program_NE": null
+}

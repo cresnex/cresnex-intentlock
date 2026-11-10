@@ -1,0 +1,20 @@
+PASS frozen artifacts: 537 files; no changes
+ARCHIVED SCOPE RESULT: 274132 -> 264272 account-call gas; 9860 saved (3.60%) only for matched cold eight-asset swap
+Missing dependencies found. Installing now...
+fatal: destination path '$HOME/Documents/Codex/2026-11-09/referenced-chatgpt-conversation-this-is-an/outputs/intentlock-sdk-phase1/development/contracts/lib/forge-std' already exists and is not an empty directory.
+fatal: clone of 'https://github.com/foundry-rs/forge-std.git' into submodule path '$HOME/Documents/Codex/2026-11-09/referenced-chatgpt-conversation-this-is-an/outputs/intentlock-sdk-phase1/development/contracts/lib/forge-std' failed
+Failed to clone 'contracts/lib/forge-std'. Retry scheduled
+fatal: destination path '$HOME/Documents/Codex/2026-11-09/referenced-chatgpt-conversation-this-is-an/outputs/intentlock-sdk-phase1/development/contracts/lib/openzeppelin-contracts' already exists and is not an empty directory.
+fatal: clone of 'https://github.com/OpenZeppelin/openzeppelin-contracts.git' into submodule path '$HOME/Documents/Codex/2026-11-09/referenced-chatgpt-conversation-this-is-an/outputs/intentlock-sdk-phase1/development/contracts/lib/openzeppelin-contracts' failed
+Failed to clone 'contracts/lib/openzeppelin-contracts'. Retry scheduled
+fatal: destination path '$HOME/Documents/Codex/2026-11-09/referenced-chatgpt-conversation-this-is-an/outputs/intentlock-sdk-phase1/development/contracts/lib/forge-std' already exists and is not an empty directory.
+fatal: clone of 'https://github.com/foundry-rs/forge-std.git' into submodule path '$HOME/Documents/Codex/2026-11-09/referenced-chatgpt-conversation-this-is-an/outputs/intentlock-sdk-phase1/development/contracts/lib/forge-std' failed
+Failed to clone 'contracts/lib/forge-std' a second time, aborting
+Warning: Your project has missing dependencies that could not be installed.
+No files changed, compilation skipped
+Warning: no tests match the provided pattern:
+	match-test: `testPhase1Demo(V2|Candidate)$`
+	match-contract: `Phase1DemoTest`
+
+Did you mean `testPhase1DemoCandidate`?
+BLOCKED: missing V2 ALLOW

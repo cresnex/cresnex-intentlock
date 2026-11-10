@@ -1,0 +1,19 @@
+{
+  "profile_trials": 6,
+  "latency_trials": 6,
+  "security": {
+    "verifiedTrials": 12,
+    "resetComparisonsPassed": 12,
+    "retainedViolationTrials": 4,
+    "postconditionRollbackTrials": 2,
+    "limitation": "Six concepts/path cells repeated across modes, not twelve independent scenarios; no quarantine-threshold or replay attack trial."
+  },
+  "node_tests_passed": 19,
+  "python_tests_passed": 11,
+  "original_file_hashes_unchanged": 333,
+  "supplemental_analysis_deterministic": true,
+  "new_measurements_after_smoke": 0,
+  "full_benchmark_executed": false,
+  "pushed": false,
+  "merged": false
+}

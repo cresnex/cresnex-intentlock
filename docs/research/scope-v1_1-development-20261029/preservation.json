@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "protected_preexisting_files": 1373,
+  "original_baseline_files": 333,
+  "accepted_V1_source_and_evidence_preserved": true,
+  "accepted_pilot_evidence_preserved": true,
+  "all_historical_refs_unchanged": true,
+  "branch": "research/scope",
+  "production_contracts_unchanged": true,
+  "no_push_or_merge": true,
+  "no_public_RPC_or_Anvil": true,
+  "persistent_system_configuration_changed": false
+}

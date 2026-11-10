@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "account_enforcement_unchanged": true,
+  "validator_unchanged_outside_private_swap_membership_helper": true,
+  "name_import_and_comment_normalization_only_elsewhere": true,
+  "assembly_reads_only_calldata_and_stack": true,
+  "production_or_V1_edits": false
+}

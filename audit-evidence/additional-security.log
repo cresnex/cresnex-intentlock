@@ -1,0 +1,24 @@
+Compiling 2 files with Solc 0.8.26
+Solc 0.8.26 finished in 77.18s
+Compiler run successful!
+
+Ran 15 tests for test/evaluation/AlgorithmSecurity.t.sol:AlgorithmSecurityTest
+[PASS] testAllVariantsBindDomainAndPreserveQuarantineOnReregistration() (gas: 50695924)
+[PASS] testAllVariantsHonorInclusiveValidityEndpointsAndRejectMalformedSignature() (gas: 25914676)
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790863)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215222)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476211)
+[PASS] testFuzzCandidateModuleAndAllowanceMalformedEquivalence(uint8,uint256,bool) (runs: 256, μ: 6501662, ~: 6497955)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480974)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181646)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 392994)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509723)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830097)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309964)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348496)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199088)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 52.79ms (111.89ms CPU time)
+
+Ran 1 test suite in 53.59ms (52.79ms CPU time): 15 tests passed, 0 failed, 0 skipped (15 total tests)
+2026-11-09T14:09:26.624933Z  WARN evm::traces: failed to flush signature cache err=failed to create file "$HOME/.foundry/cache/signatures": Read-only file system (os error 30)

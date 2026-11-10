@@ -1,0 +1,10 @@
+[
+  ".git",
+  "contracts/lib/forge-std/.git",
+  "contracts/lib/openzeppelin-contracts/.git",
+  "contracts/lib/openzeppelin-contracts/lib/erc4626-tests/.git",
+  "contracts/lib/openzeppelin-contracts/lib/forge-std/.git",
+  "contracts/lib/openzeppelin-contracts/lib/halmos-cheatcodes/.git",
+  "web/node_modules",
+  "web/.next"
+]

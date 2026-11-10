@@ -1,0 +1,224 @@
+TAP version 13
+# Subtest: deterministic fixture plan binds V2, immutable validator and eight mock tokens
+ok 1 - deterministic fixture plan binds V2, immutable validator and eight mock tokens
+  ---
+  duration_ms: 76.044193
+  type: 'test'
+  ...
+# Subtest: immutable patching rejects missing values, overlap and unresolved links
+ok 2 - immutable patching rejects missing values, overlap and unresolved links
+  ---
+  duration_ms: 0.517717
+  type: 'test'
+  ...
+# Subtest: live transport and non-loopback endpoints fail before IO
+ok 3 - live transport and non-loopback endpoints fail before IO
+  ---
+  duration_ms: 0.335734
+  type: 'test'
+  ...
+# Subtest: Transfer success preserves protected state and resets exact snapshot
+ok 4 - Transfer success preserves protected state and resets exact snapshot
+  ---
+  duration_ms: 503.144265
+  type: 'test'
+  ...
+# Subtest: Batch success preserves protected state and resets exact snapshot
+ok 5 - Batch success preserves protected state and resets exact snapshot
+  ---
+  duration_ms: 476.177316
+  type: 'test'
+  ...
+# Subtest: AUTHENTICATION_FAILURE independently classified with protected state readbacks
+ok 6 - AUTHENTICATION_FAILURE independently classified with protected state readbacks
+  ---
+  duration_ms: 517.178354
+  type: 'test'
+  ...
+# Subtest: POLICY_VIOLATION independently classified with protected state readbacks
+ok 7 - POLICY_VIOLATION independently classified with protected state readbacks
+  ---
+  duration_ms: 474.194672
+  type: 'test'
+  ...
+# Subtest: TARGET_FAILURE independently classified with protected state readbacks
+ok 8 - TARGET_FAILURE independently classified with protected state readbacks
+  ---
+  duration_ms: 472.046816
+  type: 'test'
+  ...
+# Subtest: setup rejects wrongChain
+ok 9 - setup rejects wrongChain
+  ---
+  duration_ms: 224.172227
+  type: 'test'
+  ...
+# Subtest: setup rejects badCode
+ok 10 - setup rejects badCode
+  ---
+  duration_ms: 329.421957
+  type: 'test'
+  ...
+# Subtest: setup rejects badOwner
+ok 11 - setup rejects badOwner
+  ---
+  duration_ms: 334.367672
+  type: 'test'
+  ...
+# Subtest: setup rejects badAgent
+ok 12 - setup rejects badAgent
+  ---
+  duration_ms: 336.354943
+  type: 'test'
+  ...
+# Subtest: setup rejects staleNonce
+ok 13 - setup rejects staleNonce
+  ---
+  duration_ms: 334.437981
+  type: 'test'
+  ...
+# Subtest: setup rejects fork
+ok 14 - setup rejects fork
+  ---
+  duration_ms: 333.517392
+  type: 'test'
+  ...
+# Subtest: pending outer nonce mismatch rejects before measured submission
+ok 15 - pending outer nonce mismatch rejects before measured submission
+  ---
+  duration_ms: 336.552517
+  type: 'test'
+  ...
+# Subtest: policy violation rejects inconsistent leakedBalance and journals failure
+ok 16 - policy violation rejects inconsistent leakedBalance and journals failure
+  ---
+  duration_ms: 465.722595
+  type: 'test'
+  ...
+# Subtest: policy violation rejects inconsistent leakedAllowance and journals failure
+ok 17 - policy violation rejects inconsistent leakedAllowance and journals failure
+  ---
+  duration_ms: 465.008056
+  type: 'test'
+  ...
+# Subtest: policy violation rejects inconsistent badNative and journals failure
+ok 18 - policy violation rejects inconsistent badNative and journals failure
+  ---
+  duration_ms: 464.917657
+  type: 'test'
+  ...
+# Subtest: policy violation rejects inconsistent badEvidence and journals failure
+ok 19 - policy violation rejects inconsistent badEvidence and journals failure
+  ---
+  duration_ms: 464.512345
+  type: 'test'
+  ...
+# Subtest: policy violation rejects inconsistent duplicateEvent and journals failure
+ok 20 - policy violation rejects inconsistent duplicateEvent and journals failure
+  ---
+  duration_ms: 461.860385
+  type: 'test'
+  ...
+# Subtest: policy violation rejects inconsistent badTx and journals failure
+ok 21 - policy violation rejects inconsistent badTx and journals failure
+  ---
+  duration_ms: 463.955367
+  type: 'test'
+  ...
+# Subtest: ordinary target failure cannot be relabelled as an attack
+ok 22 - ordinary target failure cannot be relabelled as an attack
+  ---
+  duration_ms: 471.886962
+  type: 'test'
+  ...
+# Subtest: failedReset fails closed and consumes snapshot
+ok 23 - failedReset fails closed and consumes snapshot
+  ---
+  duration_ms: 342.874685
+  type: 'test'
+  ...
+# Subtest: badResetState fails closed and consumes snapshot
+ok 24 - badResetState fails closed and consumes snapshot
+  ---
+  duration_ms: 343.966607
+  type: 'test'
+  ...
+# Subtest: case mutation, candidate arms and profiling remain disabled
+ok 25 - case mutation, candidate arms and profiling remain disabled
+  ---
+  duration_ms: 334.896898
+  type: 'test'
+  ...
+# Subtest: fixture coordinator wrapper journals success after verified reset
+ok 26 - fixture coordinator wrapper journals success after verified reset
+  ---
+  duration_ms: 461.935981
+  type: 'test'
+  ...
+# Subtest: fixture coordinator wrapper retains trial and reset errors and poisons session
+ok 27 - fixture coordinator wrapper retains trial and reset errors and poisons session
+  ---
+  duration_ms: 462.769558
+  type: 'test'
+  ...
+# Subtest: valid owner signature cannot be called an authentication failure
+ok 28 - valid owner signature cannot be called an authentication failure
+  ---
+  duration_ms: 457.08801
+  type: 'test'
+  ...
+# Subtest: runtime corruption after setup is rejected before signing/sending
+ok 29 - runtime corruption after setup is rejected before signing/sending
+  ---
+  duration_ms: 393.321526
+  type: 'test'
+  ...
+# Subtest: validly re-signed altered policy cannot replace prescribed transaction semantics
+ok 30 - validly re-signed altered policy cannot replace prescribed transaction semantics
+  ---
+  duration_ms: 507.183688
+  type: 'test'
+  ...
+# Subtest: nonpositive local timing and changed polling metadata fail validation
+ok 31 - nonpositive local timing and changed polling metadata fail validation
+  ---
+  duration_ms: 940.000301
+  type: 'test'
+  ...
+# Subtest: policy evidence must survive observation but disappear after snapshot reset
+ok 32 - policy evidence must survive observation but disappear after snapshot reset
+  ---
+  duration_ms: 471.276999
+  type: 'test'
+  ...
+# Subtest: pinned Anvil top-level capitalized hardfork response is accepted
+ok 33 - pinned Anvil top-level capitalized hardfork response is accepted
+  ---
+  duration_ms: 471.424838
+  type: 'test'
+  ...
+# Subtest: integration metadata alone cannot open the owned-process capability
+ok 34 - integration metadata alone cannot open the owned-process capability
+  ---
+  duration_ms: 60.44963
+  type: 'test'
+  ...
+# Subtest: every setup block timestamp is explicitly pinned before deployment or mutation
+ok 35 - every setup block timestamp is explicitly pinned before deployment or mutation
+  ---
+  duration_ms: 338.685358
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13608.118169
+(node:35663) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[LOCAL_PATH] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [LOCAL_PATH]
+(Use `node --trace-warnings ...` to show where the warning was created)

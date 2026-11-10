@@ -1,0 +1,146 @@
+{
+  "source_test_result": "docs/research/scope11-small-validation-20261029/contract-tests.json",
+  "source_test_result_sha256": "3813d695b9a9da659814a0644f097c65560fce4ac43f6e4637c9543c7744afbf",
+  "source_sha256": {
+    "contracts/src/CresnexIntentLockAccountV2.sol": "b8394f7395240db204e36976110aecb4ffc1dcad7ef5f34e92a4de061cc231e7",
+    "contracts/src/policies/Phase4PolicyValidator.sol": "91d2fcbf6bb440b3c24473fca89dcea6935e10385ea7deb3b5a40e02e0b77973",
+    "contracts/research/scope-v1_1/CresnexIntentLockAccountScopeV11.sol": "34ee3d6e02302ba387c6cef8613947a4136394ab894a7232df699e25ad74ea91",
+    "contracts/research/scope-v1_1/ScopeV11PolicyValidator.sol": "40f2de4b26730ae9f1875fa4f209c86456d1d91b32958554b7fabc645082026c"
+  },
+  "algorithms": {
+    "SIVA": {
+      "definition_status": "SOURCE_DERIVED_FORMAL_SPEC_NOT_MACHINE_PROOF",
+      "terminology_status": "NEW_DESCRIPTIVE_PAPER_TERMINOLOGY_NOT_HISTORICAL",
+      "functions": [
+        "executeIntent",
+        "_authenticate",
+        "hashExecutionCall",
+        "hashCalls",
+        "hashPolicy",
+        "hashIntent"
+      ],
+      "tests": {
+        "testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce": {
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessABI::testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce()": "Success",
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessSecurity::testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11InheritedSecurityTest::testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11PureShapeDifferentialTest::testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce()": "Success",
+          "test/unit/CresnexIntentLockAccountV2.t.sol:CresnexIntentLockAccountV2Test::testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce()": "Success"
+        },
+        "testScopeWrongOwnerSignature": {
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testScopeWrongOwnerSignature()": "Success"
+        },
+        "testScopeUnauthorizedAgent": {
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testScopeUnauthorizedAgent()": "Success"
+        },
+        "testScopeReplay": {
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testScopeReplay()": "Success"
+        },
+        "testScopeOrderedCallsRemainBound": {
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testScopeOrderedCallsRemainBound()": "Success"
+        }
+      },
+      "new_live_measurements": 0
+    },
+    "OBER": {
+      "definition_status": "SOURCE_DERIVED_FORMAL_SPEC_NOT_MACHINE_PROOF",
+      "terminology_status": "NEW_DESCRIPTIVE_PAPER_TERMINOLOGY_NOT_HISTORICAL",
+      "functions": [
+        "executeIntent",
+        "executeIsolated",
+        "_validateStatefulPolicy",
+        "_validateOutcomes",
+        "_boundedCall"
+      ],
+      "tests": {
+        "testScopeOverspendRollbackEvidence": {
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testScopeOverspendRollbackEvidence()": "Success"
+        },
+        "testScopeWrongRecipientRollbackEvidence": {
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testScopeWrongRecipientRollbackEvidence()": "Success"
+        },
+        "testScopePostconditionCannotReuseShapeDecision": {
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testScopePostconditionCannotReuseShapeDecision()": "Success"
+        },
+        "testScopeTargetFailure": {
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testScopeTargetFailure()": "Success"
+        },
+        "testRepeatedMatchesKeepEveryFinancialPostcondition": {
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessSecurity::testRepeatedMatchesKeepEveryFinancialPostcondition()": "Success"
+        },
+        "testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced": {
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessABI::testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced()": "Success",
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessSecurity::testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11InheritedSecurityTest::testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11PureShapeDifferentialTest::testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced()": "Success",
+          "test/unit/CresnexIntentLockAccountV2.t.sol:CresnexIntentLockAccountV2Test::testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced()": "Success"
+        }
+      },
+      "new_live_measurements": 0
+    },
+    "EBAQ": {
+      "definition_status": "SOURCE_DERIVED_FORMAL_SPEC_NOT_MACHINE_PROOF",
+      "terminology_status": "NEW_DESCRIPTIVE_PAPER_TERMINOLOGY_NOT_HISTORICAL",
+      "functions": [
+        "executeIntent",
+        "_decodePolicyViolation",
+        "_boundedBytesHash",
+        "_authenticate"
+      ],
+      "tests": {
+        "testScopeQuarantineRetainsEvidenceAndDenies": {
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testScopeQuarantineRetainsEvidenceAndDenies()": "Success"
+        },
+        "testOrdinaryTargetFailureConsumesNonceWithoutStrike": {
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessABI::testOrdinaryTargetFailureConsumesNonceWithoutStrike()": "Success",
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessSecurity::testOrdinaryTargetFailureConsumesNonceWithoutStrike()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testOrdinaryTargetFailureConsumesNonceWithoutStrike()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11InheritedSecurityTest::testOrdinaryTargetFailureConsumesNonceWithoutStrike()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11PureShapeDifferentialTest::testOrdinaryTargetFailureConsumesNonceWithoutStrike()": "Success",
+          "test/unit/CresnexIntentLockAccountV2.t.sol:CresnexIntentLockAccountV2Test::testOrdinaryTargetFailureConsumesNonceWithoutStrike()": "Success"
+        },
+        "testScopeOverspendRollbackEvidence": {
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testScopeOverspendRollbackEvidence()": "Success"
+        },
+        "testReplayExpiryQuarantineAndOwnerControls": {
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessABI::testReplayExpiryQuarantineAndOwnerControls()": "Success",
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessSecurity::testReplayExpiryQuarantineAndOwnerControls()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11DifferentialTest::testReplayExpiryQuarantineAndOwnerControls()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11InheritedSecurityTest::testReplayExpiryQuarantineAndOwnerControls()": "Success",
+          "test/research/ScopeV11.t.sol:ScopeV11PureShapeDifferentialTest::testReplayExpiryQuarantineAndOwnerControls()": "Success",
+          "test/unit/CresnexIntentLockAccountV2.t.sol:CresnexIntentLockAccountV2Test::testReplayExpiryQuarantineAndOwnerControls()": "Success"
+        }
+      },
+      "new_live_measurements": 0
+    },
+    "SCOPE V1.1": {
+      "definition_status": "SOURCE_DERIVED_FORMAL_SPEC_NOT_MACHINE_PROOF",
+      "terminology_status": "EXISTING_ACCEPTED_REPOSITORY_CANDIDATE",
+      "functions": [
+        "_hasSwapShapeAssets",
+        "validateShape"
+      ],
+      "tests": {
+        "testFuzzSwapShapeEquivalence": {
+          "test/research/ScopeV11.t.sol:ScopeV11PureShapeDifferentialTest::testFuzzSwapShapeEquivalence(bytes32,uint8,uint8,uint8)": "Success"
+        },
+        "testEverySwapMembershipPositionAndUintBoundaries": {
+          "test/research/ScopeV11.t.sol:ScopeV11PureShapeDifferentialTest::testEverySwapMembershipPositionAndUintBoundaries()": "Success"
+        },
+        "testMalformedOffsetsLengthsAndAliasing": {
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessABI::testMalformedOffsetsLengthsAndAliasing()": "Success"
+        },
+        "testFullAccountWitnessOrdering": {
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessSecurity::testFullAccountWitnessOrdering()": "Success"
+        },
+        "testFallbackCardinalitiesAndMissingWitnesses": {
+          "test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessABI::testFallbackCardinalitiesAndMissingWitnesses()": "Success"
+        }
+      },
+      "new_live_measurements": 0
+    }
+  },
+  "note": "Existing accepted passing regression evidence; not newly executed tests or formal proofs under new labels."
+}

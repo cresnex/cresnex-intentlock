@@ -1,0 +1,44 @@
+{
+  "name": "@cresnex/intentlock",
+  "version": "0.0.1-rc.0",
+  "description": "Research SDK for Cresnex IntentLock V2-compatible accounts",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node test/sdk.test.mjs",
+    "test:anvil": "bash tools/test-anvil.sh",
+    "test:exports": "node tools/package-check.mjs",
+    "check:lock": "node tools/check-lock.mjs",
+    "check:secrets": "node tools/scan-secrets.mjs",
+    "check:release": "bash tools/release-check.sh"
+  },
+  "peerDependencies": {
+    "viem": ">=2.55.8 <3"
+  },
+  "devDependencies": {
+    "viem": "2.55.8",
+    "typescript": "5.7.3",
+    "@types/node": "22.13.4"
+  }
+}

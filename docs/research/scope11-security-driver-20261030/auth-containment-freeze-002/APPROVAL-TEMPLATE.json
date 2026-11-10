@@ -1,0 +1,31 @@
+{
+  "mode": "SCOPE11_SECURITY_CONFORMANCE_ONLY",
+  "profile": "AUTH_CONTAINMENT_TEN_ONLY",
+  "freeze_id": "2702f54bb455702d3784b5771d263e6b6d6d9224531689530ea620aa84944ad7",
+  "candidate": "9cf8cdbfe0389bcd26dd596f4acd1393c444a81f0eb30a93afe3503a8b5b1bc8",
+  "approved": false,
+  "separate_human_execution_authorization": null,
+  "actions": [
+    "V2/auth/bad-owner-signature",
+    "V1.1/auth/bad-owner-signature",
+    "V2/containment/1-overspend",
+    "V2/containment/2-wrong-recipient",
+    "V2/containment/3-insufficient-output",
+    "V2/containment/4-quarantined-legitimate-denied",
+    "V1.1/containment/1-overspend",
+    "V1.1/containment/2-wrong-recipient",
+    "V1.1/containment/3-insufficient-output",
+    "V1.1/containment/4-quarantined-legitimate-denied"
+  ],
+  "sequences": [
+    "auth/V2",
+    "auth/V1.1",
+    "containment/V2",
+    "containment/V1.1"
+  ],
+  "max_selected": 10,
+  "max_setup": 28,
+  "max_chains": 4,
+  "no_retries": true,
+  "research": false
+}

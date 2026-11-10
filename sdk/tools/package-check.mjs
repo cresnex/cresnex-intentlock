@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFile,readdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import * as sdk from '@cresnex/intentlock';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const p=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
+assert.equal(p.private,true,'Publication must stay disabled');
+assert.equal(p.type,'module');assert.equal(p.exports['.'].import,'./dist/index.js');assert.equal(p.exports['.'].types,'./dist/index.d.ts');
+for(const n of ['createIntent','signIntent','simulateIntent','executeIntent','getEvidence','getAgentStatus','decodeExecutionReceipt','serializeIntent','parseSignedIntent'])assert.equal(typeof sdk[n],'function',n);
+for(const n of ['preinstall','install','postinstall','prepare','prepack','postpack','prepublish','prepublishOnly'])assert.equal(p.scripts[n],undefined,'Unexpected lifecycle hook: '+n);
+const expected=['abi','client','errors','hashes','index','receipt','types','validation'].flatMap(n=>[n+'.js',n+'.d.ts']);
+for(const f of expected)await readFile(path.join(root,'dist',f));
+assert.ok((await readdir(path.join(root,'dist'))).length>=expected.length);
+console.log('PASS: ESM package self-export, declarations, API functions, private flag and no install/pack hooks');

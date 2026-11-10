@@ -1,0 +1,23 @@
+{
+  "files": [
+    "src/CresnexIntentLockAccountV2.sol:CresnexIntentLockAccountV2",
+    "src/policies/Phase4PolicyValidator.sol:Phase4PolicyValidator",
+    "src/IntentTypesV2.sol:IntentTypesV2",
+    "certora/harnesses/FormalTokens.sol:FormalInputToken",
+    "certora/harnesses/FormalTokens.sol:FormalOutputToken",
+    "src/mocks/MockDexRouter.sol:MockDexRouter"
+  ],
+  "verify": "CresnexIntentLockAccountV2:certora/specs/rollback.spec",
+  "solc": "solc8.26",
+  "solc_optimize": "200",
+  "solc_via_ir": true,
+  "packages": [
+    "@openzeppelin/contracts=lib/openzeppelin-contracts/contracts"
+  ],
+  "link": [
+    "CresnexIntentLockAccountV2:phase4Validator=Phase4PolicyValidator"
+  ],
+  "rule_sanity": "basic",
+  "wait_for_results": "all",
+  "msg": "IntentLock V2 rollback; draft pending autosetup and typecheck"
+}

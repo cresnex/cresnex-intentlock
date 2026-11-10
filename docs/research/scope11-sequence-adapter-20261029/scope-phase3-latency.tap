@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: controlled mining/visibility delays change observation without a hidden 4000-ms wait
+ok 1 - controlled mining/visibility delays change observation without a hidden 4000-ms wait
+  ---
+  duration_ms: 7.792505
+  type: 'test'
+  ...
+# Subtest: submission RPC duration is separate from subsequent receipt-observation waiting
+ok 2 - submission RPC duration is separate from subsequent receipt-observation waiting
+  ---
+  duration_ms: 1.236238
+  type: 'test'
+  ...
+# Subtest: buffered rows and child logs are immutable and cannot write during timing
+ok 3 - buffered rows and child logs are immutable and cannot write during timing
+  ---
+  duration_ms: 0.782555
+  type: 'test'
+  ...
+# Subtest: flush failure retains pending evidence, rejects success and never retries
+ok 4 - flush failure retains pending evidence, rejects success and never retries
+  ---
+  duration_ms: 1.360309
+  type: 'test'
+  ...
+# Subtest: child-log persistence failure is also fatal after timing
+ok 5 - child-log persistence failure is also fatal after timing
+  ---
+  duration_ms: 0.324128
+  type: 'test'
+  ...
+# Subtest: configured intervals and malformed receipt identities are rejected
+ok 6 - configured intervals and malformed receipt identities are rejected
+  ---
+  duration_ms: 0.70267
+  type: 'test'
+  ...
+# Subtest: RPC failures are retained and never converted to missing receipts or retried
+ok 7 - RPC failures are retained and never converted to missing receipts or retried
+  ---
+  duration_ms: 0.44531
+  type: 'test'
+  ...
+# Subtest: missing receipts stop on timeout and preserve every failed observation
+ok 8 - missing receipts stop on timeout and preserve every failed observation
+  ---
+  duration_ms: 18.289355
+  type: 'test'
+  ...
+# Subtest: hung receipt RPC is aborted by an explicit deadline
+ok 9 - hung receipt RPC is aborted by an explicit deadline
+  ---
+  duration_ms: 1.745288
+  type: 'test'
+  ...
+# Subtest: nonmonotonic and invalid clocks are rejected
+ok 10 - nonmonotonic and invalid clocks are rejected
+  ---
+  duration_ms: 0.789216
+  type: 'test'
+  ...
+# Subtest: incomplete and corrupted timestamp, wait and persistence evidence is rejected
+ok 11 - incomplete and corrupted timestamp, wait and persistence evidence is rejected
+  ---
+  duration_ms: 1.531626
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.016976
+(node:61) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

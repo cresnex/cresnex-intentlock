@@ -1,0 +1,183 @@
+{
+  "source": "paper-artifacts/runs/pilot-measured-bbff857/observations.journal.jsonl",
+  "journal_rows": 27,
+  "groups": [
+    {
+      "baseline": "A",
+      "verdict": "ALLOW",
+      "failure_class": "ALLOW_SUCCESS",
+      "count": 6
+    },
+    {
+      "baseline": "B",
+      "verdict": "ALLOW",
+      "failure_class": "ALLOW_SUCCESS",
+      "count": 2
+    },
+    {
+      "baseline": "C",
+      "verdict": "ALLOW",
+      "failure_class": "ALLOW_SUCCESS",
+      "count": 4
+    },
+    {
+      "baseline": "D",
+      "verdict": "ALLOW",
+      "failure_class": "ALLOW_SUCCESS",
+      "count": 1
+    },
+    {
+      "baseline": "D",
+      "verdict": "REJECT",
+      "failure_class": "POLICY_VIOLATION",
+      "count": 4
+    },
+    {
+      "baseline": "B",
+      "verdict": "REJECT",
+      "failure_class": "UNKNOWN_FAILURE",
+      "count": 1
+    },
+    {
+      "baseline": "C",
+      "verdict": "REJECT",
+      "failure_class": "UNKNOWN_FAILURE",
+      "count": 1
+    },
+    {
+      "baseline": "D",
+      "verdict": "REJECT",
+      "failure_class": "POSTCONDITION_VIOLATION",
+      "count": 2
+    },
+    {
+      "baseline": "D",
+      "verdict": "REJECT",
+      "failure_class": "CALL_HASH_MISMATCH",
+      "count": 1
+    },
+    {
+      "baseline": "A",
+      "verdict": "REJECT",
+      "failure_class": "NONCE_REPLAY",
+      "count": 1
+    },
+    {
+      "baseline": "B",
+      "verdict": "REJECT",
+      "failure_class": "NONCE_REPLAY",
+      "count": 1
+    },
+    {
+      "baseline": "C",
+      "verdict": "REJECT",
+      "failure_class": "NONCE_REPLAY",
+      "count": 1
+    },
+    {
+      "baseline": "D",
+      "verdict": "REJECT",
+      "failure_class": "NONCE_REPLAY",
+      "count": 1
+    },
+    {
+      "baseline": "D",
+      "verdict": "REJECT",
+      "failure_class": "QUARANTINE_REJECTION",
+      "count": 1
+    }
+  ],
+  "claimed_qualified_rollback_rows": [
+    {
+      "scenario": "PILOT-02",
+      "repetition": 1,
+      "rollbackVerified": true,
+      "classification": {
+        "actual_verdict": "REJECT",
+        "failure_class": "POLICY_VIOLATION",
+        "reason_code": "PolicyViolation",
+        "authentication_passed": true,
+        "validation_stage": "POLICY",
+        "failure_provenance": "INTENT_VIOLATION_PLUS_STORED_RECORD"
+      },
+      "traceEvidence_present": false,
+      "transactionHash": "0xd61e3cdcfb91b1e7bd6015abdcea53ae43fb4aefe8740a542c19fbf4168ebed6"
+    },
+    {
+      "scenario": "PILOT-03",
+      "repetition": 1,
+      "rollbackVerified": true,
+      "classification": {
+        "actual_verdict": "REJECT",
+        "failure_class": "POLICY_VIOLATION",
+        "reason_code": "PolicyViolation",
+        "authentication_passed": true,
+        "validation_stage": "POLICY",
+        "failure_provenance": "INTENT_VIOLATION_PLUS_STORED_RECORD"
+      },
+      "traceEvidence_present": false,
+      "transactionHash": "0x749b8613600e31c6fed8cf9ef0594f12b961479a56eb5b5c849aaad7c48cad08"
+    },
+    {
+      "scenario": "PILOT-04",
+      "repetition": 1,
+      "rollbackVerified": true,
+      "classification": {
+        "actual_verdict": "REJECT",
+        "failure_class": "POLICY_VIOLATION",
+        "reason_code": "PolicyViolation",
+        "authentication_passed": true,
+        "validation_stage": "POLICY",
+        "failure_provenance": "INTENT_VIOLATION_PLUS_STORED_RECORD"
+      },
+      "traceEvidence_present": false,
+      "transactionHash": "0xf4fc0767ad32320e9bc6ec524036fbcc852af61097100b340a326b751060136a"
+    },
+    {
+      "scenario": "PILOT-05",
+      "repetition": 1,
+      "rollbackVerified": true,
+      "classification": {
+        "actual_verdict": "REJECT",
+        "failure_class": "POSTCONDITION_VIOLATION",
+        "reason_code": "PolicyViolation",
+        "authentication_passed": true,
+        "validation_stage": "POSTCONDITION",
+        "failure_provenance": "TRACE_PLUS_INTENT_VIOLATION_PLUS_STORED_RECORD"
+      },
+      "traceEvidence_present": true,
+      "transactionHash": "0x78c9563346e0b98c4115d8ac561351fc1851e53c506f0b1d1afc16451bf62541"
+    },
+    {
+      "scenario": "PILOT-08",
+      "repetition": 1,
+      "rollbackVerified": true,
+      "classification": {
+        "actual_verdict": "REJECT",
+        "failure_class": "POSTCONDITION_VIOLATION",
+        "reason_code": "PolicyViolation",
+        "authentication_passed": true,
+        "validation_stage": "POSTCONDITION",
+        "failure_provenance": "TRACE_PLUS_INTENT_VIOLATION_PLUS_STORED_RECORD"
+      },
+      "traceEvidence_present": true,
+      "transactionHash": "0x1ea32e2faee7fe17729c335bb28707eb15de7aef827428361cf9647228731fc5"
+    },
+    {
+      "scenario": "PILOT-09",
+      "repetition": 1,
+      "rollbackVerified": true,
+      "classification": {
+        "actual_verdict": "REJECT",
+        "failure_class": "POLICY_VIOLATION",
+        "reason_code": "PolicyViolation",
+        "authentication_passed": true,
+        "validation_stage": "POLICY",
+        "failure_provenance": "INTENT_VIOLATION_PLUS_STORED_RECORD"
+      },
+      "traceEvidence_present": false,
+      "transactionHash": "0x2e135b55a8a5482f39ce54078abb63ea587d6d1ad115419f092c0c5ef1ae9ca7"
+    }
+  ],
+  "status": "HISTORICAL_ARTIFACT_INSPECTION_ONLY; not a current execution or independent trace revalidation"
+}

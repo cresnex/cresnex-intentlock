@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "foundry": {
+    "Success": 553,
+    "Skipped": 1
+  },
+  "new_foundry_tests": 2,
+  "node_passed": 224,
+  "new_node_tests": 23,
+  "python_passed": 78,
+  "new_python_tests": 2,
+  "format": "PASS",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "web_build": "PASS_SINGLE_WORKER",
+  "actual_chain_launches": 0,
+  "actual_transactions": 0,
+  "approvals_created": false,
+  "memory_workflow": {
+    "MemoryMax": "4G",
+    "MemorySwapMax": 0,
+    "TasksMax": 64,
+    "forge_threads": 1,
+    "web_workers": 1,
+    "foundry_peak": "1003.2M",
+    "project_checks_peak": "1.9G",
+    "swap_used": "0B"
+  },
+  "development_issues_retained": [
+    "Fixture nodeInfo construction fixed.",
+    "New test-only viaIR stack pressure reduced with external harness frames; compiler unchanged.",
+    "vm.recordLogs provisional-log semantics corrected in test; canonical receipt guard unchanged.",
+    "ABI uint48/uint64 getters canonicalized without changing values or relaxing zero-slot checks."
+  ],
+  "complete_PEC": null,
+  "whole_program_NE": null,
+  "precise_mining_latency": null
+}

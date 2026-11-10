@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "pre_existing_protected_files_unchanged": 730,
+  "original_tracked_files_unchanged": 333,
+  "all_refs_unchanged": true,
+  "new_frozen_source_hashes_match": true,
+  "execution_diff_exactly_approved_proposal": true,
+  "owned_anvil_chains_closed": 4,
+  "selected_transactions_submitted": 3,
+  "valid_diagnostic_records": 2,
+  "failed_diagnostics": 1,
+  "not_executed": 1,
+  "research_pilot_executed": false,
+  "complete_PEC": null,
+  "whole_program_NE": null
+}

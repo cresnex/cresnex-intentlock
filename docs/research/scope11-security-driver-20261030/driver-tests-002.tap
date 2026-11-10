@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: exact primary ten slots and distinct two-slot target scope; all grants initially false
+ok 1 - exact primary ten slots and distinct two-slot target scope; all grants initially false
+  ---
+  duration_ms: 969.58076
+  type: 'test'
+  ...
+# Subtest: all source-bound signed inputs, including bad owner signature and ordinary target fixture, verify
+ok 2 - all source-bound signed inputs, including bad owner signature and ordinary target fixture, verify
+  ---
+  duration_ms: 72.895975
+  type: 'test'
+  ...
+# Subtest: full primary in-memory driver retains containment state and produces matched ten outcomes
+ok 3 - full primary in-memory driver retains containment state and produces matched ten outcomes
+  ---
+  duration_ms: 3725.34638
+  type: 'test'
+  ...
+# Subtest: new facade agrees with accepted pure adapter checks for prepared primary fixtures
+ok 4 - new facade agrees with accepted pure adapter checks for prepared primary fixtures
+  ---
+  duration_ms: 163.401278
+  type: 'test'
+  ...
+# Subtest: native baseline includes funded recipient and charges actual receipt gas to agent only
+ok 5 - native baseline includes funded recipient and charges actual receipt gas to agent only
+  ---
+  duration_ms: 470.963536
+  type: 'test'
+  ...
+# Subtest: missing actual provisional writes, allowance exercise, or isolated revert is not rollback proof
+ok 6 - missing actual provisional writes, allowance exercise, or isolated revert is not rollback proof
+  ---
+  duration_ms: 36.584842
+  type: 'test'
+  ...
+# Subtest: unexpected balances, allowances and raw storage are rejected
+ok 7 - unexpected balances, allowances and raw storage are rejected
+  ---
+  duration_ms: 33.953883
+  type: 'test'
+  ...
+# Subtest: incorrect strikes, threshold and early/late quarantine are rejected
+ok 8 - incorrect strikes, threshold and early/late quarantine are rejected
+  ---
+  duration_ms: 212.956483
+  type: 'test'
+  ...
+# Subtest: records must match exact binding and persist through later violations and denial
+ok 9 - records must match exact binding and persist through later violations and denial
+  ---
+  duration_ms: 24.142936
+  type: 'test'
+  ...
+# Subtest: authentication failure never consumes signed nonce, strikes or evidence
+ok 10 - authentication failure never consumes signed nonce, strikes or evidence
+  ---
+  duration_ms: 24.381225
+  type: 'test'
+  ...
+# Subtest: post-quarantine denial leaves fresh signed nonce unused and prior three records intact
+ok 11 - post-quarantine denial leaves fresh signed nonce unused and prior three records intact
+  ---
+  duration_ms: 15.845496
+  type: 'test'
+  ...
+# Subtest: ordinary target failure consumes intent but never adds policy strike/evidence
+ok 12 - ordinary target failure consumes intent but never adds policy strike/evidence
+  ---
+  duration_ms: 1677.801492
+  type: 'test'
+  ...
+# Subtest: ordinary target error and failure hash cannot be substituted by policy violation
+ok 13 - ordinary target error and failure hash cannot be substituted by policy violation
+  ---
+  duration_ms: 1787.75284
+  type: 'test'
+  ...
+# Subtest: wrong approval, replay grant and target grant cannot enable primary actions
+ok 14 - wrong approval, replay grant and target grant cannot enable primary actions
+  ---
+  duration_ms: 0.613325
+  type: 'test'
+  ...
+# Subtest: source/selection/runtime/fee mutations cannot pass a self-rehashed freeze
+ok 15 - source/selection/runtime/fee mutations cannot pass a self-rehashed freeze
+  ---
+  duration_ms: 5134.745315
+  type: 'test'
+  ...
+# Subtest: out-of-order sequences, extra actions and concurrent duplicate submissions fail closed
+ok 16 - out-of-order sequences, extra actions and concurrent duplicate submissions fail closed
+  ---
+  duration_ms: 7.756667
+  type: 'test'
+  ...
+# Subtest: incomplete receipts, source trace contradictions and missing timing cannot pass
+ok 17 - incomplete receipts, source trace contradictions and missing timing cannot pass
+  ---
+  duration_ms: 38.84327
+  type: 'test'
+  ...
+# Subtest: driver stops on nonce, protected-state, missing-receipt and reset failures
+ok 18 - driver stops on nonce, protected-state, missing-receipt and reset failures
+  ---
+  duration_ms: 8029.301146
+  type: 'test'
+  ...
+# Subtest: delayed setup receipts poll the original transaction without resubmission
+ok 19 - delayed setup receipts poll the original transaction without resubmission
+  ---
+  duration_ms: 3765.479789
+  type: 'test'
+  ...
+# Subtest: live capability cannot be spoofed in offline implementation
+ok 20 - live capability cannot be spoofed in offline implementation
+  ---
+  duration_ms: 0.442339
+  type: 'test'
+  ...
+# Subtest: all native and protected economic projections match across implementations
+ok 21 - all native and protected economic projections match across implementations
+  ---
+  duration_ms: 0.247905
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26203.463421

@@ -1,0 +1,2 @@
+scenario,cohort,V2_receipt_gas,V11_receipt_gas,saving_gas,saving_pct,percent_denominator,paired_observations,V2_record_id,V11_record_id
+scope11/reject-missing-input-k8,STRUCTURAL_REJECTION,80878,77806,3072,3.798313509,V2_receipt_gas,1,c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-05,c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-06

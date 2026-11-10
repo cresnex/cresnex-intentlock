@@ -1,0 +1,22 @@
+{
+  "mode": "SCOPE11_BLOCKS_1_11_VALIDATION_ONLY",
+  "approved": true,
+  "freeze_id": "fc19631a3ef342d46c9634c2c08f54f338d551d0df57e846b0b65164a8fc5658",
+  "candidate": "9cf8cdbfe0389bcd26dd596f4acd1393c444a81f0eb30a93afe3503a8b5b1bc8",
+  "order": [
+    "validation-v1/repeat/block-01/scope11/reject-missing-input-k8/V2",
+    "validation-v1/repeat/block-01/scope11/reject-missing-input-k8/V1.1",
+    "validation-v1/repeat/block-01/scope11/swap-k2-early/V2",
+    "validation-v1/repeat/block-01/scope11/swap-k2-early/V1.1",
+    "validation-v1/repeat/block-01/scope11/swap-k8-late/V1.1",
+    "validation-v1/repeat/block-01/scope11/swap-k8-late/V2",
+    "validation-v1/repeat/block-11/scope11/swap-k2-early/V1.1",
+    "validation-v1/repeat/block-11/scope11/swap-k2-early/V2",
+    "validation-v1/repeat/block-11/scope11/swap-k8-late/V2",
+    "validation-v1/repeat/block-11/scope11/swap-k8-late/V1.1",
+    "validation-v1/repeat/block-11/scope11/reject-missing-input-k8/V1.1",
+    "validation-v1/repeat/block-11/scope11/reject-missing-input-k8/V2"
+  ],
+  "max_selected": 12,
+  "no_retry": true
+}

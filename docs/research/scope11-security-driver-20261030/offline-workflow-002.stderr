@@ -1,0 +1,6 @@
+Running as unit: run-p49182-i49183.service; invocation ID: 58abdbedca5543e481cdbdc6199f9b59
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 34.244s
+             CPU time consumed: 42.724s
+                   Memory peak: 391.7M (swap: 0B)

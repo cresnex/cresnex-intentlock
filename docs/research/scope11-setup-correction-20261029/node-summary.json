@@ -1,0 +1,142 @@
+[
+  {
+    "file": "web/scripts/scope-phase3-abc-adapter.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope-phase3-baseline-plan.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope-phase3-comparative-bridge.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 28,
+      "pass": 28,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope-phase3-conformance-activation.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope-phase3-deadline-wait.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope-phase3-fixed-fees.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope-phase3-latency-driver.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope-phase3-latency-transport.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope-phase3-latency.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope-phase3-pilot-activation.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope-phase3-v2-adapter.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope-phase3.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope11-experiment.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "file": "web/scripts/scope11-setup-receipts.test.mjs",
+    "exit": 0,
+    "counts": {
+      "tests": 29,
+      "pass": 29,
+      "fail": 0,
+      "skipped": 0
+    }
+  }
+]

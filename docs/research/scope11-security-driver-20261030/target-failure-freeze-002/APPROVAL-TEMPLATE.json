@@ -1,0 +1,21 @@
+{
+  "mode": "SCOPE11_SECURITY_CONFORMANCE_ONLY",
+  "profile": "ORDINARY_TARGET_FAILURE_TWO_ONLY",
+  "freeze_id": "5eb365f06cc57dd494640ca0c60211007a62afe0b50016378caa70054fd841be",
+  "candidate": "9cf8cdbfe0389bcd26dd596f4acd1393c444a81f0eb30a93afe3503a8b5b1bc8",
+  "approved": false,
+  "separate_human_execution_authorization": null,
+  "actions": [
+    "V2/target-failure/revert-after-input",
+    "V1.1/target-failure/revert-after-input"
+  ],
+  "sequences": [
+    "target-failure/V2",
+    "target-failure/V1.1"
+  ],
+  "max_selected": 2,
+  "max_setup": 14,
+  "max_chains": 2,
+  "no_retries": true,
+  "research": false
+}

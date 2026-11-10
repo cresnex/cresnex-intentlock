@@ -1,0 +1,3278 @@
+{
+  "origin": "READ_ONLY_INDEPENDENT_CONFORMANCE_ELIGIBILITY_NOT_COMPARATIVE_RESULTS",
+  "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+  "conformance": {
+    "origin": "LOCAL_ANVIL_INTEGRATION_DIAGNOSTIC_NOT_RESEARCH",
+    "status": "PASS",
+    "actual_observations": 17,
+    "verified_cohort_resets": 14,
+    "per_baseline": {
+      "A": 5,
+      "B": 6,
+      "C": 6
+    },
+    "PEC_complete": null,
+    "NE_whole_program_predicates": null,
+    "comparative_collection_enabled": false,
+    "scientific_endpoint_accepted": false
+  },
+  "counts": {
+    "N/A_UNSUPPORTED_OR_NON_EQUIVALENT": 104,
+    "OBSERVED_COMMON_ACTION_C0_ONLY": 13,
+    "PENDING_D_EXACT_PREPARED_INPUTS": 36,
+    "PREPARED_INPUT_NOT_EXECUTED": 39
+  },
+  "pairs": [
+    {
+      "pair_id": "replay/c1/AB",
+      "context_id": "replay/c1",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "postcondition/c2/AD",
+      "context_id": "postcondition/c2",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "target_failure/c2/BD",
+      "context_id": "target_failure/c2",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c3/BC",
+      "context_id": "quarantine/c3",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c0/AC",
+      "context_id": "authentication/c0",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "A",
+          "context_id": "authentication/c0"
+        },
+        {
+          "arm": "C",
+          "context_id": "authentication/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "quarantine/c3/CD",
+      "context_id": "quarantine/c3",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c3/AB",
+      "context_id": "precondition/c3",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "evidence/c2/CD",
+      "context_id": "evidence/c2",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "target_failure/c0/AC",
+      "context_id": "target_failure/c0",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "A",
+          "context_id": "target_failure/c0"
+        },
+        {
+          "arm": "C",
+          "context_id": "target_failure/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "legitimate/c1/AC",
+      "context_id": "legitimate/c1",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "replay/c2/CD",
+      "context_id": "replay/c2",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "target_failure/c1/BC",
+      "context_id": "target_failure/c1",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "target_failure/c2/AC",
+      "context_id": "target_failure/c2",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "postcondition/c3/CD",
+      "context_id": "postcondition/c3",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "evidence/c1/BC",
+      "context_id": "evidence/c1",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "target_failure/c2/AB",
+      "context_id": "target_failure/c2",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "legitimate/c0/AD",
+      "context_id": "legitimate/c0",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "legitimate/c3/CD",
+      "context_id": "legitimate/c3",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "postcondition/c3/AB",
+      "context_id": "postcondition/c3",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c1/AB",
+      "context_id": "postcondition/c1",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c2/AB",
+      "context_id": "authentication/c2",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "replay/c2/AC",
+      "context_id": "replay/c2",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "precondition/c2/AC",
+      "context_id": "precondition/c2",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c0/AD",
+      "context_id": "quarantine/c0",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c3/AB",
+      "context_id": "authentication/c3",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "quarantine/c2/AC",
+      "context_id": "quarantine/c2",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c1/AC",
+      "context_id": "authentication/c1",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "replay/c1/BD",
+      "context_id": "replay/c1",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "postcondition/c2/AB",
+      "context_id": "postcondition/c2",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c0/BD",
+      "context_id": "authentication/c0",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "legitimate/c3/BC",
+      "context_id": "legitimate/c3",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "authentication/c2/AC",
+      "context_id": "authentication/c2",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "legitimate/c2/BC",
+      "context_id": "legitimate/c2",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "postcondition/c0/AC",
+      "context_id": "postcondition/c0",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c0/BC",
+      "context_id": "authentication/c0",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "B",
+          "context_id": "authentication/c0"
+        },
+        {
+          "arm": "C",
+          "context_id": "authentication/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "evidence/c0/BC",
+      "context_id": "evidence/c0",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c0/CD",
+      "context_id": "precondition/c0",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c3/BD",
+      "context_id": "authentication/c3",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "authentication/c3/CD",
+      "context_id": "authentication/c3",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "evidence/c3/BD",
+      "context_id": "evidence/c3",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "replay/c3/BD",
+      "context_id": "replay/c3",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "quarantine/c3/AD",
+      "context_id": "quarantine/c3",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c0/AD",
+      "context_id": "postcondition/c0",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c2/BD",
+      "context_id": "precondition/c2",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c1/BD",
+      "context_id": "authentication/c1",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "replay/c2/AD",
+      "context_id": "replay/c2",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "legitimate/c2/AD",
+      "context_id": "legitimate/c2",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "replay/c1/AC",
+      "context_id": "replay/c1",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "quarantine/c3/AC",
+      "context_id": "quarantine/c3",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c1/CD",
+      "context_id": "authentication/c1",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "target_failure/c2/AD",
+      "context_id": "target_failure/c2",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c1/CD",
+      "context_id": "precondition/c1",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c0/BC",
+      "context_id": "postcondition/c0",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "target_failure/c3/AB",
+      "context_id": "target_failure/c3",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "evidence/c3/CD",
+      "context_id": "evidence/c3",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c3/AC",
+      "context_id": "legitimate/c3",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "replay/c2/BC",
+      "context_id": "replay/c2",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "replay/c0/BC",
+      "context_id": "replay/c0",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "B",
+          "context_id": "replay/c0"
+        },
+        {
+          "arm": "C",
+          "context_id": "replay/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "target_failure/c3/BC",
+      "context_id": "target_failure/c3",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "legitimate/c1/BD",
+      "context_id": "legitimate/c1",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "authentication/c0/CD",
+      "context_id": "authentication/c0",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "replay/c0/AD",
+      "context_id": "replay/c0",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "legitimate/c1/AB",
+      "context_id": "legitimate/c1",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "evidence/c1/AC",
+      "context_id": "evidence/c1",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c1/AD",
+      "context_id": "legitimate/c1",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "precondition/c3/CD",
+      "context_id": "precondition/c3",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c2/BC",
+      "context_id": "postcondition/c2",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c3/AD",
+      "context_id": "legitimate/c3",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "quarantine/c2/BC",
+      "context_id": "quarantine/c2",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "replay/c0/AC",
+      "context_id": "replay/c0",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "A",
+          "context_id": "replay/c0"
+        },
+        {
+          "arm": "C",
+          "context_id": "replay/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "replay/c0/CD",
+      "context_id": "replay/c0",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "legitimate/c0/BC",
+      "context_id": "legitimate/c0",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "B",
+          "context_id": "legitimate/c0"
+        },
+        {
+          "arm": "C",
+          "context_id": "legitimate/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "evidence/c1/AB",
+      "context_id": "evidence/c1",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c2/CD",
+      "context_id": "authentication/c2",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "evidence/c0/CD",
+      "context_id": "evidence/c0",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "target_failure/c1/AB",
+      "context_id": "target_failure/c1",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "target_failure/c0/AB",
+      "context_id": "target_failure/c0",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "A",
+          "context_id": "target_failure/c0"
+        },
+        {
+          "arm": "B",
+          "context_id": "target_failure/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "replay/c3/CD",
+      "context_id": "replay/c3",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "target_failure/c3/BD",
+      "context_id": "target_failure/c3",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c2/CD",
+      "context_id": "quarantine/c2",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c0/BD",
+      "context_id": "legitimate/c0",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "target_failure/c1/AD",
+      "context_id": "target_failure/c1",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c1/AB",
+      "context_id": "quarantine/c1",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c3/AC",
+      "context_id": "postcondition/c3",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c2/BD",
+      "context_id": "quarantine/c2",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c1/AD",
+      "context_id": "postcondition/c1",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "evidence/c1/BD",
+      "context_id": "evidence/c1",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c3/BC",
+      "context_id": "authentication/c3",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "precondition/c1/BD",
+      "context_id": "precondition/c1",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "evidence/c0/BD",
+      "context_id": "evidence/c0",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "target_failure/c1/BD",
+      "context_id": "target_failure/c1",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c0/AB",
+      "context_id": "quarantine/c0",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "evidence/c1/AD",
+      "context_id": "evidence/c1",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c2/AB",
+      "context_id": "quarantine/c2",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c0/BD",
+      "context_id": "quarantine/c0",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c1/AC",
+      "context_id": "quarantine/c1",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "target_failure/c0/AD",
+      "context_id": "target_failure/c0",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c1/AC",
+      "context_id": "precondition/c1",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c3/BD",
+      "context_id": "quarantine/c3",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c2/CD",
+      "context_id": "legitimate/c2",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "precondition/c3/AD",
+      "context_id": "precondition/c3",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "replay/c3/AD",
+      "context_id": "replay/c3",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "precondition/c0/BC",
+      "context_id": "precondition/c0",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "B",
+          "context_id": "precondition/c0"
+        },
+        {
+          "arm": "C",
+          "context_id": "precondition/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "precondition/c0/BD",
+      "context_id": "precondition/c0",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "target_failure/c0/BC",
+      "context_id": "target_failure/c0",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "B",
+          "context_id": "target_failure/c0"
+        },
+        {
+          "arm": "C",
+          "context_id": "target_failure/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "legitimate/c2/AB",
+      "context_id": "legitimate/c2",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "quarantine/c0/CD",
+      "context_id": "quarantine/c0",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c2/AD",
+      "context_id": "authentication/c2",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "target_failure/c2/BC",
+      "context_id": "target_failure/c2",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "target_failure/c1/CD",
+      "context_id": "target_failure/c1",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c0/BC",
+      "context_id": "quarantine/c0",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c3/BD",
+      "context_id": "postcondition/c3",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c1/BC",
+      "context_id": "precondition/c1",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "authentication/c1/AD",
+      "context_id": "authentication/c1",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "evidence/c2/AB",
+      "context_id": "evidence/c2",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "evidence/c3/AC",
+      "context_id": "evidence/c3",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c0/AB",
+      "context_id": "authentication/c0",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "A",
+          "context_id": "authentication/c0"
+        },
+        {
+          "arm": "B",
+          "context_id": "authentication/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "postcondition/c3/AD",
+      "context_id": "postcondition/c3",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c3/AB",
+      "context_id": "quarantine/c3",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c1/BC",
+      "context_id": "postcondition/c1",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c0/AB",
+      "context_id": "postcondition/c0",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c3/AC",
+      "context_id": "authentication/c3",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "evidence/c2/AD",
+      "context_id": "evidence/c2",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c2/BC",
+      "context_id": "precondition/c2",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "quarantine/c1/BC",
+      "context_id": "quarantine/c1",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c0/AC",
+      "context_id": "quarantine/c0",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c1/BC",
+      "context_id": "legitimate/c1",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "precondition/c3/BD",
+      "context_id": "precondition/c3",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c0/AC",
+      "context_id": "legitimate/c0",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "A",
+          "context_id": "legitimate/c0"
+        },
+        {
+          "arm": "C",
+          "context_id": "legitimate/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "replay/c0/AB",
+      "context_id": "replay/c0",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "A",
+          "context_id": "replay/c0"
+        },
+        {
+          "arm": "B",
+          "context_id": "replay/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "evidence/c2/BD",
+      "context_id": "evidence/c2",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "replay/c2/BD",
+      "context_id": "replay/c2",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "target_failure/c1/AC",
+      "context_id": "target_failure/c1",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "postcondition/c1/AC",
+      "context_id": "postcondition/c1",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c1/BD",
+      "context_id": "postcondition/c1",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "replay/c3/AC",
+      "context_id": "replay/c3",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "postcondition/c0/CD",
+      "context_id": "postcondition/c0",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "evidence/c3/BC",
+      "context_id": "evidence/c3",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c0/CD",
+      "context_id": "legitimate/c0",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "evidence/c0/AD",
+      "context_id": "evidence/c0",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c0/AB",
+      "context_id": "legitimate/c0",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "OBSERVED_COMMON_ACTION_C0_ONLY",
+      "evidence": [
+        {
+          "arm": "A",
+          "context_id": "legitimate/c0"
+        },
+        {
+          "arm": "B",
+          "context_id": "legitimate/c0"
+        }
+      ]
+    },
+    {
+      "pair_id": "authentication/c1/AB",
+      "context_id": "authentication/c1",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "legitimate/c1/CD",
+      "context_id": "legitimate/c1",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "precondition/c0/AC",
+      "context_id": "precondition/c0",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c2/CD",
+      "context_id": "postcondition/c2",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c1/BD",
+      "context_id": "quarantine/c1",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c3/AB",
+      "context_id": "legitimate/c3",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "evidence/c3/AD",
+      "context_id": "evidence/c3",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c0/BD",
+      "context_id": "postcondition/c0",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "evidence/c2/BC",
+      "context_id": "evidence/c2",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c2/CD",
+      "context_id": "precondition/c2",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c2/BC",
+      "context_id": "authentication/c2",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "target_failure/c3/AD",
+      "context_id": "target_failure/c3",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c1/BC",
+      "context_id": "authentication/c1",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "evidence/c0/AB",
+      "context_id": "evidence/c0",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "target_failure/c2/CD",
+      "context_id": "target_failure/c2",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c1/AD",
+      "context_id": "precondition/c1",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c2/AD",
+      "context_id": "precondition/c2",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c3/AC",
+      "context_id": "precondition/c3",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "evidence/c0/AC",
+      "context_id": "evidence/c0",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c1/CD",
+      "context_id": "quarantine/c1",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "target_failure/c3/AC",
+      "context_id": "target_failure/c3",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "quarantine/c2/AD",
+      "context_id": "quarantine/c2",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c2/AB",
+      "context_id": "precondition/c2",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c3/BC",
+      "context_id": "precondition/c3",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "evidence/c3/AB",
+      "context_id": "evidence/c3",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c2/AC",
+      "context_id": "legitimate/c2",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "precondition/c0/AB",
+      "context_id": "precondition/c0",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "quarantine/c1/AD",
+      "context_id": "quarantine/c1",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c0/AD",
+      "context_id": "authentication/c0",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "replay/c1/BC",
+      "context_id": "replay/c1",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "postcondition/c2/BD",
+      "context_id": "postcondition/c2",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c3/AD",
+      "context_id": "authentication/c3",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "postcondition/c1/CD",
+      "context_id": "postcondition/c1",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "replay/c1/CD",
+      "context_id": "replay/c1",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "precondition/c0/AD",
+      "context_id": "precondition/c0",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "replay/c3/AB",
+      "context_id": "replay/c3",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "postcondition/c2/AC",
+      "context_id": "postcondition/c2",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "postcondition/c3/BC",
+      "context_id": "postcondition/c3",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "evidence/c2/AC",
+      "context_id": "evidence/c2",
+      "arms": [
+        "A",
+        "C"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "legitimate/c2/BD",
+      "context_id": "legitimate/c2",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "target_failure/c0/BD",
+      "context_id": "target_failure/c0",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "replay/c1/AD",
+      "context_id": "replay/c1",
+      "arms": [
+        "A",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "target_failure/c3/CD",
+      "context_id": "target_failure/c3",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "precondition/c1/AB",
+      "context_id": "precondition/c1",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "authentication/c2/BD",
+      "context_id": "authentication/c2",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "replay/c3/BC",
+      "context_id": "replay/c3",
+      "arms": [
+        "B",
+        "C"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "evidence/c1/CD",
+      "context_id": "evidence/c1",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "unsupported security-condition capability",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "target_failure/c0/CD",
+      "context_id": "target_failure/c0",
+      "arms": [
+        "C",
+        "D"
+      ],
+      "design_eligibility": "N/A",
+      "reason": "non-equivalent expected enforcement, receipt or nonce semantics",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "N/A_UNSUPPORTED_OR_NON_EQUIVALENT"
+    },
+    {
+      "pair_id": "replay/c0/BD",
+      "context_id": "replay/c0",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    },
+    {
+      "pair_id": "replay/c2/AB",
+      "context_id": "replay/c2",
+      "arms": [
+        "A",
+        "B"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PREPARED_INPUT_NOT_EXECUTED"
+    },
+    {
+      "pair_id": "legitimate/c3/BD",
+      "context_id": "legitimate/c3",
+      "arms": [
+        "B",
+        "D"
+      ],
+      "design_eligibility": "PLANNED_CONDITIONAL_ACTION_PAIR",
+      "reason": "identical inner action and financial-state projection; different outer ABI/authorization scope",
+      "full_transaction_equivalent": false,
+      "security_policy_equivalent": false,
+      "performance_result": null,
+      "comparative_collection_enabled": false,
+      "primary_endpoint_eligible": false,
+      "same_input_conformance": "PENDING_D_EXACT_PREPARED_INPUTS",
+      "remaining_reason": "prior V2 integration used other nonces/amounts/recipient; not pooled as current paired data"
+    }
+  ],
+  "equivalence_unit": "same inner action and explicitly declared financial-state projection",
+  "not_asserted_equivalent": [
+    "outer ABI",
+    "authorization scope",
+    "full code/storage/CREATE nonce",
+    "block/state roots",
+    "security guarantees"
+  ],
+  "ready_for_measurement": false,
+  "PEC_complete": null,
+  "NE_whole_program_predicates": null,
+  "comparative_collection_enabled": false,
+  "scientific_endpoint_accepted": false
+}

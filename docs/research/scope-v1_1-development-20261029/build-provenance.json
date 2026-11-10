@@ -1,0 +1,181 @@
+{
+  "contracts": {
+    "CresnexIntentLockAccountV2": {
+      "runtime_template_bytes": 15420,
+      "compiler": {
+        "version": "0.8.26+commit.8a97fa7a"
+      },
+      "settings": {
+        "remappings": [
+          "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+          "erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+          "forge-std/=lib/forge-std/src/",
+          "halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+          "openzeppelin-contracts/=lib/openzeppelin-contracts/"
+        ],
+        "optimizer": {
+          "enabled": true,
+          "runs": 200
+        },
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "compilationTarget": {
+          "src/CresnexIntentLockAccountV2.sol": "CresnexIntentLockAccountV2"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "viaIR": true
+      },
+      "artifact_sha256": "88768d419f1fd4ef7afb327a28ff6ecba1fdfdf3be55f2001df2215e379f8d93"
+    },
+    "CresnexIntentLockAccountScopeV1": {
+      "runtime_template_bytes": 15420,
+      "compiler": {
+        "version": "0.8.26+commit.8a97fa7a"
+      },
+      "settings": {
+        "remappings": [
+          "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+          "erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+          "forge-std/=lib/forge-std/src/",
+          "halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+          "openzeppelin-contracts/=lib/openzeppelin-contracts/"
+        ],
+        "optimizer": {
+          "enabled": true,
+          "runs": 200
+        },
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "compilationTarget": {
+          "research/scope-v1/CresnexIntentLockAccountScopeV1.sol": "CresnexIntentLockAccountScopeV1"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "viaIR": true
+      },
+      "artifact_sha256": "a48a84c7993563a30ff60f56a2fd69f04fc8f46f4e77a9201002c443b1834c74"
+    },
+    "CresnexIntentLockAccountScopeV11": {
+      "runtime_template_bytes": 15420,
+      "compiler": {
+        "version": "0.8.26+commit.8a97fa7a"
+      },
+      "settings": {
+        "remappings": [
+          "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+          "erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+          "forge-std/=lib/forge-std/src/",
+          "halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+          "openzeppelin-contracts/=lib/openzeppelin-contracts/"
+        ],
+        "optimizer": {
+          "enabled": true,
+          "runs": 200
+        },
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "compilationTarget": {
+          "research/scope-v1_1/CresnexIntentLockAccountScopeV11.sol": "CresnexIntentLockAccountScopeV11"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "viaIR": true
+      },
+      "artifact_sha256": "0df2df723dae34d772e7479ba53383ef2c747d5981a3bd1a97baf5a837d77545"
+    },
+    "Phase4PolicyValidator": {
+      "runtime_template_bytes": 14412,
+      "compiler": {
+        "version": "0.8.26+commit.8a97fa7a"
+      },
+      "settings": {
+        "remappings": [
+          "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+          "erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+          "forge-std/=lib/forge-std/src/",
+          "halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+          "openzeppelin-contracts/=lib/openzeppelin-contracts/"
+        ],
+        "optimizer": {
+          "enabled": true,
+          "runs": 200
+        },
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "compilationTarget": {
+          "src/policies/Phase4PolicyValidator.sol": "Phase4PolicyValidator"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "viaIR": true
+      },
+      "artifact_sha256": "add89ea5ad7f40249ac48f97d31784e0b7e7c255b61c2a6cefef85f71d7c60ab"
+    },
+    "ScopeV1PolicyValidator": {
+      "runtime_template_bytes": 14683,
+      "compiler": {
+        "version": "0.8.26+commit.8a97fa7a"
+      },
+      "settings": {
+        "remappings": [
+          "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+          "erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+          "forge-std/=lib/forge-std/src/",
+          "halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+          "openzeppelin-contracts/=lib/openzeppelin-contracts/"
+        ],
+        "optimizer": {
+          "enabled": true,
+          "runs": 200
+        },
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "compilationTarget": {
+          "research/scope-v1/ScopeV1PolicyValidator.sol": "ScopeV1PolicyValidator"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "viaIR": true
+      },
+      "artifact_sha256": "333b167ce266199026b675e7aaa2a85e5a9dc3a3a90e64b4ebe645b5690d0a56"
+    },
+    "ScopeV11PolicyValidator": {
+      "runtime_template_bytes": 14614,
+      "compiler": {
+        "version": "0.8.26+commit.8a97fa7a"
+      },
+      "settings": {
+        "remappings": [
+          "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+          "erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+          "forge-std/=lib/forge-std/src/",
+          "halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+          "openzeppelin-contracts/=lib/openzeppelin-contracts/"
+        ],
+        "optimizer": {
+          "enabled": true,
+          "runs": 200
+        },
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "compilationTarget": {
+          "research/scope-v1_1/ScopeV11PolicyValidator.sol": "ScopeV11PolicyValidator"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "viaIR": true
+      },
+      "artifact_sha256": "2a3a75e8446cbdfb977f8bbef877cc4e64dafbcc46843c800301803e01b93da2"
+    }
+  },
+  "original_V1_V11_public_selectors_identical": true,
+  "count": 46,
+  "pinned_settings": "Solidity 0.8.26, optimizer 200, viaIR, Cancun; unchanged"
+}

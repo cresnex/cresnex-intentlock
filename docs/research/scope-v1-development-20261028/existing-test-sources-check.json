@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "historical_metadata_bound_test_files": 22,
+  "files": {
+    "test/AcademicBaselines.t.sol": "0xe062f77fb072219df138430b4beaa32eb14be1be9f6e9b8ae1220452996ae74e",
+    "test/unit/CREIntentRiskConsumer.t.sol": "0x599db9749c9693c0705e899cf8dad21113908a99388fcd1cb32cf8a895f449fe",
+    "test/unit/CresnexIntentLockAccount.t.sol": "0x710b71e963636be2b7fc7283b7605561879d3730df62ee6f08d7e54e4a551bab",
+    "test/unit/CresnexIntentLockAccountV2.t.sol": "0x1fafa8748be190c298634e52bf6ef26e0c3d8f68adb5a627a9a57417849e41b2",
+    "test/unit/CresnexIntentLockAccountV3.t.sol": "0x0541320562238b6768684dce9972256d57896edaceca2b65e046b42d8451fa36",
+    "test/GasBenchmarks.t.sol": "0xdba3f54e959492d4696e08f8ae41a5b82cac661cf073e74039e0e12000f7650a",
+    "test/GasBenchmarksV2.t.sol": "0xf8f888d490eef3dc08eae08538eee26f37224a47daae463c492ca22306bb4a23",
+    "test/GasBenchmarksV2DeFi.t.sol": "0x6560428a9db955eb1b6a841a2fe7dad0b275f4727bb56ba1af7dcf96895f0f59",
+    "test/unit/IntentLockV2DeFi.t.sol": "0xbf28e821bbd5e1f479699f7bf4dc708210cd46626494a533b9d9dce05de7ea79",
+    "test/GasBenchmarksV2Payments.t.sol": "0x9b38b0da7582943f8bd76d5c8d080de7547a977c527e549da1ffa1b28f0c9c84",
+    "test/unit/IntentLockV2Payments.t.sol": "0x730b8152967dc04cf3c5b62d27df62b82f86bdd6e97b77175d28b1a052c8ca82",
+    "test/fuzz/IntentLockFuzz.t.sol": "0x4ee3aeb1da0f0e0a9c7c24efec2f1c90f9c08cf1ff173fd93f7e65ffcf9a90f4",
+    "test/invariant/IntentLockInvariant.t.sol": "0x2c81b733e2018143ee7df443b448ebc96e77b455ba99a8aefd6db43fc306fdf2",
+    "test/fuzz/IntentLockV2DeFiFuzz.t.sol": "0x733a2b9cff73ad66d6474d21178a52d226b390a4bcd84f874dce2b27b519e1b1",
+    "test/invariant/IntentLockV2DeFiInvariant.t.sol": "0xe7201899778d712c8885e7230076f0b34869b923dcc5eddf6cc6682610589b12",
+    "test/fuzz/IntentLockV2Fuzz.t.sol": "0x4e04c806a68a893f47d6daef60cafb485136b5c514d3136011a1d6597b73dc90",
+    "test/invariant/IntentLockV2Invariant.t.sol": "0x566c4718c6d217029b4e215d8602401d00c75c9870bd0b754aeb01e21887ed9e",
+    "test/fuzz/IntentLockV2PaymentsFuzz.t.sol": "0xd1d780baf6133e45928f46e925d454f3c186bd02da3d16ca085c157a82dd149e",
+    "test/invariant/IntentLockV2PaymentsInvariant.t.sol": "0x054aff810e28f2aa41f875e5f6ac6556bf7e1a4f39c6d94c279e0e71d0010368",
+    "test/unit/IntentLockV2Phase4.t.sol": "0xb2b3d57c8efa0c096d3f33825bfe65cb86a9c13954222066845a54d8cc71a6ca",
+    "test/invariant/IntentLockV2Phase4Invariant.t.sol": "0x69e747eb425a437fd184d5d59af37963f54cfbd9141fd23ff1853f700a2cb656",
+    "test/research/ScopeInstrumentationValidation.t.sol": "0x18deae8c671f4175900a8f1de56ef7aa8dbd9562d7619f4be4e71e610777ca61"
+  }
+}

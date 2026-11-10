@@ -1,0 +1,9 @@
+Running as unit: run-p45816-i45817.service
+Error: Compiler run failed:
+Error: Yul exception:Variable size_1 is 1 too deep in the stack [ JUNK JUNK size_1 _11 _8 size var_arm memPtr_23 _43 length_7 offset_1 src _41 memPtr_26 length_9 dst memPtr_24 innerOffset offset_3 ]
+memoryguard was present.
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 19.743s
+             CPU time consumed: 19.720s
+                   Memory peak: 997.2M (swap: 0B)

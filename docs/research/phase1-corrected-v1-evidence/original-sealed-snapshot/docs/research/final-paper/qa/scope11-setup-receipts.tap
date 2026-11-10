@@ -1,0 +1,188 @@
+(node:33059) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://$HOME/Desktop/intentlock/source-audit/web/lib/intentV2.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to $HOME/Desktop/intentlock/source-audit/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# Subtest: immediate original receipt is confirmed without resubmission
+ok 1 - immediate original receipt is confirmed without resubmission
+  ---
+  duration_ms: 74.029275
+  type: 'test'
+  ...
+# Subtest: delayed original receipt is confirmed without resubmission
+ok 2 - delayed original receipt is confirmed without resubmission
+  ---
+  duration_ms: 48.955093
+  type: 'test'
+  ...
+# Subtest: multiple nulls original receipt is confirmed without resubmission
+ok 3 - multiple nulls original receipt is confirmed without resubmission
+  ---
+  duration_ms: 46.206505
+  type: 'test'
+  ...
+# Subtest: replays saved null-then-visible selected observation as setup visibility fixture
+ok 4 - replays saved null-then-visible selected observation as setup visibility fixture
+  ---
+  duration_ms: 44.851076
+  type: 'test'
+  ...
+# Subtest: RPC failure retains original submitted hash and prevents any second submission
+ok 5 - RPC failure retains original submitted hash and prevents any second submission
+  ---
+  duration_ms: 15.106817
+  type: 'test'
+  ...
+# Subtest: persistent null receipts exhaust original acknowledgement deadline, no resend
+ok 6 - persistent null receipts exhaust original acknowledgement deadline, no resend
+  ---
+  duration_ms: 41.026005
+  type: 'test'
+  ...
+# Subtest: hung receipt RPC times out and retains incomplete telemetry
+ok 7 - hung receipt RPC times out and retains incomplete telemetry
+  ---
+  duration_ms: 1011.805209
+  type: 'test'
+  ...
+# Subtest: confirmed failed deployment is distinct from pending or timeout
+ok 8 - confirmed failed deployment is distinct from pending or timeout
+  ---
+  duration_ms: 49.646837
+  type: 'test'
+  ...
+# Subtest: reject runtime mismatched setup evidence
+ok 9 - reject runtime mismatched setup evidence
+  ---
+  duration_ms: 28.902171
+  type: 'test'
+  ...
+# Subtest: reject validator mismatched setup evidence
+ok 10 - reject validator mismatched setup evidence
+  ---
+  duration_ms: 28.979807
+  type: 'test'
+  ...
+# Subtest: reject receiptHash mismatched setup evidence
+ok 11 - reject receiptHash mismatched setup evidence
+  ---
+  duration_ms: 10.214142
+  type: 'test'
+  ...
+# Subtest: reject blockHash mismatched setup evidence
+ok 12 - reject blockHash mismatched setup evidence
+  ---
+  duration_ms: 14.321125
+  type: 'test'
+  ...
+# Subtest: reject blockNumber mismatched setup evidence
+ok 13 - reject blockNumber mismatched setup evidence
+  ---
+  duration_ms: 16.58052
+  type: 'test'
+  ...
+# Subtest: reject receiptBlock mismatched setup evidence
+ok 14 - reject receiptBlock mismatched setup evidence
+  ---
+  duration_ms: 13.932259
+  type: 'test'
+  ...
+# Subtest: reject address mismatched setup evidence
+ok 15 - reject address mismatched setup evidence
+  ---
+  duration_ms: 25.156836
+  type: 'test'
+  ...
+# Subtest: reject nonce mismatched setup evidence
+ok 16 - reject nonce mismatched setup evidence
+  ---
+  duration_ms: 25.726956
+  type: 'test'
+  ...
+# Subtest: reject fees mismatched setup evidence
+ok 17 - reject fees mismatched setup evidence
+  ---
+  duration_ms: 26.179843
+  type: 'test'
+  ...
+# Subtest: reject chain mismatched setup evidence
+ok 18 - reject chain mismatched setup evidence
+  ---
+  duration_ms: 14.767408
+  type: 'test'
+  ...
+# Subtest: subsequent mint and agent invariants verify saved setup receipts
+ok 19 - subsequent mint and agent invariants verify saved setup receipts
+  ---
+  duration_ms: 3.698799
+  type: 'test'
+  ...
+# Subtest: incorrect authorization and mint state fail confirmation
+ok 20 - incorrect authorization and mint state fail confirmation
+  ---
+  duration_ms: 44.437417
+  type: 'test'
+  ...
+# Subtest: missing receipts, validation proof or timestamps cannot be promoted to confirmed
+ok 21 - missing receipts, validation proof or timestamps cannot be promoted to confirmed
+  ---
+  duration_ms: 80.204895
+  type: 'test'
+  ...
+# Subtest: persistence failure retains full evidence and prevents resubmission
+ok 22 - persistence failure retains full evidence and prevents resubmission
+  ---
+  duration_ms: 45.784344
+  type: 'test'
+  ...
+# Subtest: wrong acknowledgement or uncertain broadcast never triggers another send
+ok 23 - wrong acknowledgement or uncertain broadcast never triggers another send
+  ---
+  duration_ms: 27.541356
+  type: 'test'
+  ...
+# Subtest: nonmonotonic clocks fail closed and preserve hash
+ok 24 - nonmonotonic clocks fail closed and preserve hash
+  ---
+  duration_ms: 9.697679
+  type: 'test'
+  ...
+# Subtest: successor execution is independently disabled before any lifecycle call
+ok 25 - successor execution is independently disabled before any lifecycle call
+  ---
+  duration_ms: 0.768645
+  type: 'test'
+  ...
+# Subtest: selected measurement block, setup signed fields and legacy frozen sources are byte-identical
+ok 26 - selected measurement block, setup signed fields and legacy frozen sources are byte-identical
+  ---
+  duration_ms: 0.550306
+  type: 'test'
+  ...
+# Subtest: no-progress wakeups, late validation and absent verification fail closed
+ok 27 - no-progress wakeups, late validation and absent verification fail closed
+  ---
+  duration_ms: 28.699612
+  type: 'test'
+  ...
+# Subtest: all seven deterministic setup steps pass receipt and deployment invariants offline
+ok 28 - all seven deterministic setup steps pass receipt and deployment invariants offline
+  ---
+  duration_ms: 58.346772
+  type: 'test'
+  ...
+# Subtest: noncanonical blocks or missing transaction inclusion fail closed
+ok 29 - noncanonical blocks or missing transaction inclusion fail closed
+  ---
+  duration_ms: 26.971706
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1876.05065

@@ -1,0 +1,15 @@
+Running as unit: run-p39219-i39220.service; invocation ID: a74f6b4b842241eea8a58f2c1c728d95
+file://[LOCAL_PATH]
+const load=p=>JSON.parse(readFileSync(p,'utf8')),check=(x,m)=>{if(!x)throw Error(m);};
+                                                                           ^
+
+Error: unsafe process args
+    at check (file://[LOCAL_PATH])
+    at file://[LOCAL_PATH]
+
+Node.js v22.22.2
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 845ms
+             CPU time consumed: 1.032s
+                   Memory peak: 225.4M (swap: 0B)

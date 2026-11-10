@@ -1,0 +1,173 @@
+{
+  "schema": "scope11-setup-conformance-evidence-v1",
+  "status": "PASS",
+  "accepted_freeze": "7e4e2f220e32b668b9afbf67cb2b443b15b27ea5cbae311720f35fb8241ae3c5",
+  "activation_hash": "e7958ab3b08d6b901565fead7d4478bf824d90e6beef116bf9a691d6d5b7ec0f",
+  "files": {
+    "AUDIT.json": {
+      "sha256": "222b6fa2b24a871e2bfaa3d22642eced72aac073ef61a5e704a5dc88fc24e4b9",
+      "bytes": 8104
+    },
+    "REPORT-003.md": {
+      "sha256": "5b03b6f667d2e9eafd538d62f8829a00a8ff1e336bf2193d00a5efad49404702",
+      "bytes": 13046
+    },
+    "activation-001/APPROVAL.json": {
+      "sha256": "9acbc2af8539fb1aa84c2edc010dd870258f2dcc75af098798725448706c2a12",
+      "bytes": 278
+    },
+    "activation-001/MANIFEST.json": {
+      "sha256": "e49b00f3e9f0d3ab841c72c3d5b03bb13eae5fde701bd53189808a632cd87dcf",
+      "bytes": 2930
+    },
+    "activation-tests.tap": {
+      "sha256": "53e79ccedd3b71c4531e3eb4fe75ab54d71113157621cacf6c5bd629d0ea709e",
+      "bytes": 1401
+    },
+    "audit.stderr": {
+      "sha256": "566825198ccdce948a3921a41e7a30bf9db84905000e3bddcc56b6730dbe6f3a",
+      "bytes": 463
+    },
+    "audit.stdout": {
+      "sha256": "0168f6c53e6a0181b8dd742a80b73bcbfbbd44ca7a3425ef96600f36ae5be511",
+      "bytes": 482
+    },
+    "build.log": {
+      "sha256": "efafe2a01b9ef93eadfe516b07d61f9a3fc137e0023eee117cd44f7b7ecbf4b7",
+      "bytes": 994
+    },
+    "checks.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "checks.stdout": {
+      "sha256": "58fda3f1b061b251c99311454f6ee369dcb5f4278de2b0a2d183082a24ea00ee",
+      "bytes": 56
+    },
+    "execution.stderr": {
+      "sha256": "c3057f8e92fdb5ff846e2f6d10fbc6d7e2f9c5f89ecf357be7b4cdfecf011697",
+      "bytes": 467
+    },
+    "execution.stdout": {
+      "sha256": "908c032970d22ea731a98d1675f5fe8069e431c10dbb757b9828984948ea5b70",
+      "bytes": 116
+    },
+    "format.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "lint.log": {
+      "sha256": "b6ea64bb5df4229fda8a4d23e002e8826af7c0cc796c34bb00139a79e47cc7d9",
+      "bytes": 49
+    },
+    "preparation.json": {
+      "sha256": "814e15e34dbd002e17131a4f80aa682756044a9dfdc1f18d9f33d33c07d402da",
+      "bytes": 2931
+    },
+    "preparation.stderr": {
+      "sha256": "dda1b551eb6f378e34d2647e32ae0aec63d1eb3b5828bcedb23f2f84476e0b5b",
+      "bytes": 467
+    },
+    "preservation.json": {
+      "sha256": "10eb9d0d9cc9e9e49004b3e42f08c23ed88546585fab1cd26ec00948bfc2b872",
+      "bytes": 102
+    },
+    "protected-before.json": {
+      "sha256": "aff75be1fa3337964633dda36fbee578ee3f5be019ea838827d52e6b6b605d4b",
+      "bytes": 344842
+    },
+    "refs-before.txt": {
+      "sha256": "1e2f382b3832b81bf99e466975af438d1ebd9cd225301995f54dcea9c60ecced",
+      "bytes": 3202
+    },
+    "run-001/RESULTS.json": {
+      "sha256": "a3a009216c6140d34332ac5c2dfc8a603090ecae7b7de2fd74dc28a7a9db64e8",
+      "bytes": 899383
+    },
+    "run-001/V1_1-RESULT.json": {
+      "sha256": "1946e9bc899a7a0b0564ccd52fcb24932bf3f223bd63d12eac63316be1d3c951",
+      "bytes": 442762
+    },
+    "run-001/V1_1-anvil.log": {
+      "sha256": "3c87d9565e8760c7906aaf4e51f924a6d6e274b3066a8df276c1abfeedb1c324",
+      "bytes": 32007
+    },
+    "run-001/V1_1-rpc.jsonl": {
+      "sha256": "bbf5c984e009d48530558900f298a6c5256a2718c8d1b3d43a58ff7f4fe9a18b",
+      "bytes": 1222861
+    },
+    "run-001/V1_1-started.json": {
+      "sha256": "9fd66bc4d1832fdfedae3d00b646592d41d995297a0215ae2af7bdf95e88cbc3",
+      "bytes": 4663
+    },
+    "run-001/V2-RESULT.json": {
+      "sha256": "2265bdab99d069769097be5f7c1b92abf507effdbd074c8da863442d4f0eeb84",
+      "bytes": 439410
+    },
+    "run-001/V2-anvil.log": {
+      "sha256": "9dab62fbc8a4352176feae9b0970f2680ddf5e2318ee685bbd2770c3fc34956f",
+      "bytes": 31935
+    },
+    "run-001/V2-rpc.jsonl": {
+      "sha256": "4930268fcac18ddf2fb90e984892971edf2d7529b25ea6a5e75fd3d9c1a44a5e",
+      "bytes": 1215859
+    },
+    "run-001/V2-started.json": {
+      "sha256": "8fbedfd538aefaebbeebdb3d00eeb34e0f2747ec8f1b9a8ad1efd828c2e0f410",
+      "bytes": 4661
+    },
+    "run-checks.py": {
+      "sha256": "20d2dc5fc651f37e15e969506c6ba4250fbf764d50f1f79cb48f550a5a4f83b6",
+      "bytes": 1254
+    },
+    "scope-phase3-comparative-bridge.tap": {
+      "sha256": "891f2e8d0405a02d888a5f5f872b3cefec0439414f170a62e544f0c79fbb12bf",
+      "bytes": 6447
+    },
+    "scope-phase3-deadline-wait.tap": {
+      "sha256": "973ec89464a9fe290be1711053f21c1788055437042320abefdd05f9c86d3c51",
+      "bytes": 4012
+    },
+    "scope-phase3-fixed-fees.tap": {
+      "sha256": "bc2df06dd6dea63f0b8e1441840bdf0371d3e11c1c6387da87926bad30402779",
+      "bytes": 4462
+    },
+    "scope-phase3-latency.tap": {
+      "sha256": "9c884427872c62478fd17ec924b37784153887041bc61a5f076b335ff4944d29",
+      "bytes": 2583
+    },
+    "scope-phase3-v2-adapter.tap": {
+      "sha256": "b74d2d7b0ffd30beec07978f7afd97ffe3946e7c532e215123bdf96e11882ac8",
+      "bytes": 7340
+    },
+    "scope11-experiment.tap": {
+      "sha256": "9479a0be6f40135039a7a0088b9c5aa5d8a865e0d4bf0bcf474b733f69661096",
+      "bytes": 2349
+    },
+    "scope11-setup-conformance.tap": {
+      "sha256": "f4f13a6b9da32bc9dd2d911b87abbf6421950ad94e9b359cf19f3daccfce0107",
+      "bytes": 1404
+    },
+    "scope11-setup-receipts.tap": {
+      "sha256": "80322b86eb1ae428ddc624e2ba50feb83e2b994e85827fba22daf2301f0376fc",
+      "bytes": 6124
+    },
+    "test-summary.json": {
+      "sha256": "97cc7684a0a3c9236bdc92cb6049710655cc16816d7cd23f4c5d12ca0c67a3ff",
+      "bytes": 1026
+    },
+    "typecheck.log": {
+      "sha256": "dc7a115073f33a811b93636c7535f0c306ef184d37ca5b51ed9bfe40c425b046",
+      "bytes": 58
+    }
+  },
+  "source_hashes": {
+    "web/scripts/scope11-setup-conformance.mjs": "64ba38496fae24e694c70e3d0eaaa510aac0c9ef99d61863cae90945025f8bf9",
+    "web/scripts/scope11-setup-conformance.test.mjs": "02871096dfbebf0743be611e59c408bcfbb08de2d192d5a4aed2dc2cd53adabb",
+    "web/scripts/scope11-setup-conformance-audit.mjs": "c51a3cfd657f978cd4614978cd373d4145c44682ab901d277d73969c5c7fd30c"
+  },
+  "selected_transactions": 0,
+  "setup_receipts": 14,
+  "protected_files_verified": 2208,
+  "seal_id": "f49a9e2dd6cec6eb17fda39acfed41a9f8e2158d2f80d431519b1d11ab5e4a4a"
+}

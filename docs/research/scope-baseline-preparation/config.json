@@ -1,0 +1,15 @@
+{
+  "protocol_id": "scope-abcd-offline-preparation-v1",
+  "purpose": "secondary A/B/C/D action diagnostics and security-cohort preparation; not the V2/SCOPE primary endpoint",
+  "seed": "cresnex-abcd-paired-preparation-v1",
+  "contexts_per_cohort": 4,
+  "baselines": ["A", "B", "C", "D"],
+  "measurement_authorized": false,
+  "live_collection_supported": false,
+  "candidate_commit": null,
+  "PEC_complete": null,
+  "NE_whole_program_predicates": null,
+  "chain": {"id": 31337, "host": "127.0.0.1", "hardfork": "cancun", "genesis_timestamp": 1700000000, "initial_block": 18, "initial_timestamp": 1700000018, "fork": null},
+  "equivalence": "identical inner action and declared financial starting-state projection; full ABI, authorization scope, code, storage and security semantics are not equivalent",
+  "primary_endpoint_eligible": false
+}

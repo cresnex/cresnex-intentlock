@@ -1,0 +1,20 @@
+{
+  "docs/research/phase1-final-evidence/frozen-artifacts.sha256.json": "97a858fd5ca900aaa0ca215bdb83f6fa3ec92b66e15a5d40474e7bdac5109e08",
+  "docs/research/phase1-final-evidence/git-status-before.txt": "9cb8d77c474bf5ce537a9aa35aff3703efa6628a916289a02ad3992d27183819",
+  "docs/research/phase1-final-evidence/git-state.json": "460c901311f564d0a618eae4faafbe0b1f8fc209d8bbc08c885a74d3624a57ad",
+  "docs/research/phase1-final-evidence/dry-run.log": "9bde6292129bc0a72a2e66e8903b0a3901faae82b2d8e8d30d5285e3c94b52e3",
+  "docs/research/phase1-final-evidence/artifact-verification.json": "4935da940ead8061cbc01d26552030f1b06866d649e9d7963fdf752a0356e0f9",
+  "docs/research/phase1-final-evidence/security-demo.log": "8ec09607b045f7f4cba2604152ba712d70e54c5e826a9d62577911d00373bd9d",
+  "docs/research/phase1-final-evidence/initial-root-selection-failure.log": "b420cd7955a5832a921d33e9af6548f596e1f8c71c2054e12744ee917afd5bb2",
+  "docs/research/phase1-final-evidence/scope-validator-check.log": "bd98e5e609df0e1725c77b3156fa27baa04d9a8b1dd4129ba5a85abc3ed9b2eb",
+  "docs/research/phase1-final-evidence/sdk-check.log": "3955b3dd0816f41429aa3428f1b0cc74ceb5cd31577c6a1cf7cc7de3989464a3",
+  "docs/research/phase1-final-evidence/references.json": "a5011b5eeb032d236bc695978df1aedac505dceda508916053244cce5b931cac",
+  "docs/research/phase1-final-evidence/dry-run-status.json": "8b5b2eedd6eac6caddb4c866f8dcbac53f334599ba0748efda0b248743160221",
+  "docs/research/phase1-final-evidence/git-status-after.txt": "cd524edfaeda872123fe02e803eecc52019ec65a46e755468c198be9f3938d68",
+  "docs/research/phase1-final-evidence/original-preservation.json": "7b7cdaf278b2a2eff75303238b297956f1ab8ae3cb175ea4ad273a15cdaf7ef7",
+  "scripts/phase1-demo.sh": "e06c4db50ab15d7b81fc4ff49069e6bac08aa7f4b0b14fcb201cc41a5faa8201",
+  "scripts/phase1/verify.py": "2d39a5fe3b458903d064d74dd4607e5c13ff8bb26b5350b066a6eb156bfeba51",
+  "docs/research/phase1-final-handoff.md": "3b834b60883c7748d16e4ee5855fd10038f5f50ad3aa2f70e029b2db824ebca1",
+  "docs/research/phase1-demo-runbook.md": "73a0c0bc69168f3ffb7d70e4b95e2f4d4c17afcd192f9297f797870bc1a61145",
+  "docs/research/phase1-viva-questions.md": "6976b9a83336411b3164ae6d947379f56397eefb6d3627e63a98b6d7de766f59"
+}

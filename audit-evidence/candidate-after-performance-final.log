@@ -1,0 +1,14 @@
+No files changed, compilation skipped
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  lastCallGas(): replaced by `lastFrameGas`
+Ran 1 test for test/research/ScopeV12Performance.t.sol:ScopeV12PerformanceTest
+[PASS] testLateEightAssetScanReducesGas() (gas: 6560458)
+Logs:
+  v1.1 validateShape frame gas: 10775
+  candidate validateShape frame gas: 8281
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.54ms (1.30ms CPU time)
+
+Ran 1 test suite in 19.70ms (2.54ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+2026-11-09T14:31:11.188258Z  WARN evm::traces: failed to flush signature cache err=failed to create file "$HOME/.foundry/cache/signatures": Read-only file system (os error 30)

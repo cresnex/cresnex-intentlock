@@ -1,0 +1,28 @@
+# Exact environment and measurement freeze requirements
+
+This checklist and `freeze-requirements.json` are **requirements, not a live freeze or execution approval**. Immutable earlier evidence remains unchanged. The JSON copies actual accepted tool/binary/dependency, chain, fee, observer, role and runtime-hash values; missing prospective hardware and implementation fields remain explicitly missing.
+
+## Fixed inherited identities
+
+Candidate `9cf8cdbfe0389bcd26dd596f4acd1393c444a81f0eb30a93afe3503a8b5b1bc8`; accepted correction `7e4e2f220e32b668b9afbf67cb2b443b15b27ea5cbae311720f35fb8241ae3c5`; source research freeze `c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590`. Record both accepted conformance/research seals and the sealed journal plan manifest SHA, not just filenames. Preserve all prior results, including the partial 222,366-gas result.
+
+Solidity 0.8.26+commit.8a97fa7a; optimizer enabled/200, viaIR, Cancun; Foundry/Anvil 1.7.1 commit 4072e48705af9d93e3c0f6e29e93b5e9a40caed8; Node 22.22.2; viem 2.55.8. Dependencies: OpenZeppelin e4f70216d759d8e6a64144a9e1f7bbeed78e7079 and forge-std 77041d2ce690e692d6e03cc812b57d1ddaa4d505. Require exact executable/source/dependency tree hashes, compiler settings, ABI and context-matched immutable runtime hashes; never infer immutable IDs from another compiler invocation. The baseline Git HEAD is not a committed candidate revision; bind actual frozen source bytes.
+
+## Frozen prospective execution specification
+
+- Choose **one mode**: 12-action validation-only or 180-action main repeated experiment. An approval for one is not approval for the other, extra cohorts or corpus execution. Freeze mode/IDs/order/budget and fail closed on duplicates, unsupported actors/scenarios or reordered/extra packets.
+- Bind exact signed packet bytes/hash and all manifest/policy/call fields for every slot; use source packet references only when independently checked. Identical source hashes may repeat across different fresh chains; durable trial/pair IDs and ownership provenance are mandatory. Explicitly specify expected legitimate versus structural-rejection outcome.
+- Freeze the implemented prospective scheduler/collector, no-resubmission ledger, analysis code, tests, approval record and full schedule. The current six-action collector is not a 180-action implementation. All execution remains disabled until separately approved.
+- Loopback 127.0.0.1 only; fresh owned Anvil per action; chain 31337/Cancun, no fork, disposable test accounts/assets. Chain genesis 1700000000, setup blocks 1..7 at genesis+1..7, selected block 8/time 1700000100, block gas limit 30M and base fee zero. Verify actual node config, owned PID/listener and client identity.
+- Exactly seven signed owner setup transactions with nonces 0..6; constructor-created validator is not another owner broadcast. Preserve account/validator/mock/router deployment addresses/runtime hashes. Verify owner/agent registration, pause/quarantine/threshold, account CREATE nonce 2, owner nonce 7, agent nonce 0, unused intent nonces, full declared storage and protected balances/supplies/allowances. Use declared test-native normalization and retain its RPC provenance.
+- All type-2 setup/selected transaction fields remain fixed: gas 8M, value zero, chain 31337, both EIP-1559 caps 2 gwei, empty access list; actual base fee zero/effective price 2 gwei. Verify actual signed/mined fields, not eth_gasPrice. Retain actual receipt gas and fee, separate from PEC.
+- Same selected instrumentation: preparation/signing, broadcast start/ack, receipt observed, fee verification and post-state validation timestamps; submission, receipt-observation and total-processing boundaries unchanged. No output writes in selected measured intervals; flush/error persistence after timing. Traces, if approved, are after timing and separately bounded. Never infer precise mining latency.
+- Same 25 ms not-before receipt polling, acknowledgement-anchored 10 s deadline, ≤1 s RPC budget, ≤401 attempts and ≤32 wakeups/wait. Setup submission ≤1 s and subsequent setup verification has its separately explicit 10 s budget; this does not extend receipt observation. Observe original hash and stop on timeout; no retransmission/replacement.
+- Freeze snapshot/reset/state-equivalence projection, permitted fee/block exclusions, raw native balance validation, failure classification and clean shutdown checks. Every observed action remains in the ledger even if post-observation reset fails.
+- Zero discarded warmups and no concurrent jobs; 4 GiB memory cap, zero swap and one chain at a time. Record actual limits and host OS/kernel/CPU/memory/governor/load/power settings prospectively. A complete host manifest is absent from historical EL evidence; do not backfill it from a later machine reading. No configuration changes/dependency upgrades are approved by this review.
+
+## Required offline verification before a future freeze
+
+Test wrong/missing approval, mode, IDs, order, inputs, fees, nonce, chain/runtime and initial state; duplicate submission after uncertain acknowledgement; null/delayed receipts; hard deadlines/early wakes; missing evidence/output failure; wrong outcomes; reset/shutdown and crash-resumption behavior. Validate schedule accounting for all planned/enrolled/not-started/incomplete slots. Existing accepted contract security regressions remain gates.
+
+Freeze the descriptive statistical mode and reporting tables before execution. All three primary N/A fields (complete PEC, whole-program NE, precise mining latency) must remain explicit. Do not add public-network access, new signers or unsupported security cohorts under a repeated-performance grant.

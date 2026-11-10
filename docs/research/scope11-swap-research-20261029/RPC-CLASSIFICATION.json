@@ -1,0 +1,29 @@
+{
+  "unexpected_rpc_errors": 0,
+  "expected_preflight_simulation_error_responses": 2,
+  "records": [
+    {
+      "file": "5-V2-rpc.jsonl",
+      "line": 259,
+      "method": "eth_call",
+      "error": {
+        "code": 3,
+        "message": "execution reverted: custom error 0xd06b96b1",
+        "data": "0xd06b96b1"
+      },
+      "classification": "EXPECTED_READ_ONLY_STRUCTURAL_REJECTION_SIMULATION"
+    },
+    {
+      "file": "6-V1_1-rpc.jsonl",
+      "line": 259,
+      "method": "eth_call",
+      "error": {
+        "code": 3,
+        "message": "execution reverted: custom error 0xd06b96b1",
+        "data": "0xd06b96b1"
+      },
+      "classification": "EXPECTED_READ_ONLY_STRUCTURAL_REJECTION_SIMULATION"
+    }
+  ],
+  "audit_rpc_errors_field_scope": "No transport/setup/selected-observer failure; expected eth_call simulations are classified separately."
+}

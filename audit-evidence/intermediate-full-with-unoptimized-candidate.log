@@ -1,0 +1,828 @@
+Compiling 31 files with Solc 0.8.26
+Solc 0.8.26 finished in 414.62s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/unit/CresnexIntentLockAccountV3.t.sol:352:5:
+    |
+352 |     function _nativePackage(uint256 amount, uint256 maximum)
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 18 tests for test/unit/CresnexIntentLockAccount.t.sol:CresnexIntentLockAccountTest
+[PASS] testCallsHashMismatchAndBatchPermissionRejected() (gas: 188275)
+[PASS] testExcessiveAllowanceRollsBack() (gas: 358328)
+[PASS] testFutureAndExpiredIntentsRejected() (gas: 166148)
+[PASS] testInsufficientOutputAndWrongRecipientRollBack() (gas: 932930)
+[PASS] testLargeTargetRevertIsContainedWithBoundedEvidence() (gas: 644552)
+[PASS] testNonOwnerCannotRegisterAgent() (gas: 35083)
+[PASS] testNonceReplayRejected() (gas: 246484)
+[PASS] testOnlySelfAndReentrancyFailSafely() (gas: 519359)
+[PASS] testOverspendRollsBackAndPersistsEvidence() (gas: 503148)
+[PASS] testOwnerCanRegisterAgent() (gas: 68924)
+[PASS] testPausedAccountRejectsExecution() (gas: 136390)
+[PASS] testRegisteredAgentCanExecuteValidSingleIntent() (gas: 195763)
+[PASS] testThresholdQuarantinesAndOwnerRecoversAgent() (gas: 1167104)
+[PASS] testUnregisteredAgentRejectedWithoutStrike() (gas: 99545)
+[PASS] testValidBatchSwapSucceeds() (gas: 264901)
+[PASS] testWrongAccountRejected() (gas: 90883)
+[PASS] testWrongChainRejected() (gas: 88686)
+[PASS] testWrongSignatureRejectedWithoutStrike() (gas: 111440)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 14.75ms (12.72ms CPU time)
+
+Ran 21 tests for test/GasBenchmarks.t.sol:GasBenchmarksTest
+[PASS] testCallsHashMismatchAndBatchPermissionRejected() (gas: 188341)
+[PASS] testExcessiveAllowanceRollsBack() (gas: 358328)
+[PASS] testFutureAndExpiredIntentsRejected() (gas: 166192)
+[PASS] testGas_FailedOutcomeAndEvidence() (gas: 432897)
+[PASS] testGas_ValidBatchIntent() (gas: 233163)
+[PASS] testGas_ValidSingleIntent() (gas: 185078)
+[PASS] testInsufficientOutputAndWrongRecipientRollBack() (gas: 932974)
+[PASS] testLargeTargetRevertIsContainedWithBoundedEvidence() (gas: 644596)
+[PASS] testNonOwnerCannotRegisterAgent() (gas: 35083)
+[PASS] testNonceReplayRejected() (gas: 246506)
+[PASS] testOnlySelfAndReentrancyFailSafely() (gas: 519403)
+[PASS] testOverspendRollsBackAndPersistsEvidence() (gas: 503192)
+[PASS] testOwnerCanRegisterAgent() (gas: 68968)
+[PASS] testPausedAccountRejectsExecution() (gas: 136390)
+[PASS] testRegisteredAgentCanExecuteValidSingleIntent() (gas: 195807)
+[PASS] testThresholdQuarantinesAndOwnerRecoversAgent() (gas: 1167126)
+[PASS] testUnregisteredAgentRejectedWithoutStrike() (gas: 99589)
+[PASS] testValidBatchSwapSucceeds() (gas: 264945)
+[PASS] testWrongAccountRejected() (gas: 90927)
+[PASS] testWrongChainRejected() (gas: 88708)
+[PASS] testWrongSignatureRejectedWithoutStrike() (gas: 111506)
+Suite result: ok. 21 passed; 0 failed; 0 skipped; finished in 17.33ms (14.99ms CPU time)
+
+Ran 15 tests for test/GasBenchmarksV2.t.sol:GasBenchmarksV2Test
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790819)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215133)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476500)
+[PASS] testGas_V2BatchViolationEvidence() (gas: 314209)
+[PASS] testGas_V2Swap() (gas: 284442)
+[PASS] testGas_V2Transfer() (gas: 188397)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480912)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181646)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 392950)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509679)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1829786)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309934)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348452)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199088)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 27.94ms (25.34ms CPU time)
+
+Ran 2 tests for test/research/ScopeSecurityDriverConformance.t.sol:ScopeSecurityDriverConformanceTest
+[PASS] testMatchedAuthenticationContainmentEvidenceAndQuarantine() (gas: 18463965)
+[PASS] testMatchedOrdinaryTargetFailureBindingWithoutPolicyStrike() (gas: 15989568)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 28.76ms (27.67ms CPU time)
+
+Ran 13 tests for test/research/ScopeInstrumentationValidation.t.sol:ScopeInstrumentationValidationTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790905)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215116)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476265)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480922)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181673)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393027)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509662)
+[PASS] testScopeThresholdCrossingDeniesExecutionAndRetainsEvidence() (gas: 1111544)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830002)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309875)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348624)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199088)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218775)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 29.03ms (26.35ms CPU time)
+
+Ran 2 tests for test/research/ScopeFailureRegression.t.sol:ScopeFailureRegressionTest
+[PASS] testMatchedAuthenticationContainmentEvidenceAndQuarantine() (gas: 27704094)
+[PASS] testMatchedOrdinaryTargetFailureBindingWithoutPolicyStrike() (gas: 24096522)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 31.88ms (49.12ms CPU time)
+
+Ran 24 tests for test/GasBenchmarksV2DeFi.t.sol:GasBenchmarksV2DeFiTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790907)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215331)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476255)
+[PASS] testDepositBlocksExcessWrongBeneficiaryTooFewSharesAndResidualAllowance() (gas: 1645488)
+[PASS] testDepositRejectsHiddenAssetCallEvenWhenAggregateSpendFits() (gas: 372304)
+[PASS] testDepositValid() (gas: 301062)
+[PASS] testGas_V2Deposit() (gas: 281684)
+[PASS] testGas_V2Withdrawal() (gas: 414133)
+[PASS] testGas_V2YieldRebalance() (gas: 584556)
+[PASS] testMaliciousVaultExcessivePullRollsBack() (gas: 396232)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481088)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181690)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393016)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509855)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830108)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309986)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348627)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199078)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+[PASS] testWithdrawalBlocksExcessBurnInsufficientAssetsWrongRecipientAndUnexpectedLoss() (gas: 1962223)
+[PASS] testWithdrawalValid() (gas: 437677)
+[PASS] testYieldBlocksMovementLimitValueLossAndUnapprovedVault() (gas: 2558907)
+[PASS] testYieldRebalanceBetweenApprovedVaults() (gas: 604301)
+[PASS] testYieldRejectsArbitraryApprovedVaultCallAndDuplicateVaultPolicy() (gas: 812361)
+Suite result: ok. 24 passed; 0 failed; 0 skipped; finished in 52.91ms (49.79ms CPU time)
+
+Ran 59 tests for test/unit/CREIntentRiskConsumer.t.sol:CREIntentRiskConsumerTest
+[PASS] testAllowWithNonzeroCountRejected() (gas: 47866)
+[PASS] testAllowWithUnusableEvidenceRejected() (gas: 46968)
+[PASS] testAuthorizedGateConsumesAllowExactlyOnce() (gas: 305524)
+[PASS] testChangingAccountChangesKey() (gas: 16809)
+[PASS] testChangingAgentChangesKey() (gas: 15907)
+[PASS] testChangingCallsHashChangesKey() (gas: 16379)
+[PASS] testChangingNonceChangesKey() (gas: 17011)
+[PASS] testChangingPolicyHashChangesKey() (gas: 16181)
+[PASS] testCorrectMetadataWrongForwarderRejected() (gas: 40104)
+[PASS] testCorrectWorkflowMetadataAccepted() (gas: 166959)
+[PASS] testDecisionOverflowRejected() (gas: 46697)
+[PASS] testEscalateCannotBeConsumed() (gas: 266376)
+[PASS] testEscalateWithThreeRejected() (gas: 47810)
+[PASS] testEscalateWithZeroRejected() (gas: 47175)
+[PASS] testEvidenceHashMismatchRejected() (gas: 49331)
+[PASS] testExactDuplicateReplayRejected() (gas: 208988)
+[PASS] testExpiredAcceptedVerdictCannotBeConsumed() (gas: 243748)
+[PASS] testExpiredVerdictRejected() (gas: 48096)
+[PASS] testForwarderWithWrongWorkflowRejected() (gas: 44668)
+[PASS] testFutureVerdictRejected() (gas: 48716)
+[PASS] testFuzzBindingChangesKey(uint256,bytes32,bytes32) (runs: 256, μ: 19395, ~: 19395)
+[PASS] testFuzzInvalidDecisionEvidence(uint8) (runs: 256, μ: 51101, ~: 51084)
+[PASS] testFuzzValidExpiryAccepted(uint32,uint32) (runs: 256, μ: 175133, ~: 175023)
+[PASS] testGateCanOnlyBeConfiguredOnce() (gas: 77847)
+[PASS] testGenuineBlockCannotBeConsumed() (gas: 266101)
+[PASS] testInvalidValidityWindowRejected() (gas: 48268)
+[PASS] testKeystoneMetadataFixtureUsesExactLayout() (gas: 180943)
+[PASS] testLongMetadataRejected() (gas: 41041)
+[PASS] testMissingVerdictCannotBeConsumed() (gas: 84845)
+[PASS] testOnlyGateAdminCanConfigureGate() (gas: 31572)
+[PASS] testOnlyGateAdminCanConfigureWorkflow() (gas: 1127302)
+[PASS] testOperationalBlockCannotBeConsumed() (gas: 245584)
+[PASS] testOperationalBlockWithThresholdRejected() (gas: 47813)
+[PASS] testShortMetadataRejected() (gas: 40592)
+[PASS] testTypeScriptSolidityAbiVector() (gas: 188236)
+[PASS] testUnauthorizedGateCannotConsume() (gas: 238880)
+[PASS] testUsableBlockBelowThresholdRejected() (gas: 47384)
+[PASS] testUsableBlockWithoutThresholdRejected() (gas: 47467)
+[PASS] testValidAllowAccepted() (gas: 166431)
+[PASS] testValidEscalateOneAccepted() (gas: 186109)
+[PASS] testValidEscalateTwoAccepted() (gas: 186248)
+[PASS] testValidFailClosedBlockAccepted() (gas: 166813)
+[PASS] testValidGenuineBlockAccepted() (gas: 185922)
+[PASS] testWorkflowAuthorizationCanOnlyBeConfiguredOnce() (gas: 33670)
+[PASS] testWorkflowAuthorizationMustBeConfigured() (gas: 1139436)
+[PASS] testWrongCallerRejected() (gas: 40808)
+[PASS] testWrongChainIdRejected() (gas: 47129)
+[PASS] testWrongRuleIdRejected() (gas: 46142)
+[PASS] testWrongVersionRejected() (gas: 46439)
+[PASS] testWrongWorkflowIdRejected() (gas: 45238)
+[PASS] testWrongWorkflowOwnerRejected() (gas: 45481)
+[PASS] testZeroAccountRejected() (gas: 47417)
+[PASS] testZeroAgentRejected() (gas: 47815)
+[PASS] testZeroCallsHashRejected() (gas: 46849)
+[PASS] testZeroForwarderRejected() (gas: 165508)
+[PASS] testZeroGateRejected() (gas: 30901)
+[PASS] testZeroPolicyHashRejected() (gas: 47625)
+[PASS] testZeroWorkflowIdConfigurationRejected() (gas: 1126165)
+[PASS] testZeroWorkflowOwnerConfigurationRejected() (gas: 1126696)
+Suite result: ok. 59 passed; 0 failed; 0 skipped; finished in 106.72ms (110.61ms CPU time)
+
+Ran 17 tests for test/unit/IntentLockV2Payments.t.sol:IntentLockV2PaymentsTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790841)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215177)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476233)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480956)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181668)
+[PASS] testPayrollValidAndBlocksDuplicateEarlyLateExcessAndWrongEmployee() (gas: 2284233)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 392968)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509723)
+[PASS] testSubscriptionBlocksExcessWrongMerchantExpiryAndNonOwnerCancellation() (gas: 1049521)
+[PASS] testSubscriptionRecurringPeriodsCountAndOwnerCancellation() (gas: 1558635)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1829808)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309875)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348496)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199088)
+[PASS] testTreasuryBlocksExcessWrongRecipientDuplicateReferenceBudgetAndHiddenCall() (gas: 1907333)
+[PASS] testTreasuryPaymentValidAndRecordsReferenceAndBudget() (gas: 267297)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 44.14ms (41.77ms CPU time)
+
+Ran 15 tests for test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessSecurity
+[PASS] testAccountRejectsOversizedAndDirtyAddressABI() (gas: 50062776)
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790809)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215172)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476200)
+[PASS] testFullAccountWitnessOrdering() (gas: 136860340)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480897)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181634)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 392956)
+[PASS] testRepeatedMatchesKeepEveryFinancialPostcondition() (gas: 69071638)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509646)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1829769)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309875)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348443)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199076)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218759)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 105.38ms (145.96ms CPU time)
+
+Ran 1 test for test/research/ScopeV12.t.sol:ScopeV12OpcodeTraceTest
+[SKIP] testOpcodeTraceOriginalRegressions() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 721.95µs (52.92µs CPU time)
+
+Ran 20 tests for test/GasBenchmarksV2Payments.t.sol:GasBenchmarksV2PaymentsTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790863)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215243)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476233)
+[PASS] testGas_V2PayrollPayment() (gas: 238864)
+[PASS] testGas_V2SubscriptionPayment() (gas: 242029)
+[PASS] testGas_V2TreasuryPayment() (gas: 238924)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481022)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181668)
+[PASS] testPayrollValidAndBlocksDuplicateEarlyLateExcessAndWrongEmployee() (gas: 2284233)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 392968)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509789)
+[PASS] testSubscriptionBlocksExcessWrongMerchantExpiryAndNonOwnerCancellation() (gas: 1049521)
+[PASS] testSubscriptionRecurringPeriodsCountAndOwnerCancellation() (gas: 1558693)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1829808)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309875)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348562)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199088)
+[PASS] testTreasuryBlocksExcessWrongRecipientDuplicateReferenceBudgetAndHiddenCall() (gas: 1907333)
+[PASS] testTreasuryPaymentValidAndRecordsReferenceAndBudget() (gas: 267319)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+Suite result: ok. 20 passed; 0 failed; 0 skipped; finished in 49.10ms (46.62ms CPU time)
+
+Ran 16 tests for test/research/ScopeV1.t.sol:ScopeV1PureShapeDifferentialTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790841)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215227)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476255)
+[PASS] testEarlyMatchesCannotSkipLaterInvalidAssetShape() (gas: 38005)
+[PASS] testEverySwapMembershipPositionAndUintBoundaries() (gas: 12960908)
+[PASS] testFuzzSwapShapeEquivalence(bytes32,uint8,uint8,uint8) (runs: 256, μ: 47951, ~: 45991)
+[PASS] testMalformedShapeFallbackEquivalence() (gas: 251588)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480952)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181690)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 392994)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509701)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830388)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 310083)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348474)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199088)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 132.22ms (128.85ms CPU time)
+
+Ran 13 tests for test/research/ScopeV12.t.sol:ScopeV12InheritedSecurityTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790869)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215116)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476289)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480922)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181673)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393027)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509662)
+[PASS] testScopeThresholdCrossingDeniesExecutionAndRetainsEvidence() (gas: 1111556)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1826477)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 308704)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348600)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199088)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218775)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 28.61ms (25.25ms CPU time)
+
+Ran 16 tests for test/research/Scope11EvaluationReadiness.t.sol:Scope11ReadinessABI
+[PASS] testABIStaticLayoutAndBoundaryCuts() (gas: 24328741)
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790819)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215248)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476259)
+[PASS] testCanonicalAddressesAllWords() (gas: 8422981)
+[PASS] testFallbackCardinalitiesAndMissingWitnesses() (gas: 714863)
+[PASS] testMalformedOffsetsLengthsAndAliasing() (gas: 1916063)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480952)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181670)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 392996)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509773)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1829952)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309923)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348570)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199112)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218796)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 178.21ms (199.86ms CPU time)
+
+Ran 1 test for test/research/ScopeV11.t.sol:ScopeV11OpcodeTraceTest
+[SKIP] testOpcodeTraceOriginalRegressions() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 741.76µs (41.69µs CPU time)
+
+Ran 13 tests for test/research/ScopeV11.t.sol:ScopeV11InheritedSecurityTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790869)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215116)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476289)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480922)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181673)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393027)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509662)
+[PASS] testScopeThresholdCrossingDeniesExecutionAndRetainsEvidence() (gas: 1111556)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1826477)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 308704)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348600)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199088)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218775)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 35.93ms (32.11ms CPU time)
+
+Ran 21 tests for test/unit/IntentLockV2DeFi.t.sol:IntentLockV2DeFiTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790863)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215265)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476233)
+[PASS] testDepositBlocksExcessWrongBeneficiaryTooFewSharesAndResidualAllowance() (gas: 1645444)
+[PASS] testDepositRejectsHiddenAssetCallEvenWhenAggregateSpendFits() (gas: 372238)
+[PASS] testDepositValid() (gas: 301040)
+[PASS] testMaliciousVaultExcessivePullRollsBack() (gas: 396188)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481022)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181668)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 392994)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509789)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830086)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309986)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348561)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199078)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+[PASS] testWithdrawalBlocksExcessBurnInsufficientAssetsWrongRecipientAndUnexpectedLoss() (gas: 1962157)
+[PASS] testWithdrawalValid() (gas: 437677)
+[PASS] testYieldBlocksMovementLimitValueLossAndUnapprovedVault() (gas: 2558841)
+[PASS] testYieldRebalanceBetweenApprovedVaults() (gas: 604301)
+[PASS] testYieldRejectsArbitraryApprovedVaultCallAndDuplicateVaultPolicy() (gas: 812317)
+Suite result: ok. 21 passed; 0 failed; 0 skipped; finished in 49.14ms (46.13ms CPU time)
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  lastCallGas(): replaced by `lastFrameGas`
+Ran 34 tests for test/research/ScopeV12.t.sol:ScopeV12DifferentialTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 791640)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215918)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476676)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481637)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181981)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393358)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 510500)
+[PASS] testScopeAllowancePostconditionPreserved() (gas: 19715510)
+[PASS] testScopeGasSwap2Fallback() (gas: 19178518)
+[PASS] testScopeGasSwap4Early() (gas: 19243573)
+[PASS] testScopeGasSwap4Late() (gas: 19246111)
+[PASS] testScopeGasSwap8Early() (gas: 19348435)
+[PASS] testScopeGasSwap8Late() (gas: 19355809)
+[PASS] testScopeGasSwap8LateReversedOrder() (gas: 19356088)
+[PASS] testScopeGasTransferFallback() (gas: 18991041)
+[PASS] testScopeInvalidAuthentication() (gas: 18780788)
+[PASS] testScopeMissingInputCannotReuseOutputMembership() (gas: 18827766)
+[PASS] testScopeNoReuseAcrossTransactionsOrPolicies() (gas: 19672341)
+[PASS] testScopeOrderedCallsRemainBound() (gas: 18842033)
+[PASS] testScopeOutputTokenWithWrongRecipientCannotBeReused() (gas: 18836298)
+[PASS] testScopeOverspendRollbackEvidence() (gas: 19704746)
+[PASS] testScopePolicySubstitutionRejected() (gas: 18869769)
+[PASS] testScopePostconditionCannotReuseShapeDecision() (gas: 19711178)
+[PASS] testScopeQuarantineRetainsEvidenceAndDenies() (gas: 22607304)
+[PASS] testScopeReplay() (gas: 19600270)
+[PASS] testScopeTargetFailure() (gas: 19231693)
+[PASS] testScopeUnauthorizedAgent() (gas: 18775232)
+[PASS] testScopeWrongOwnerSignature() (gas: 18900578)
+[PASS] testScopeWrongRecipientRollbackEvidence() (gas: 19714658)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830683)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 310152)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1349596)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199320)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 219056)
+Suite result: ok. 34 passed; 0 failed; 0 skipped; finished in 215.70ms (212.54ms CPU time)
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  lastCallGas(): replaced by `lastFrameGas`
+Ran 34 tests for test/research/ScopeV11.t.sol:ScopeV11DifferentialTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 791640)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215918)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476676)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481637)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181981)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393358)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 510500)
+[PASS] testScopeAllowancePostconditionPreserved() (gas: 19715510)
+[PASS] testScopeGasSwap2Fallback() (gas: 19178518)
+[PASS] testScopeGasSwap4Early() (gas: 19243573)
+[PASS] testScopeGasSwap4Late() (gas: 19246111)
+[PASS] testScopeGasSwap8Early() (gas: 19348435)
+[PASS] testScopeGasSwap8Late() (gas: 19355809)
+[PASS] testScopeGasSwap8LateReversedOrder() (gas: 19356088)
+[PASS] testScopeGasTransferFallback() (gas: 18991041)
+[PASS] testScopeInvalidAuthentication() (gas: 18780788)
+[PASS] testScopeMissingInputCannotReuseOutputMembership() (gas: 18827766)
+[PASS] testScopeNoReuseAcrossTransactionsOrPolicies() (gas: 19672341)
+[PASS] testScopeOrderedCallsRemainBound() (gas: 18842033)
+[PASS] testScopeOutputTokenWithWrongRecipientCannotBeReused() (gas: 18836298)
+[PASS] testScopeOverspendRollbackEvidence() (gas: 19704746)
+[PASS] testScopePolicySubstitutionRejected() (gas: 18869769)
+[PASS] testScopePostconditionCannotReuseShapeDecision() (gas: 19711178)
+[PASS] testScopeQuarantineRetainsEvidenceAndDenies() (gas: 22607304)
+[PASS] testScopeReplay() (gas: 19600270)
+[PASS] testScopeTargetFailure() (gas: 19231693)
+[PASS] testScopeUnauthorizedAgent() (gas: 18775232)
+[PASS] testScopeWrongOwnerSignature() (gas: 18900578)
+[PASS] testScopeWrongRecipientRollbackEvidence() (gas: 19714658)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830683)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 310152)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1349596)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199320)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 219056)
+Suite result: ok. 34 passed; 0 failed; 0 skipped; finished in 213.73ms (210.78ms CPU time)
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  lastCallGas(): replaced by `lastFrameGas`
+Ran 1 test for test/research/ScopeV12Performance.t.sol:ScopeV12PerformanceTest
+[FAIL: candidate must improve this declared workload: 10775 >= 10775] testLateEightAssetScanReducesGas() (gas: 6547260)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.42ms (800.22µs CPU time)
+
+Ran 19 tests for test/research/ScopeV11.t.sol:ScopeV11PureShapeDifferentialTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790885)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215293)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476299)
+[PASS] testEarlyMatchesCannotSkipLaterInvalidAssetShape() (gas: 38140)
+[PASS] testEverySwapMembershipPositionAndUintBoundaries() (gas: 12368485)
+[PASS] testFuzzRawAssetWordEquivalence(uint8,uint8,uint256) (runs: 256, μ: 59217, ~: 62668)
+[PASS] testFuzzSwapShapeEquivalence(bytes32,uint8,uint8,uint8) (runs: 256, μ: 46543, ~: 44609)
+[PASS] testMalformedShapeFallbackEquivalence() (gas: 252142)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481018)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181734)
+[PASS] testPublicValidatorOversizedArrayFallbackEquivalent() (gas: 73818)
+[PASS] testRawDirtyAddressesAndTruncatedEncodingEquivalent() (gas: 15204226)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393038)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509767)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830432)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 310127)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348540)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199110)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 180.66ms (271.34ms CPU time)
+
+Ran 19 tests for test/research/ScopeV12.t.sol:ScopeV12PureShapeDifferentialTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790885)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215293)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476299)
+[PASS] testEarlyMatchesCannotSkipLaterInvalidAssetShape() (gas: 38140)
+[PASS] testEverySwapMembershipPositionAndUintBoundaries() (gas: 12368485)
+[PASS] testFuzzRawAssetWordEquivalence(uint8,uint8,uint256) (runs: 256, μ: 59217, ~: 62668)
+[PASS] testFuzzSwapShapeEquivalence(bytes32,uint8,uint8,uint8) (runs: 256, μ: 46543, ~: 44609)
+[PASS] testMalformedShapeFallbackEquivalence() (gas: 252142)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481018)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181734)
+[PASS] testPublicValidatorOversizedArrayFallbackEquivalent() (gas: 73818)
+[PASS] testRawDirtyAddressesAndTruncatedEncodingEquivalent() (gas: 15204226)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393038)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509767)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830432)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 310127)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348540)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199110)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 310.98ms (308.03ms CPU time)
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  lastCallGas(): replaced by `lastFrameGas`
+Ran 34 tests for test/research/ScopeV1.t.sol:ScopeV1DifferentialTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 791640)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215918)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476676)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481637)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181981)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393358)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 510500)
+[PASS] testScopeAllowancePostconditionPreserved() (gas: 19735562)
+[PASS] testScopeGasSwap2Fallback() (gas: 19194887)
+[PASS] testScopeGasSwap4Early() (gas: 19259581)
+[PASS] testScopeGasSwap4Late() (gas: 19263467)
+[PASS] testScopeGasSwap8Early() (gas: 19364443)
+[PASS] testScopeGasSwap8Late() (gas: 19375861)
+[PASS] testScopeGasSwap8LateReversedOrder() (gas: 19376140)
+[PASS] testScopeGasTransferFallback() (gas: 19005991)
+[PASS] testScopeInvalidAuthentication() (gas: 18795738)
+[PASS] testScopeMissingInputCannotReuseOutputMembership() (gas: 18848123)
+[PASS] testScopeNoReuseAcrossTransactionsOrPolicies() (gas: 19697710)
+[PASS] testScopeOrderedCallsRemainBound() (gas: 18862085)
+[PASS] testScopeOutputTokenWithWrongRecipientCannotBeReused() (gas: 18856565)
+[PASS] testScopeOverspendRollbackEvidence() (gas: 19724798)
+[PASS] testScopePolicySubstitutionRejected() (gas: 18889821)
+[PASS] testScopePostconditionCannotReuseShapeDecision() (gas: 19731230)
+[PASS] testScopeQuarantineRetainsEvidenceAndDenies() (gas: 22637560)
+[PASS] testScopeReplay() (gas: 19620322)
+[PASS] testScopeTargetFailure() (gas: 19251745)
+[PASS] testScopeUnauthorizedAgent() (gas: 18790182)
+[PASS] testScopeWrongOwnerSignature() (gas: 18920630)
+[PASS] testScopeWrongRecipientRollbackEvidence() (gas: 19734710)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830683)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 310152)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1349596)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199320)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 219056)
+Suite result: ok. 34 passed; 0 failed; 0 skipped; finished in 434.60ms (428.38ms CPU time)
+
+Ran 13 tests for test/research/ScopeV1.t.sol:ScopeV1InheritedSecurityTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790869)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215116)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476289)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480922)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181673)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393027)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509662)
+[PASS] testScopeThresholdCrossingDeniesExecutionAndRetainsEvidence() (gas: 1111556)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830734)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 310123)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348600)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199088)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218775)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 58.10ms (51.87ms CPU time)
+
+Ran 23 tests for test/fuzz/IntentLockV2DeFiFuzz.t.sol:IntentLockV2DeFiFuzzTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790907)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215309)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476255)
+[PASS] testDepositBlocksExcessWrongBeneficiaryTooFewSharesAndResidualAllowance() (gas: 1645466)
+[PASS] testDepositRejectsHiddenAssetCallEvenWhenAggregateSpendFits() (gas: 372282)
+[PASS] testDepositValid() (gas: 301062)
+[PASS] testFuzz_DepositAmountBoundary(uint96,uint96,uint64) (runs: 256, μ: 293430, ~: 289711)
+[PASS] testFuzz_MinimumShares(uint96,uint96,uint64) (runs: 256, μ: 366718, ~: 426102)
+[PASS] testMaliciousVaultExcessivePullRollsBack() (gas: 396232)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481066)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181690)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393016)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509833)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830108)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 310008)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348605)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199100)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+[PASS] testWithdrawalBlocksExcessBurnInsufficientAssetsWrongRecipientAndUnexpectedLoss() (gas: 1962201)
+[PASS] testWithdrawalValid() (gas: 437677)
+[PASS] testYieldBlocksMovementLimitValueLossAndUnapprovedVault() (gas: 2558885)
+[PASS] testYieldRebalanceBetweenApprovedVaults() (gas: 604323)
+[PASS] testYieldRejectsArbitraryApprovedVaultCallAndDuplicateVaultPolicy() (gas: 812361)
+Suite result: ok. 23 passed; 0 failed; 0 skipped; finished in 410.83ms (650.65ms CPU time)
+
+Ran 19 tests for test/fuzz/IntentLockV2PaymentsFuzz.t.sol:IntentLockV2PaymentsFuzzTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790863)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215221)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476255)
+[PASS] testFuzz_PayrollWindow(uint48,uint64) (runs: 256, μ: 266547, ~: 276202)
+[PASS] testFuzz_TreasuryAmountBoundary(uint96,uint96,uint64) (runs: 256, μ: 248611, ~: 249098)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481000)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181690)
+[PASS] testPayrollValidAndBlocksDuplicateEarlyLateExcessAndWrongEmployee() (gas: 2284255)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 392990)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509767)
+[PASS] testSubscriptionBlocksExcessWrongMerchantExpiryAndNonOwnerCancellation() (gas: 1049543)
+[PASS] testSubscriptionRecurringPeriodsCountAndOwnerCancellation() (gas: 1558657)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1829830)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309897)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348540)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199110)
+[PASS] testTreasuryBlocksExcessWrongRecipientDuplicateReferenceBudgetAndHiddenCall() (gas: 1907355)
+[PASS] testTreasuryPaymentValidAndRecordsReferenceAndBudget() (gas: 267319)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 559.15ms (595.36ms CPU time)
+
+Ran 21 tests for test/fuzz/IntentLockFuzz.t.sol:IntentLockFuzzTest
+[PASS] testCallsHashMismatchAndBatchPermissionRejected() (gas: 188297)
+[PASS] testExcessiveAllowanceRollsBack() (gas: 358328)
+[PASS] testFutureAndExpiredIntentsRejected() (gas: 166148)
+[PASS] testFuzz_BatchLengthRejectedAboveLimit(uint8) (runs: 256, μ: 265692, ~: 248353)
+[PASS] testFuzz_InputLimit(uint96,uint96,uint64) (runs: 256, μ: 329422, ~: 241499)
+[PASS] testFuzz_MinimumOutput(uint96,uint96,uint64) (runs: 256, μ: 266092, ~: 193768)
+[PASS] testInsufficientOutputAndWrongRecipientRollBack() (gas: 932930)
+[PASS] testLargeTargetRevertIsContainedWithBoundedEvidence() (gas: 644552)
+[PASS] testNonOwnerCannotRegisterAgent() (gas: 35083)
+[PASS] testNonceReplayRejected() (gas: 246484)
+[PASS] testOnlySelfAndReentrancyFailSafely() (gas: 519359)
+[PASS] testOverspendRollsBackAndPersistsEvidence() (gas: 503148)
+[PASS] testOwnerCanRegisterAgent() (gas: 68924)
+[PASS] testPausedAccountRejectsExecution() (gas: 136390)
+[PASS] testRegisteredAgentCanExecuteValidSingleIntent() (gas: 195763)
+[PASS] testThresholdQuarantinesAndOwnerRecoversAgent() (gas: 1167104)
+[PASS] testUnregisteredAgentRejectedWithoutStrike() (gas: 99545)
+[PASS] testValidBatchSwapSucceeds() (gas: 264901)
+[PASS] testWrongAccountRejected() (gas: 90883)
+[PASS] testWrongChainRejected() (gas: 88686)
+[PASS] testWrongSignatureRejectedWithoutStrike() (gas: 111484)
+Suite result: ok. 21 passed; 0 failed; 0 skipped; finished in 677.04ms (685.04ms CPU time)
+
+Ran 16 tests for test/fuzz/IntentLockV2Fuzz.t.sol:IntentLockV2FuzzTest
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790889)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215203)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476255)
+[PASS] testFuzz_AllowanceArrayBound(uint8) (runs: 256, μ: 141244, ~: 139126)
+[PASS] testFuzz_AssetArrayBound(uint8) (runs: 256, μ: 144584, ~: 142306)
+[PASS] testFuzz_NativeSpendBoundary(uint96,uint96,uint64) (runs: 256, μ: 221089, ~: 262033)
+[PASS] testFuzz_TransferAmountBoundary(uint96,uint96,uint64) (runs: 256, μ: 234931, ~: 235422)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480934)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181738)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393042)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509749)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1829979)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309960)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348522)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199158)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218796)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 642.80ms (657.77ms CPU time)
+
+Ran 17 tests for test/AcademicBaselines.t.sol:AcademicBaselinesTest
+[PASS] testA_WrongRecipientHarmSurvivesWithoutEvidence() (gas: 116926)
+[PASS] testB_OverspendIsBlocked() (gas: 71529)
+[PASS] testB_WrongRecipientHarmSurvivesSpendLimit() (gas: 117975)
+[PASS] testC_WrongRecipientHarmSurvivesApprovedPath() (gas: 119715)
+[PASS] testD_WrongRecipientRollsBackAndPersistsEvidenceAndStrike() (gas: 291313)
+[PASS] testFuzzGas_A_Benign(uint64) (runs: 256, μ: 108988, ~: 108983)
+[PASS] testFuzzGas_A_WrongRecipient(uint64) (runs: 256, μ: 116994, ~: 116989)
+[PASS] testFuzzGas_B_Benign(uint64) (runs: 256, μ: 110175, ~: 110170)
+[PASS] testFuzzGas_B_WrongRecipient(uint64) (runs: 256, μ: 118665, ~: 118660)
+[PASS] testFuzzGas_C_Benign(uint64) (runs: 256, μ: 111923, ~: 111919)
+[PASS] testFuzzGas_C_WrongRecipient(uint64) (runs: 256, μ: 120347, ~: 120343)
+[PASS] testFuzzGas_D_Benign(uint64) (runs: 256, μ: 184182, ~: 184178)
+[PASS] testFuzzGas_D_WrongRecipient(uint64) (runs: 256, μ: 277396, ~: 277391)
+[PASS] testGas_A_SignatureOnlyTransfer() (gas: 108415)
+[PASS] testGas_B_SpendLimitTransfer() (gas: 109948)
+[PASS] testGas_C_PathAndSpendTransfer() (gas: 111666)
+[PASS] testGas_D_IntentLockTransfer() (gas: 184204)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 677.28ms (1.16s CPU time)
+
+Ran 1 test for test/invariant/IntentLockInvariant.t.sol:IntentLockInvariantTest
+[PASS]
+IntentLockInvariantTest invariants:
+[PASS] invariant_ConsumedNonceCannotExecuteAgain
+[PASS] invariant_OnlyOwnerCanClearQuarantine
+[PASS] invariant_QuarantinedAgentCannotExecute
+[PASS] invariant_UnsafeExecutionCannotLeaveExcessiveAllowance
+[PASS] invariant_UnsafeExecutionCannotReduceProtectedBalance
+[PASS] invariant_ViolationEvidencePersistsAfterRollback
+ IntentLockInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭------------------------+-----------------------------+-------+---------+----------╮
+| Contract               | Selector                    | Calls | Reverts | Discards |
++===================================================================================+
+| UnsafeExecutionHandler | attemptQuarantinedExecution | 1044  | 0       | 0        |
+|------------------------+-----------------------------+-------+---------+----------|
+| UnsafeExecutionHandler | unauthorizedRecovery        | 1024  | 0       | 0        |
+|------------------------+-----------------------------+-------+---------+----------|
+| UnsafeExecutionHandler | unsafeAllowance             | 1016  | 0       | 0        |
+|------------------------+-----------------------------+-------+---------+----------|
+| UnsafeExecutionHandler | unsafeSwap                  | 1012  | 0       | 0        |
+╰------------------------+-----------------------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.79s (2.79s CPU time)
+
+Ran 1 test for test/invariant/IntentLockV2Invariant.t.sol:IntentLockV2InvariantTest
+[PASS]
+IntentLockV2InvariantTest invariants:
+[PASS] invariant_ConsumedNonceCannotReplay
+[PASS] invariant_InvalidAuthenticationNeverStrikes
+[PASS] invariant_UnsafeInnerEffectsNeverSurvive
+[PASS] invariant_ViolationsStrikeExactlyOnceAndPersistEvidence
+ IntentLockV2InvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭---------------------+--------------+-------+---------+----------╮
+| Contract            | Selector     | Calls | Reverts | Discards |
++=================================================================+
+| IntentLockV2Handler | invalidChain | 2029  | 0       | 0        |
+|---------------------+--------------+-------+---------+----------|
+| IntentLockV2Handler | overspend    | 2067  | 0       | 0        |
+╰---------------------+--------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.92s (2.91s CPU time)
+
+Ran 1 test for test/invariant/IntentLockV2PaymentsInvariant.t.sol:IntentLockV2PaymentsInvariantTest
+[PASS]
+IntentLockV2PaymentsInvariantTest invariants:
+[PASS] invariant_OnlyOneChargePerSubscriptionPeriod
+[PASS] invariant_SubscriptionCountMatchesCommittedPayment
+ IntentLockV2PaymentsInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭-----------------------------+----------+-------+---------+----------╮
+| Contract                    | Selector | Calls | Reverts | Discards |
++=====================================================================+
+| IntentLockV2PaymentsHandler | charge   | 4096  | 0       | 0        |
+╰-----------------------------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.46s (3.45s CPU time)
+
+Ran 12 tests for test/unit/CresnexIntentLockAccountV2.t.sol:CresnexIntentLockAccountV2Test
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 790775)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215067)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476189)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 480846)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181624)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 392928)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 509613)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1829764)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 309853)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348386)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199066)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 3.74s (22.49ms CPU time)
+
+Ran 35 tests for test/unit/IntentLockV2Phase4.t.sol:IntentLockV2Phase4Test
+[PASS] testAdminAllowsBoundedNumericAddressPauseAndRoleChanges() (gas: 696858)
+[PASS] testAdminRejectsOutOfRangeWrongTargetSelectorArgumentAndBatch() (gas: 2601775)
+[PASS] testAdminTimelockAndDangerousSelectorsAreRejected() (gas: 517152)
+[PASS] testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess() (gas: 791149)
+[PASS] testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce() (gas: 215618)
+[PASS] testBatchBindsOrderAndAggregateOutcome() (gas: 476343)
+[PASS] testFuzzAdminNumericBounds(uint256) (runs: 256, μ: 178556, ~: 178587)
+[PASS] testFuzzAdminRoleIdentifier(bytes32) (runs: 256, μ: 26425, ~: 26425)
+[PASS] testFuzzAdminTimestamp(uint48) (runs: 256, μ: 23207, ~: 23091)
+[PASS] testFuzzBatchLength(uint8) (runs: 256, μ: 30918, ~: 29807)
+[PASS] testFuzzERC1155MinimumQuantity(uint8) (runs: 256, μ: 278549, ~: 278709)
+[PASS] testFuzzNftPriceAndTokenId(uint96,uint256) (runs: 256, μ: 302695, ~: 302708)
+[PASS] testFuzzUnsupportedModuleIdentifier(uint8) (runs: 256, μ: 39455, ~: 39364)
+[PASS] testImmutableValidatorOnlyValidatesAndCannotMutateOrExecute() (gas: 95770)
+[PASS] testNativeTransferEnforcesSpendAndFinalBalance() (gas: 481260)
+[PASS] testNftExcessivePullFailsAtomicallyWithoutPolicyStrike() (gas: 295585)
+[PASS] testNftLargeReturnDataIsBoundedAndLargeRevertDataIsNonPunitive() (gas: 666325)
+[PASS] testNftNativePaymentIsBoundedAndDelivered() (gas: 237847)
+[PASS] testNftPostconditionsRollbackWrongOrMissingDelivery() (gas: 977099)
+[PASS] testNftPurchaseDeliversExactERC721AndClearsAllowance() (gas: 319923)
+[PASS] testNftPurchaseDeliversMinimumERC1155Quantity() (gas: 287527)
+[PASS] testNftPurchaseRejectsHiddenCallAndOversizedApproval() (gas: 684978)
+[PASS] testNftPurchaseRejectsWrongCollectionTokenRecipientPriceAndMarketplace() (gas: 3030333)
+[PASS] testNftResidualAllowanceIsAContainedPolicyViolation() (gas: 490751)
+[PASS] testOrdinaryTargetFailureConsumesNonceWithoutStrike() (gas: 181800)
+[PASS] testReentrantERC1155ReceiverIsContained() (gas: 2396841)
+[PASS] testReentrantERC721ReceiverIsContained() (gas: 2393944)
+[PASS] testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced() (gas: 393170)
+[PASS] testReplayExpiryQuarantineAndOwnerControls() (gas: 510053)
+[PASS] testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval() (gas: 1830126)
+[PASS] testSwapUsesMeasuredDeltasAndAllowanceCap() (gas: 310036)
+[PASS] testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch() (gas: 1348826)
+[PASS] testTransferPolicyAllowsBoundedTransfer() (gas: 199144)
+[PASS] testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures() (gas: 218748)
+[PASS] testValidatorRejectsModuleImpersonation() (gas: 25521)
+Suite result: ok. 35 passed; 0 failed; 0 skipped; finished in 3.74s (1.09s CPU time)
+
+Ran 1 test for test/invariant/IntentLockV2Phase4Invariant.t.sol:IntentLockV2Phase4InvariantTest
+[PASS]
+IntentLockV2Phase4InvariantTest invariants:
+[PASS] invariant_DangerousOrStructuralFailuresDoNotChangeAccountState
+[PASS] invariant_NftAndAdministrationEffectsRemainBounded
+[PASS] invariant_Phase4ViolationsStrikeOnceAndPersistEvidence
+ IntentLockV2Phase4InvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭---------------------------+---------------------------------+-------+---------+----------╮
+| Contract                  | Selector                        | Calls | Reverts | Discards |
++==========================================================================================+
+| IntentLockV2Phase4Handler | administrationAboveBound        | 1347  | 0       | 0        |
+|---------------------------+---------------------------------+-------+---------+----------|
+| IntentLockV2Phase4Handler | dangerousAdministrationSelector | 1366  | 0       | 0        |
+|---------------------------+---------------------------------+-------+---------+----------|
+| IntentLockV2Phase4Handler | paymentWithoutNft               | 1383  | 0       | 0        |
+╰---------------------------+---------------------------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.69s (4.68s CPU time)
+
+Ran 1 test for test/invariant/IntentLockV2DeFiInvariant.t.sol:IntentLockV2DeFiInvariantTest
+[PASS]
+IntentLockV2DeFiInvariantTest invariants:
+[PASS] invariant_DeFiEvidenceAndStrikesPersist
+[PASS] invariant_UnsafeVaultEffectsNeverSurvive
+ IntentLockV2DeFiInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭-------------------------+------------------+-------+---------+----------╮
+| Contract                | Selector         | Calls | Reverts | Discards |
++=========================================================================+
+| IntentLockV2DeFiHandler | excessiveDeposit | 4096  | 0       | 0        |
+╰-------------------------+------------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.85s (4.85s CPU time)
+
+Ran 23 tests for test/unit/CresnexIntentLockAccountV3.t.sol:CresnexIntentLockAccountV3Test
+[PASS] testDifferentCallPackageCannotUseVerdict() (gas: 315912)
+[PASS] testDifferentNonceCannotUseVerdict() (gas: 313903)
+[PASS] testDifferentPolicyCannotUseVerdict() (gas: 315689)
+[PASS] testDownstreamRevertRollsBackVerdictConsumptionThenRetrySucceeds() (gas: 619145)
+[PASS] testEscalateRejects() (gas: 319192)
+[PASS] testExecuteIsolatedCannotBypassGate() (gas: 37264)
+[PASS] testExpiredAllowRejects() (gas: 297585)
+[PASS] testFuzzBindingMutationCannotUseVerdict(uint256) (runs: 256, μ: 303964, ~: 303827)
+[PASS] testFuzzNonAllowNeverExecutes(uint8) (runs: 256, μ: 315415, ~: 315413)
+[PASS] testGenuineBlockRejects() (gas: 319632)
+[PASS] testInvalidOwnerSignatureRejectedBeforeVerdictConsumption() (gas: 286604)
+[PASS] testMatchingAllowAndValidIntentSucceeds() (gas: 380304)
+[PASS] testNoVerdictRejectsWithoutSecuritySideEffects() (gas: 130807)
+[PASS] testOperationalBlockRejects() (gas: 299582)
+[PASS] testOrdinaryExecutionFailurePreservesV2Semantics() (gas: 379890)
+[PASS] testOutcomeChecksRemainEnforcedAfterAllow() (gas: 509052)
+[PASS] testPolicyViolationAfterAllowPreservesV2Semantics() (gas: 504227)
+[PASS] testSuccessConsumesVerdictAndIntentNonce() (gas: 410580)
+[PASS] testVerdictReplayRejected() (gas: 419488)
+[PASS] testWrongAccountManifestRejectedBeforeGate() (gas: 92232)
+[PASS] testWrongAgentManifestRejectedBeforeGate() (gas: 92417)
+[PASS] testWrongChainManifestRejectedBeforeGate() (gas: 94838)
+[PASS] testWrongNonceVerdictRejected() (gas: 296656)
+Suite result: ok. 23 passed; 0 failed; 0 skipped; finished in 5.20s (8.34s CPU time)
+
+Ran 38 test suites in 5.22s (36.71s CPU time): 609 tests passed, 1 failed, 2 skipped (612 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/research/ScopeV12Performance.t.sol:ScopeV12PerformanceTest
+[FAIL: candidate must improve this declared workload: 10775 >= 10775] testLateEightAssetScanReducesGas() (gas: 6547260)
+
+Encountered a total of 1 failing tests, 609 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

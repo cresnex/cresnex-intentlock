@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "activation": "Detached grant consumed by existing validateApproval and private owned-launch capability; no source or covered file modification",
+  "source_changes": false,
+  "successor_freeze_required": false,
+  "freeze_id": "4e79d109186294e027ee992bfb99d1baf9ad89822fc5379d0281a7f2bc2285cd",
+  "grant_sha256": "0f52fca027be767fcc65bb8b3cd1ef6b326223343a02c720d6309454cc9333e7",
+  "mode": "SCOPE11_REPLAY_CONFORMANCE_FOUR_ONLY",
+  "actions": [
+    "V1.1/replay/legitimate-first",
+    "V1.1/replay/same-intent-next-eoa-nonce",
+    "V2/replay/legitimate-first",
+    "V2/replay/same-intent-next-eoa-nonce"
+  ],
+  "setup_budget": 14,
+  "selected_budget": 4,
+  "no_retries": true,
+  "research": false,
+  "approval_basis": "Human approval in this chat for exact freeze and four replay diagnostics only",
+  "output": "docs/research/scope11-replay-conformance-runs/run-001"
+}

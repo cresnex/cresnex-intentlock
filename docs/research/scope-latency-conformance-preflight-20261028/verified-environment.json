@@ -1,0 +1,72 @@
+{
+  "origin": "OFFLINE_ENVIRONMENT_INSPECTION_ONLY",
+  "config_hash": "24b6e3dc32aec920f9a238a904d57e0bd1607b8de209a93903c789cf26939f57",
+  "versions": {
+    "forge": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist",
+    "cast": "cast Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist",
+    "anvil": "anvil Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist",
+    "node": "v22.22.2",
+    "npm": "10.9.7"
+  },
+  "toolchain_lock_hash": "205fd59f478adfcbaeadf8a1040584403efc83be54acbb6413d1e5ce07895aa9",
+  "foundry_config_hash": "c13fdcc6c301c129b7bf7d7c8d5ee0e2c466f8f04ec6bf1a434d4cf3ff981c39",
+  "enforcement_sources": {
+    "contracts/src/CresnexIntentLockAccount.sol": "b8469f7fefde8e971d314cfaaa31a32287706e5b727bfb90428e86c71be9b775",
+    "contracts/src/CresnexIntentLockAccountV2.sol": "b8394f7395240db204e36976110aecb4ffc1dcad7ef5f34e92a4de061cc231e7",
+    "contracts/src/CresnexIntentLockAccountV3.sol": "67ac9179d57d94af8cc15a70697a8c77a2dc42070356d7ca1cfc16ffcaba86b8",
+    "contracts/src/IntentTypes.sol": "372cc0e5b3185045ebf6551d4873809d88fbaaddd97da76d877a5f12325d92d6",
+    "contracts/src/IntentTypesV2.sol": "866321768ed74edbe4eca66ef35a024623fdb6cd4b8524bfb82a147b6887767b",
+    "contracts/src/baselines/PathAndSpendGuardAccount.sol": "b104c10670f0046d6d61081908917d8a0f7a3677d0488cc4dfc861380426fe77",
+    "contracts/src/baselines/SignatureOnlyAccount.sol": "ae5aabceee2916a51e7042f91ed527137246ac97f8391ccd89871b5e02b09903",
+    "contracts/src/baselines/SpendLimitGuardAccount.sol": "e88a4b05c9ccb544e4dcad276ab9bd6c69e05cd1ca5c316d3dc07e4e10e6d883",
+    "contracts/src/cre/CREIntentRiskConsumer.sol": "80baa2e4a850e3e7ca1f84e32c348a49f9d16a11d2da3d855a9179e0215323db",
+    "contracts/src/cre/IReceiver.sol": "ba4784e58d82e7460f59d7e270bc67a71deec1cff301ca9e13ad88735c11583f",
+    "contracts/src/interfaces/ICresnexIntentLock.sol": "5841e86dc6686118426540c4c82f7c9a32cf1a061bc8203c805b8f57d1d1e9ac",
+    "contracts/src/interfaces/ICresnexIntentLockV2.sol": "03e7f50d0a82cf4e79e5011d5c20816804b285aa724838ff5da7ce028f8290bf",
+    "contracts/src/mocks/MaliciousTarget.sol": "f9538acf3478ba7f4f580822719199b6dfc5f37411ffd500b9b2166a396011c6",
+    "contracts/src/mocks/MockAdminProtocol.sol": "77af42ab4eb9182148631e12088f8a1db82bb73080a2453e94304778b1711752",
+    "contracts/src/mocks/MockDexRouter.sol": "0869b96f631bac4eef949fa6b75bc26edc59d22718eba32ad80cc5495bb66ccd",
+    "contracts/src/mocks/MockERC1155.sol": "e8cf2b7a9f15d747db8de72abe654606381d005f57c8ffaea8e4501a4f2a38db",
+    "contracts/src/mocks/MockERC20.sol": "b8c9fbf89bea9160f5af84c37cb33b2b1159074d6b419391c45d1482ff4166c6",
+    "contracts/src/mocks/MockERC4626Vault.sol": "4867b4fea1053f97cd995e18e6e585f27f3d600e7b149270ae2e6e056dd149fe",
+    "contracts/src/mocks/MockERC721.sol": "0d99e9fb15ba90350a257081ad60d89b2fb1a2b1ba861350173945584cbafd6c",
+    "contracts/src/mocks/MockNftMarketplace.sol": "e33b5c14ee02eba01e8016c461133a8b64bcd6f2e32dac7119c79ca21ca79d06",
+    "contracts/src/mocks/MockReentrantNftReceiver.sol": "4aa3558063118a484f3f205c107e428226945675fe376239578175d2717185dd",
+    "contracts/src/mocks/MockVaultPriceOracle.sol": "52cf8f09f2b5e89ede7aa24d633e6a5365a4a77162685d373062cb81ec06172b",
+    "contracts/src/mocks/ReentrantTarget.sol": "2aa25a7e474abe4a63286ee1e2ebae8c9432f15b3430dec3092becad11a7bb5b",
+    "contracts/src/policies/Phase4PolicyValidator.sol": "91d2fcbf6bb440b3c24473fca89dcea6935e10385ea7deb3b5a40e02e0b77973"
+  },
+  "harness_sources": {
+    "scripts/paper/scope3_abc_conformance.py": "f60b2175b413389654737d4335a8a105d07e436e982cdb8127a677394f81308b",
+    "scripts/paper/scope3_abc_report.py": "9d4bb0a982669ece25c7fb9af9b1615ffbf1567968d05c572c5aa3b105b960d1",
+    "scripts/paper/scope3_analysis.py": "c839b3ddcb3d5aeb4253f2353b869fe6fddd5c37ae0d7e16fb8805d167b569c1",
+    "scripts/paper/scope3_baseline_fixtures.py": "2c0fba992f47c9723a8d963086a7694e86538388dd356e867fbfe3024748b392",
+    "scripts/paper/scope3_baselines.py": "07a2072f32814d7d5b5db7680911c9548a148befa617b2831bf497c4e9d0be33",
+    "scripts/paper/scope3_cli.py": "1a7d7ef8c1bfa80958a6b7795621b4ef4367383a6d7c807fad6d3cab7c9f5c06",
+    "scripts/paper/scope3_common.py": "ebf0ebaf09439f16d720e76579be9d029ea4c1b036c6b89303df3a275203d9cf",
+    "scripts/paper/scope3_comparative.py": "df94333ccda5fa3debc2b24d646368fc0508224c101809a2388de60335ab9b1a",
+    "scripts/paper/scope3_harness.py": "3be69e7e6f8efe180517abbbd141fbe846fbb5e69962bdf038658f7307902d46",
+    "scripts/paper/scope3_latency.py": "5f494c5b2fccf68d0f645eb2a0bff67baefa77b22d8c642da8727ba3166e95c3",
+    "scripts/paper/scope3_v2_fixture.py": "f8bfed02da511a8613fe350f088c530c02a5e22dae83b0cf22d7f0a8479ab5d2",
+    "scripts/paper/scope3_v2_integration.py": "6ebc4a1b292f08e39d399990fe728206457ff75a26f4221580a8fc6469684446",
+    "scripts/paper/scope3_workloads.py": "89e097c2cced6b9e67cf4f1691768bdd38f213c537dbdefe6fc973c2f4198f25",
+    "web/scripts/scope-phase3-bind.mjs": "2ccc4405bb3370f7711e9c307b6d589d70fa7bf1c746af3ef816d4c051828a78"
+  },
+  "frozen_security_inputs": {
+    "paper-artifacts/corpus/corpus-metadata.json": "59f3c516c3e7975367a0ac4158bd71b9f0277595e4e0bbfccf22f6c4d4f7d46a",
+    "paper-artifacts/corpus/scenario-manifest.csv": "0b9c55c51e058720bdbb79a412e2f1f75804a164e2a9f525e8920c2501236c5a",
+    "paper-artifacts/corpus/scenario-manifest.json": "53ff366d2728760350ed35d80c5ea481dc9c1523125ad91e2c29c0c0482e46fe"
+  },
+  "baseline_commit": "60fcd0a715fe4dd05bcf0771d69b5e99c775857f",
+  "candidate_commit": null,
+  "measurement_authorized": false,
+  "os": "Linux",
+  "kernel": "6.19.10-300.fc44.x86_64",
+  "runtime_artifact_hash": "9451f045bc219122470ffc8f74475e590fa17eb84a6d1964a77f6d01a21c3b8f",
+  "python_version": "3.14.3 (main, Mar 26 2026, 00:00:00) [GCC 16.0.1 20260321 (Red Hat 16.0.1-0)]",
+  "machine": "x86_64",
+  "cpu_models": [
+    "12th Gen Intel(R) Core(TM) i5-1240P"
+  ],
+  "environment_hash": "21c29f76b5c5e521e0cc73cd5dec9accada6817af3f6c4c2159e9b5f1e0da654"
+}

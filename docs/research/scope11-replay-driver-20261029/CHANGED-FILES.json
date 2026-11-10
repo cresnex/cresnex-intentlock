@@ -1,0 +1,12 @@
+{
+  "new_implementation_tests": [
+    "web/scripts/scope11-replay-freeze.mjs",
+    "web/scripts/scope11-replay-conformance.mjs",
+    "web/scripts/scope11-replay-conformance-fixtures.mjs",
+    "web/scripts/scope11-replay-conformance.test.mjs",
+    "scripts/paper/scope3_replay_conformance.py",
+    "scripts/paper/test_scope3_replay_conformance.py"
+  ],
+  "modified_preexisting_files": [],
+  "new_docs_directory": "docs/research/scope11-replay-driver-20261029"
+}

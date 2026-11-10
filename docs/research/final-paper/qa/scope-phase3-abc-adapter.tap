@@ -1,0 +1,74 @@
+(node:33276) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://$HOME/Desktop/intentlock/source-audit/web/lib/intentV2.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to $HOME/Desktop/intentlock/source-audit/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# Subtest: supported success/rejection categories remain distinct
+ok 1 - supported success/rejection categories remain distinct
+  ---
+  duration_ms: 1.367428
+  type: 'test'
+  ...
+# Subtest: wrong status/error and unsupported enforcement are unresolved, never guessed
+ok 2 - wrong status/error and unsupported enforcement are unresolved, never guessed
+  ---
+  duration_ms: 0.544671
+  type: 'test'
+  ...
+# Subtest: unregistered live metadata cannot instantiate an adapter
+ok 3 - unregistered live metadata cannot instantiate an adapter
+  ---
+  duration_ms: 0.373659
+  type: 'test'
+  ...
+# Subtest: unsafe endpoints fail before any driver method
+ok 4 - unsafe endpoints fail before any driver method
+  ---
+  duration_ms: 0.436618
+  type: 'test'
+  ...
+# Subtest: chain/client misconfiguration fails before state reads
+ok 5 - chain/client misconfiguration fails before state reads
+  ---
+  duration_ms: 432.846094
+  type: 'test'
+  ...
+# Subtest: actual fork metadata is rejected
+ok 6 - actual fork metadata is rejected
+  ---
+  duration_ms: 306.706315
+  type: 'test'
+  ...
+# Subtest: mismatched runtime code and owner are independently rejected
+ok 7 - mismatched runtime code and owner are independently rejected
+  ---
+  duration_ms: 832.710662
+  type: 'test'
+  ...
+# Subtest: failed reset poisons the session and retains its failure
+ok 8 - failed reset poisons the session and retains its failure
+  ---
+  duration_ms: 145.845261
+  type: 'test'
+  ...
+# Subtest: inconsistent reset readback is rejected even if RPC says true
+ok 9 - inconsistent reset readback is rejected even if RPC says true
+  ---
+  duration_ms: 147.727146
+  type: 'test'
+  ...
+# Subtest: uninitialized snapshots and undeclared contexts cannot execute
+ok 10 - uninitialized snapshots and undeclared contexts cannot execute
+  ---
+  duration_ms: 156.559532
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2038.033798

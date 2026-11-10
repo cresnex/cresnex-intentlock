@@ -1,0 +1,142 @@
+[
+  {
+    "trial_id": "legitimate/c0/AD/A",
+    "evidence_category": "EXISTING_CONFORMANCE_NOT_NEW_RESEARCH",
+    "old_submit_to_receipt_ms": 14.616055,
+    "ordered_RPC_observations": [
+      {
+        "method": "eth_sendRawTransaction",
+        "transaction_hash": "0x836d593a7c26264faab80471ee2969b76a9c3c37e48b6e7ead5cb7a9c7894c93"
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "available": false
+      },
+      {
+        "method": "eth_blockNumber",
+        "block_number": 19
+      },
+      {
+        "method": "eth_getTransactionByHash",
+        "block_number": 19
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "available": true,
+        "block_number": 19
+      }
+    ],
+    "per_RPC_start_end_timestamps_available": false
+  },
+  {
+    "trial_id": "legitimate/c0/AD/D",
+    "evidence_category": "EXISTING_CONFORMANCE_NOT_NEW_RESEARCH",
+    "old_submit_to_receipt_ms": 4024.068868,
+    "ordered_RPC_observations": [
+      {
+        "method": "eth_sendRawTransaction",
+        "transaction_hash": "0xd0fb75c420fb2f921b2a627307d61e56c75b0f1c73617b096e1b106010550f3d"
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "available": false
+      },
+      {
+        "method": "eth_blockNumber",
+        "block_number": 18
+      },
+      {
+        "method": "eth_getTransactionByHash",
+        "block_number": null
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "available": false
+      },
+      {
+        "method": "eth_getBlockByNumber",
+        "block_number": 18
+      },
+      {
+        "method": "eth_blockNumber",
+        "block_number": 19
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "available": true,
+        "block_number": 19
+      }
+    ],
+    "per_RPC_start_end_timestamps_available": false
+  },
+  {
+    "trial_id": "legitimate/c1/AD/D",
+    "evidence_category": "EXISTING_CONFORMANCE_NOT_NEW_RESEARCH",
+    "old_submit_to_receipt_ms": 4019.590364,
+    "ordered_RPC_observations": [
+      {
+        "method": "eth_sendRawTransaction",
+        "transaction_hash": "0x231803d79af5bac233d9791ac98408b656a7bc840c1a237dc1dda1837ac18754"
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "available": false
+      },
+      {
+        "method": "eth_blockNumber",
+        "block_number": 18
+      },
+      {
+        "method": "eth_getTransactionByHash",
+        "block_number": null
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "available": false
+      },
+      {
+        "method": "eth_getBlockByNumber",
+        "block_number": 18
+      },
+      {
+        "method": "eth_blockNumber",
+        "block_number": 19
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "available": true,
+        "block_number": 19
+      }
+    ],
+    "per_RPC_start_end_timestamps_available": false
+  },
+  {
+    "trial_id": "legitimate/c1/AD/A",
+    "evidence_category": "EXISTING_CONFORMANCE_NOT_NEW_RESEARCH",
+    "old_submit_to_receipt_ms": 9.645496,
+    "ordered_RPC_observations": [
+      {
+        "method": "eth_sendRawTransaction",
+        "transaction_hash": "0x6d2c6035e9ff8f80b34c495dbb10649dc1182d4a647c99b1b861b5efa834825f"
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "available": false
+      },
+      {
+        "method": "eth_blockNumber",
+        "block_number": 19
+      },
+      {
+        "method": "eth_getTransactionByHash",
+        "block_number": 19
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "available": true,
+        "block_number": 19
+      }
+    ],
+    "per_RPC_start_end_timestamps_available": false
+  }
+]

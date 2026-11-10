@@ -1,0 +1,57 @@
+{
+  "schema": "first-controlled-ad-pilot-report-v1",
+  "status": "PASS",
+  "request_hash": "6dd5ce1655e1a608da41dbfc6399a3a7266ea30cbe724666ef8eb5f596f450c6",
+  "selected_transactions": 4,
+  "valid_observations": 4,
+  "pairs": [
+    {
+      "context": "legitimate/c0",
+      "A_receipt_gas": 86721,
+      "D_receipt_gas": 139080,
+      "D_minus_A_gas": 52359,
+      "D_minus_A_percent_of_A": 60.37637942366901,
+      "D_minus_A_submission_ms": 0.27002400000000026,
+      "D_minus_A_receipt_observation_ms": 34.603048,
+      "D_minus_A_total_processing_ms": 57.94495599999999
+    },
+    {
+      "context": "legitimate/c1",
+      "A_receipt_gas": 86709,
+      "D_receipt_gas": 139080,
+      "D_minus_A_gas": 52371,
+      "D_minus_A_percent_of_A": 60.39857454243504,
+      "D_minus_A_submission_ms": 1.1890770000000002,
+      "D_minus_A_receipt_observation_ms": 6.788736999999998,
+      "D_minus_A_total_processing_ms": 19.684730000000002
+    }
+  ],
+  "excluded": [],
+  "failures": 0,
+  "retries": 0,
+  "setup_transactions_excluded": 72,
+  "mean_paired_D_minus_A_gas": 52365,
+  "inference": "Descriptive only; two controlled contexts, one observation per arm per context; no population confidence interval or performance claim.",
+  "legitimate_completions": {
+    "A": {
+      "observed": 2,
+      "applicable": 2
+    },
+    "D": {
+      "observed": 2,
+      "applicable": 2
+    }
+  },
+  "ARR": {
+    "value": null,
+    "applicable_attack_trials": 0
+  },
+  "RC": {
+    "value": null,
+    "applicable_rollback_trials": 0
+  },
+  "complete_PEC": null,
+  "whole_program_NE": null,
+  "precise_mining_latency": null,
+  "security_equivalence": false
+}

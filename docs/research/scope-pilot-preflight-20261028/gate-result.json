@@ -1,0 +1,19 @@
+{
+  "status": "BLOCKED_BEFORE_RESEARCH_EXECUTION",
+  "request_hash": "f7e4e5c927829fbed8952ddcaa5c7ab84acdffcd180230f9b53b97cbcb2bb0a0",
+  "branch": "research/scope",
+  "new_research_transactions": 0,
+  "new_setup_transactions": 0,
+  "new_anvil_chains": 0,
+  "pilot_approval_receipt_created": false,
+  "unchanged_freeze_environment_fees_code_and_inputs": true,
+  "existing_conformance_and_isolated_resets_still_validate": true,
+  "latency_gate_pass": false,
+  "blockers": [
+    "Frozen timing_exclusions includes file writes, but synchronous RPC journal appends occur within the timed await path.",
+    "No per-RPC/phase clocks or independent mining-availability observations exist to disambiguate client polling delay from underlying execution/availability delay."
+  ],
+  "replay_interpretation": "Pinned client polling can produce the same 4000-ms observation for synthetic mining visibility at 20 ms or 3990 ms. It proves ambiguity, not either real mining duration.",
+  "complete_PEC": null,
+  "whole_program_NE": null
+}

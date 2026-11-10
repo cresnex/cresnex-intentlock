@@ -1,0 +1,141 @@
+--- contracts/research/scope-v1/CresnexIntentLockAccountScopeV1.sol
++++ contracts/research/scope-v1_1/CresnexIntentLockAccountScopeV11.sol
+@@ -11,10 +11,10 @@
+ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+ import {IntentTypesV2} from "../../src/IntentTypesV2.sol";
+ import {ICresnexIntentLockV2} from "../../src/interfaces/ICresnexIntentLockV2.sol";
+-import {ScopeV1PolicyValidator} from "./ScopeV1PolicyValidator.sol";
+-
+-/// @notice Isolated SCOPE V1 research candidate. Local development only; not production-audited.
+-contract CresnexIntentLockAccountScopeV1 is ICresnexIntentLockV2, EIP712, Ownable2Step, Pausable, ReentrancyGuard {
++import {ScopeV11PolicyValidator} from "./ScopeV11PolicyValidator.sol";
++
++/// @notice Isolated SCOPE V1.1 research candidate. Local development only; not production-audited.
++contract CresnexIntentLockAccountScopeV11 is ICresnexIntentLockV2, EIP712, Ownable2Step, Pausable, ReentrancyGuard {
+     using SafeERC20 for IERC20;
+ 
+     uint16 public constant MANIFEST_VERSION = 2;
+@@ -71,7 +71,7 @@
+     mapping(bytes32 => uint32) public subscriptionPaymentCount;
+     mapping(bytes32 => bool) public usedSubscriptionPeriods;
+     uint256 public quarantineThreshold = 3;
+-    ScopeV1PolicyValidator public immutable phase4Validator;
++    ScopeV11PolicyValidator public immutable phase4Validator;
+ 
+     event AgentRegistered(address indexed agent);
+     event AgentRemoved(address indexed agent);
+@@ -88,7 +88,7 @@
+     event UnsupportedTokenRecovered(address indexed token, address indexed recipient, uint256 amount);
+ 
+     constructor(address initialOwner) EIP712("Cresnex IntentLock", "2") Ownable(initialOwner) {
+-        phase4Validator = new ScopeV1PolicyValidator();
++        phase4Validator = new ScopeV11PolicyValidator();
+     }
+ 
+     receive() external payable {}
+@@ -351,7 +351,7 @@
+         if (ECDSA.recover(digest, signature) != owner()) revert InvalidOwnerSignature();
+     }
+ 
+-    /* Module-specific shape and call validation moved to the immutable ScopeV1PolicyValidator.
++    /* Module-specific shape and call validation moved to the immutable ScopeV11PolicyValidator.
+     function _validatePolicyShape(IntentTypesV2.Policy calldata policy) private view {
+         uint256 expectedModuleDataLength;
+         if (policy.module == IntentTypesV2.PolicyModule.Transfer) expectedModuleDataLength = 192;
+@@ -665,7 +665,7 @@
+         }
+     }
+ 
+-    /* Pure module call checks moved to the immutable ScopeV1PolicyValidator.
++    /* Pure module call checks moved to the immutable ScopeV11PolicyValidator.
+     function _validateTokenPaymentCall(
+         IntentTypesV2.ExecutionCall[] calldata calls,
+         address asset,
+@@ -840,7 +840,7 @@
+         }
+     }
+ 
+-    /* Yield-specific outcome validation moved to the immutable ScopeV1PolicyValidator.
++    /* Yield-specific outcome validation moved to the immutable ScopeV11PolicyValidator.
+     function _validateYieldOutcome(IntentTypesV2.Policy calldata policy, uint256 totalSpent) private view {
+         (address asset, address oracle,, uint256 maxMovement, uint256 minPortfolioValue) =
+             abi.decode(policy.moduleData, (address, address, bytes32, uint256, uint256));
+@@ -892,7 +892,7 @@
+         (, amount) = abi.decode(data[4:], (address, uint256));
+     }
+ 
+-    /* Module-specific constraint lookup helpers moved to the immutable ScopeV1PolicyValidator.
++    /* Module-specific constraint lookup helpers moved to the immutable ScopeV11PolicyValidator.
+     function _hasAssetConstraint(
+         IntentTypesV2.Policy calldata policy,
+         address token,
+--- contracts/research/scope-v1/ScopeV1PolicyValidator.sol
++++ contracts/research/scope-v1_1/ScopeV11PolicyValidator.sol
+@@ -11,8 +11,8 @@
+     function price(address vault) external view returns (uint256);
+ }
+ 
+-/// @notice Isolated SCOPE V1 candidate: fuse pure Swap shape membership scans. Local research only.
+-contract ScopeV1PolicyValidator {
++/// @notice Isolated SCOPE V1.1 candidate: fuse pure Swap shape membership scans. Local research only.
++contract ScopeV11PolicyValidator {
+     bytes4 private constant TRANSFER_SELECTOR = IERC20.transfer.selector;
+     bytes4 private constant APPROVE_SELECTOR = IERC20.approve.selector;
+     bytes4 private constant DEPOSIT_SELECTOR = bytes4(keccak256("deposit(uint256,address)"));
+@@ -755,27 +755,40 @@
+             || selector == SET_TREASURY_LIMIT_SELECTOR;
+     }
+ 
+-    /// @dev One invocation, one immutable calldata Policy, one shape phase. No cache survives this call.
+-    /// For uint256 fields, maxSpend <= type(uint256).max and minReceive >= 0 are tautologies.
+-    /// Thus the original Swap searches are exactly input membership AND output/recipient membership.
++    /// @dev Same two pure membership predicates as V1, lowered to a bounded calldata scan.
++    /// validateShape has already read/checked every token and recipient. No external call intervenes.
++    /// AssetConstraint is five ABI words: token at +0, recipient at +64, stride 160.
+     function _hasSwapShapeAssets(IntentTypesV2.Policy calldata policy, address input, address output, address recipient)
+         private
+         pure
+-        returns (bool)
+-    {
+-        // Retain the original short-array path. All other modules also use their original checks.
+-        if (policy.assets.length < 4) {
++        returns (bool found)
++    {
++        // The account bounds this array at eight. Preserve the public validator's larger-array behavior.
++        if (policy.assets.length > 8) {
+             return _hasToken(policy, input) && _hasAsset(policy, output, type(uint256).max, recipient, 0);
+         }
+-        bool inputFound;
+-        bool outputFound;
+-        for (uint256 i; i < policy.assets.length; ++i) {
+-            IntentTypesV2.AssetConstraint calldata item = policy.assets[i];
+-            if (!inputFound && item.token == input) inputFound = true;
+-            if (!outputFound && item.token == output && item.recipient == recipient) outputFound = true;
+-            if (inputFound && outputFound) return true;
+-        }
+-        return false;
++        IntentTypesV2.AssetConstraint[] calldata assets = policy.assets;
++        assembly ("memory-safe") {
++            let mask := 0xffffffffffffffffffffffffffffffffffffffff
++            input := and(input, mask)
++            output := and(output, mask)
++            recipient := and(recipient, mask)
++            let end := add(assets.offset, mul(assets.length, 0xa0))
++            let witnesses := 0
++            for { let cursor := assets.offset } lt(cursor, end) { cursor := add(cursor, 0xa0) } {
++                let token := and(calldataload(cursor), mask)
++                if eq(token, input) { witnesses := or(witnesses, 1) }
++                if eq(token, output) {
++                    if eq(and(calldataload(add(cursor, 0x40)), mask), recipient) {
++                        witnesses := or(witnesses, 2)
++                    }
++                }
++                if eq(witnesses, 3) {
++                    found := 1
++                    break
++                }
++            }
++        }
+     }
+ 
+     function _hasAsset(

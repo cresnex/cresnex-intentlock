@@ -1,0 +1,5 @@
+{
+  "status": "SUPERSEDED_OFFLINE_DRAFT",
+  "executions": 0,
+  "reason": "Successor adds direct getter and raw-slot readback of ordinary target failure hash to verify absence of a stored policy record; keeps original drafts, fixtures and source snapshots unchanged."
+}

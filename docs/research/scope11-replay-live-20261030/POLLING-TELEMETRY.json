@@ -1,0 +1,160 @@
+[
+  {
+    "id": "V1.1/replay/legitimate-first",
+    "polls": [
+      {
+        "start_ns": "12599756404544",
+        "end_ns": "12599757025659",
+        "available": false,
+        "error": null,
+        "elapsed_ns": "621115",
+        "rpc_budget_ms": 1000,
+        "transaction_hash": "0xc6e37571068a8fa6c76370c66b777053677d5e0adcb085386b48c3eb791c34ea",
+        "overall_deadline_ns": "12609756387533"
+      },
+      {
+        "start_ns": "12599782666582",
+        "end_ns": "12599792443353",
+        "available": true,
+        "error": null,
+        "elapsed_ns": "9776771",
+        "rpc_budget_ms": 1000,
+        "transaction_hash": "0xc6e37571068a8fa6c76370c66b777053677d5e0adcb085386b48c3eb791c34ea",
+        "overall_deadline_ns": "12609756387533"
+      }
+    ],
+    "waits": [
+      {
+        "start_ns": "12599757025659",
+        "entered_ns": "12599757186528",
+        "end_ns": "12599782654321",
+        "deadline_ns": "12599782025659",
+        "overall_deadline_ns": "12609756387533",
+        "requested_ms": 25,
+        "requested_duration_ns": "25000000",
+        "elapsed_ns": "25628662",
+        "wakeups": [
+          {
+            "start_ns": "12599757186528",
+            "end_ns": "12599782654321",
+            "requested_ms": 25,
+            "elapsed_ns": "25467793",
+            "error": null
+          }
+        ],
+        "status": "SATISFIED",
+        "error": null,
+        "transaction_hash": "0xc6e37571068a8fa6c76370c66b777053677d5e0adcb085386b48c3eb791c34ea"
+      }
+    ],
+    "next_query_gaps_ms": [
+      25.640923
+    ],
+    "wakeup_counts": [
+      1
+    ],
+    "requested_ms": 25,
+    "deadlines_passed": true,
+    "rpc_errors": 0
+  },
+  {
+    "id": "V1.1/replay/same-intent-next-eoa-nonce",
+    "polls": [
+      {
+        "start_ns": "12600846072514",
+        "end_ns": "12600846766331",
+        "available": true,
+        "error": null,
+        "elapsed_ns": "693817",
+        "rpc_budget_ms": 1000,
+        "transaction_hash": "0x4fc5db19e1e658f71820098b54decea5632df0f2448315035c8621dab7d82931",
+        "overall_deadline_ns": "12610846041224"
+      }
+    ],
+    "waits": [],
+    "next_query_gaps_ms": [],
+    "wakeup_counts": [],
+    "requested_ms": 25,
+    "deadlines_passed": true,
+    "rpc_errors": 0
+  },
+  {
+    "id": "V2/replay/legitimate-first",
+    "polls": [
+      {
+        "start_ns": "12602767051317",
+        "end_ns": "12602767511719",
+        "available": false,
+        "error": null,
+        "elapsed_ns": "460402",
+        "rpc_budget_ms": 1000,
+        "transaction_hash": "0xc6e37571068a8fa6c76370c66b777053677d5e0adcb085386b48c3eb791c34ea",
+        "overall_deadline_ns": "12612767036947"
+      },
+      {
+        "start_ns": "12602792875751",
+        "end_ns": "12602804700264",
+        "available": true,
+        "error": null,
+        "elapsed_ns": "11824513",
+        "rpc_budget_ms": 1000,
+        "transaction_hash": "0xc6e37571068a8fa6c76370c66b777053677d5e0adcb085386b48c3eb791c34ea",
+        "overall_deadline_ns": "12612767036947"
+      }
+    ],
+    "waits": [
+      {
+        "start_ns": "12602767511719",
+        "entered_ns": "12602767531743",
+        "end_ns": "12602792862905",
+        "deadline_ns": "12602792511719",
+        "overall_deadline_ns": "12612767036947",
+        "requested_ms": 25,
+        "requested_duration_ns": "25000000",
+        "elapsed_ns": "25351186",
+        "wakeups": [
+          {
+            "start_ns": "12602767531743",
+            "end_ns": "12602792862905",
+            "requested_ms": 25,
+            "elapsed_ns": "25331162",
+            "error": null
+          }
+        ],
+        "status": "SATISFIED",
+        "error": null,
+        "transaction_hash": "0xc6e37571068a8fa6c76370c66b777053677d5e0adcb085386b48c3eb791c34ea"
+      }
+    ],
+    "next_query_gaps_ms": [
+      25.364032
+    ],
+    "wakeup_counts": [
+      1
+    ],
+    "requested_ms": 25,
+    "deadlines_passed": true,
+    "rpc_errors": 0
+  },
+  {
+    "id": "V2/replay/same-intent-next-eoa-nonce",
+    "polls": [
+      {
+        "start_ns": "12603642377014",
+        "end_ns": "12603643050827",
+        "available": true,
+        "error": null,
+        "elapsed_ns": "673813",
+        "rpc_budget_ms": 1000,
+        "transaction_hash": "0x4fc5db19e1e658f71820098b54decea5632df0f2448315035c8621dab7d82931",
+        "overall_deadline_ns": "12613642365927"
+      }
+    ],
+    "waits": [],
+    "next_query_gaps_ms": [],
+    "wakeup_counts": [],
+    "requested_ms": 25,
+    "deadlines_passed": true,
+    "rpc_errors": 0
+  }
+]

@@ -1,0 +1,188 @@
+TAP version 13
+# Subtest: immediate original receipt is confirmed without resubmission
+ok 1 - immediate original receipt is confirmed without resubmission
+  ---
+  duration_ms: 111.313489
+  type: 'test'
+  ...
+# Subtest: delayed original receipt is confirmed without resubmission
+ok 2 - delayed original receipt is confirmed without resubmission
+  ---
+  duration_ms: 67.159813
+  type: 'test'
+  ...
+# Subtest: multiple nulls original receipt is confirmed without resubmission
+ok 3 - multiple nulls original receipt is confirmed without resubmission
+  ---
+  duration_ms: 59.969758
+  type: 'test'
+  ...
+# Subtest: replays saved null-then-visible selected observation as setup visibility fixture
+ok 4 - replays saved null-then-visible selected observation as setup visibility fixture
+  ---
+  duration_ms: 55.926586
+  type: 'test'
+  ...
+# Subtest: RPC failure retains original submitted hash and prevents any second submission
+ok 5 - RPC failure retains original submitted hash and prevents any second submission
+  ---
+  duration_ms: 19.116045
+  type: 'test'
+  ...
+# Subtest: persistent null receipts exhaust original acknowledgement deadline, no resend
+ok 6 - persistent null receipts exhaust original acknowledgement deadline, no resend
+  ---
+  duration_ms: 57.419778
+  type: 'test'
+  ...
+# Subtest: hung receipt RPC times out and retains incomplete telemetry
+ok 7 - hung receipt RPC times out and retains incomplete telemetry
+  ---
+  duration_ms: 1017.498685
+  type: 'test'
+  ...
+# Subtest: confirmed failed deployment is distinct from pending or timeout
+ok 8 - confirmed failed deployment is distinct from pending or timeout
+  ---
+  duration_ms: 38.075049
+  type: 'test'
+  ...
+# Subtest: reject runtime mismatched setup evidence
+ok 9 - reject runtime mismatched setup evidence
+  ---
+  duration_ms: 35.911685
+  type: 'test'
+  ...
+# Subtest: reject validator mismatched setup evidence
+ok 10 - reject validator mismatched setup evidence
+  ---
+  duration_ms: 45.528666
+  type: 'test'
+  ...
+# Subtest: reject receiptHash mismatched setup evidence
+ok 11 - reject receiptHash mismatched setup evidence
+  ---
+  duration_ms: 16.257619
+  type: 'test'
+  ...
+# Subtest: reject blockHash mismatched setup evidence
+ok 12 - reject blockHash mismatched setup evidence
+  ---
+  duration_ms: 18.322562
+  type: 'test'
+  ...
+# Subtest: reject blockNumber mismatched setup evidence
+ok 13 - reject blockNumber mismatched setup evidence
+  ---
+  duration_ms: 18.790121
+  type: 'test'
+  ...
+# Subtest: reject receiptBlock mismatched setup evidence
+ok 14 - reject receiptBlock mismatched setup evidence
+  ---
+  duration_ms: 23.670253
+  type: 'test'
+  ...
+# Subtest: reject address mismatched setup evidence
+ok 15 - reject address mismatched setup evidence
+  ---
+  duration_ms: 32.440638
+  type: 'test'
+  ...
+# Subtest: reject nonce mismatched setup evidence
+ok 16 - reject nonce mismatched setup evidence
+  ---
+  duration_ms: 32.144802
+  type: 'test'
+  ...
+# Subtest: reject fees mismatched setup evidence
+ok 17 - reject fees mismatched setup evidence
+  ---
+  duration_ms: 31.262285
+  type: 'test'
+  ...
+# Subtest: reject chain mismatched setup evidence
+ok 18 - reject chain mismatched setup evidence
+  ---
+  duration_ms: 17.138329
+  type: 'test'
+  ...
+# Subtest: subsequent mint and agent invariants verify saved setup receipts
+ok 19 - subsequent mint and agent invariants verify saved setup receipts
+  ---
+  duration_ms: 4.67063
+  type: 'test'
+  ...
+# Subtest: incorrect authorization and mint state fail confirmation
+ok 20 - incorrect authorization and mint state fail confirmation
+  ---
+  duration_ms: 42.689748
+  type: 'test'
+  ...
+# Subtest: missing receipts, validation proof or timestamps cannot be promoted to confirmed
+ok 21 - missing receipts, validation proof or timestamps cannot be promoted to confirmed
+  ---
+  duration_ms: 77.916126
+  type: 'test'
+  ...
+# Subtest: persistence failure retains full evidence and prevents resubmission
+ok 22 - persistence failure retains full evidence and prevents resubmission
+  ---
+  duration_ms: 58.343467
+  type: 'test'
+  ...
+# Subtest: wrong acknowledgement or uncertain broadcast never triggers another send
+ok 23 - wrong acknowledgement or uncertain broadcast never triggers another send
+  ---
+  duration_ms: 40.402829
+  type: 'test'
+  ...
+# Subtest: nonmonotonic clocks fail closed and preserve hash
+ok 24 - nonmonotonic clocks fail closed and preserve hash
+  ---
+  duration_ms: 12.304161
+  type: 'test'
+  ...
+# Subtest: successor execution is independently disabled before any lifecycle call
+ok 25 - successor execution is independently disabled before any lifecycle call
+  ---
+  duration_ms: 1.234503
+  type: 'test'
+  ...
+# Subtest: selected measurement block, setup signed fields and legacy frozen sources are byte-identical
+ok 26 - selected measurement block, setup signed fields and legacy frozen sources are byte-identical
+  ---
+  duration_ms: 0.869819
+  type: 'test'
+  ...
+# Subtest: no-progress wakeups, late validation and absent verification fail closed
+ok 27 - no-progress wakeups, late validation and absent verification fail closed
+  ---
+  duration_ms: 52.26003
+  type: 'test'
+  ...
+# Subtest: all seven deterministic setup steps pass receipt and deployment invariants offline
+ok 28 - all seven deterministic setup steps pass receipt and deployment invariants offline
+  ---
+  duration_ms: 115.339719
+  type: 'test'
+  ...
+# Subtest: noncanonical blocks or missing transaction inclusion fail closed
+ok 29 - noncanonical blocks or missing transaction inclusion fail closed
+  ---
+  duration_ms: 54.125734
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2175.882887
+(node:20616) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[LOCAL_PATH] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [LOCAL_PATH]
+(Use `node --trace-warnings ...` to show where the warning was created)

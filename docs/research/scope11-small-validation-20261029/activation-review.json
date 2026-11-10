@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "changes": "validation-only plan/grant sequencing, pre-timing durable enrollment, unique pair IDs, new output/freeze paths and offline host provenance; no contract or selected measurement logic changes",
+  "selected_measurement_byte_identical": true,
+  "setup_and_state_functions_byte_identical": true,
+  "selected_budget": 12,
+  "setup_budget": 84,
+  "main_credit": 0,
+  "patch_sha256": "6ce1be708483bbcdad3a0c07552b61e47453588be30c9902c5b8813fb5cb74d5"
+}

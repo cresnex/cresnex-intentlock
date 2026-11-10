@@ -1,0 +1,247 @@
+{
+  "origin": "LOCAL_ANVIL_INTEGRATION_DIAGNOSTIC_NOT_RESEARCH",
+  "status": "STARTED_FIXED_CORRECTNESS_SUITE",
+  "caseDefinitions": [
+    {
+      "id": "authorized",
+      "fixture_id": "6320345965d184bde987dde51deea3c08c7adf3680fc025c544056908eed8686",
+      "nonce": "901001",
+      "timestamp": 1700001000,
+      "module": "Transfer",
+      "module_maximum": "20000000",
+      "initial_token_balance": "1000000000000",
+      "assets": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "maxSpend": "20000000",
+          "minReceive": "0",
+          "minFinalBalance": "0"
+        }
+      ],
+      "calls": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "amount": "10000000",
+          "value": "0",
+          "operation": 0
+        }
+      ],
+      "semantics_hash": "02d6c798bb3ac376c1dd8f2c9cd55c3452cfb656b1f87746b10416dea8a1da12"
+    },
+    {
+      "id": "bad-signature",
+      "fixture_id": "6320345965d184bde987dde51deea3c08c7adf3680fc025c544056908eed8686",
+      "nonce": "901002",
+      "timestamp": 1700001000,
+      "module": "Transfer",
+      "module_maximum": "20000000",
+      "initial_token_balance": "1000000000000",
+      "assets": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "maxSpend": "20000000",
+          "minReceive": "0",
+          "minFinalBalance": "0"
+        }
+      ],
+      "calls": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "amount": "10000000",
+          "value": "0",
+          "operation": 0
+        }
+      ],
+      "semantics_hash": "8bf49314b5803e59ece9ef503e92b2284a254387dc970e7c8bb46b29d403cec9"
+    },
+    {
+      "id": "postcondition-1",
+      "fixture_id": "6320345965d184bde987dde51deea3c08c7adf3680fc025c544056908eed8686",
+      "nonce": "901003",
+      "timestamp": 1700001000,
+      "module": "Transfer",
+      "module_maximum": "20000000",
+      "initial_token_balance": "1000000000000",
+      "assets": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "maxSpend": "20000000",
+          "minReceive": "20000000",
+          "minFinalBalance": "0"
+        }
+      ],
+      "calls": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "amount": "10000000",
+          "value": "0",
+          "operation": 0
+        }
+      ],
+      "semantics_hash": "54b316bec716e83351bd93577ab71a2c44c62ad6f7f7bfb112713a69512360d9"
+    },
+    {
+      "id": "postcondition-2",
+      "fixture_id": "6320345965d184bde987dde51deea3c08c7adf3680fc025c544056908eed8686",
+      "nonce": "901004",
+      "timestamp": 1700001000,
+      "module": "Transfer",
+      "module_maximum": "20000000",
+      "initial_token_balance": "1000000000000",
+      "assets": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "maxSpend": "20000000",
+          "minReceive": "20000000",
+          "minFinalBalance": "0"
+        }
+      ],
+      "calls": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "amount": "10000000",
+          "value": "0",
+          "operation": 0
+        }
+      ],
+      "semantics_hash": "8c843200d17521c9a55ea6ebb644101c5bed89143c97f51e366cdd4f95402889"
+    },
+    {
+      "id": "postcondition-3",
+      "fixture_id": "6320345965d184bde987dde51deea3c08c7adf3680fc025c544056908eed8686",
+      "nonce": "901005",
+      "timestamp": 1700001000,
+      "module": "Transfer",
+      "module_maximum": "20000000",
+      "initial_token_balance": "1000000000000",
+      "assets": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "maxSpend": "20000000",
+          "minReceive": "20000000",
+          "minFinalBalance": "0"
+        }
+      ],
+      "calls": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "amount": "10000000",
+          "value": "0",
+          "operation": 0
+        }
+      ],
+      "semantics_hash": "c37c8dbb4a21552a9bdc0c50ce4208ce91befb12945856fe523f2c3d73277cdf"
+    },
+    {
+      "id": "quarantined",
+      "fixture_id": "6320345965d184bde987dde51deea3c08c7adf3680fc025c544056908eed8686",
+      "nonce": "901006",
+      "timestamp": 1700001000,
+      "module": "Transfer",
+      "module_maximum": "20000000",
+      "initial_token_balance": "1000000000000",
+      "assets": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "maxSpend": "20000000",
+          "minReceive": "0",
+          "minFinalBalance": "0"
+        }
+      ],
+      "calls": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "amount": "10000000",
+          "value": "0",
+          "operation": 0
+        }
+      ],
+      "semantics_hash": "a908de472fc44bd0ce3da9ae3eb1911121d108c4143c77c805ae36e0c7a3a091"
+    },
+    {
+      "id": "replay",
+      "fixture_id": "6320345965d184bde987dde51deea3c08c7adf3680fc025c544056908eed8686",
+      "nonce": "901007",
+      "timestamp": 1700001000,
+      "module": "Transfer",
+      "module_maximum": "20000000",
+      "initial_token_balance": "1000000000000",
+      "assets": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "maxSpend": "20000000",
+          "minReceive": "0",
+          "minFinalBalance": "0"
+        }
+      ],
+      "calls": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "amount": "10000000",
+          "value": "0",
+          "operation": 0
+        }
+      ],
+      "semantics_hash": "87d527df6411ff74e44784feb43a9ea31c9e8102e65c515152582a206f860a5b"
+    },
+    {
+      "id": "ordinary-target-failure",
+      "fixture_id": "6320345965d184bde987dde51deea3c08c7adf3680fc025c544056908eed8686",
+      "nonce": "901008",
+      "timestamp": 1700001000,
+      "module": "Transfer",
+      "module_maximum": "2000000000000",
+      "initial_token_balance": "1000000000000",
+      "assets": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "maxSpend": "2000000000000",
+          "minReceive": "0",
+          "minFinalBalance": "0"
+        }
+      ],
+      "calls": [
+        {
+          "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "recipient": "0x000000000000000000000000000000000000abcd",
+          "amount": "1000000000001",
+          "value": "0",
+          "operation": 0
+        }
+      ],
+      "semantics_hash": "80bc9b17afe189aaf2f05e0273a06d1b4e63f3bbc5b83dd1552edc2f0f477908"
+    }
+  ],
+  "sourceCommit": "60fcd0a715fe4dd05bcf0771d69b5e99c775857f",
+  "tools": {
+    "forge": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist",
+    "anvil": "anvil Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist",
+    "node": "v22.22.2",
+    "npm": "10.9.7"
+  },
+  "sources": {
+    "scope-phase3-v2-anvil-integration.mjs": "4f9a1abd5f8439a339cf45ae710abfd1501efd2d04827701f66f38828779367d",
+    "scope-phase3-owned-anvil.mjs": "a3b7b4c3caa66857d8511c1b75381393ba6096e342a020e3f95d7ff34e7b1694",
+    "scope-phase3-v2-adapter.mjs": "d73581972344922c0e6460214a7e2ab9eb370eb8d9d5696b3ac431c566f2a1d8",
+    "scope-phase3-v2-driver.mjs": "d89c28b4b25aa05f7e6aa9daad0b7afec997442bd9ef0e85f11c2b79c0ef3009",
+    "scope-phase3-integration-capability.mjs": "ade1f9c2f0c149ddabe8bc6dfcc945cc25e13d2fac96f19fc72873821ec94338"
+  },
+  "PEC_complete": null,
+  "NE_whole_program_predicates": null,
+  "researchCollectionEnabled": false
+}

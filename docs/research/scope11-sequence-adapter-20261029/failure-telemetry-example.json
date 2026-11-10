@@ -1,0 +1,10 @@
+{
+  "origin": "SYNTHETIC_SECURITY_SEQUENCE_NOT_MEASURED",
+  "status": "SUBMITTED_BUT_INCOMPLETELY_OBSERVED",
+  "error": "controlled offline receipt-RPC failure",
+  "transaction_hash": "0xa3a09b3a1c68aff68a94496986f0226fca8300803fc8e2533230ef541252ccc6",
+  "partial": {
+    "receipt": null,
+    "original_signed_input_retained": true
+  }
+}

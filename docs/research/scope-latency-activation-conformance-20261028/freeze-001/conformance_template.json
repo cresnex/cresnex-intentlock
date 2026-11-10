@@ -1,0 +1,19 @@
+{
+  "approval_id": null,
+  "approved": false,
+  "approved_by": null,
+  "note": "Operational attestation only; create an approved receipt only after separate explicit human approval.",
+  "pair_ids": [
+    "legitimate/c0/AD",
+    "legitimate/c1/AD"
+  ],
+  "purpose": "selected-input-conformance",
+  "request_hash": "7b394404c277057cb579081516f415b9a9575978b6aa1cb98cb1842b4bce672b",
+  "schema": "human-approval-attestation-v1",
+  "trial_ids": [
+    "legitimate/c0/AD/A",
+    "legitimate/c0/AD/D",
+    "legitimate/c1/AD/D",
+    "legitimate/c1/AD/A"
+  ]
+}

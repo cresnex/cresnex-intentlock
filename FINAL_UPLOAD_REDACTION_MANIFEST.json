@@ -1,0 +1,45 @@
+{
+  "derivative": "private-snapshot-upload-20261110",
+  "parent": "private-snapshot-final-20261110",
+  "changes": [
+    {
+      "path": "README.md",
+      "category": "candidate report link updated",
+      "scope": "documentation only"
+    },
+    {
+      "path": "algorithm-security-review.md",
+      "category": "sanitized placeholder link rendered as plain text",
+      "scope": "documentation only"
+    },
+    {
+      "path": "confirmed-findings.md",
+      "category": "sanitized placeholder link rendered as plain text",
+      "scope": "documentation only"
+    },
+    {
+      "path": "formal-verification-status.md",
+      "category": "sanitized placeholder link rendered as plain text",
+      "scope": "documentation only"
+    },
+    {
+      "path": "contracts/certora/analysis/upstream-INSTALL.md",
+      "category": "relative link corrected to repository-root AGENTS.md",
+      "scope": "documentation only"
+    },
+    {
+      "path": "phase1-presentation-results.md",
+      "category": "excluded runner reference replaced with current README validation instructions",
+      "scope": "documentation only"
+    }
+  ],
+  "preserved_unmodified": [
+    "contracts/lib/openzeppelin-contracts/audits/README.md",
+    "docs/research/phase1-corrected-v1-evidence/**",
+    "audit-evidence/**",
+    "all production Solidity, SDK, frontend, and test files",
+    "frozen benchmark data"
+  ],
+  "vendor_pdf": "excluded and absent",
+  "file_semantics": "No code, import, test, or configuration semantics were changed."
+}

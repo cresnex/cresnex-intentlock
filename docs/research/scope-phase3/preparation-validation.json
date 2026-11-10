@@ -1,0 +1,28 @@
+{
+  "status": "PREPARATION_CHECKS_PASS_NOT_EXPERIMENTAL_RESULTS",
+  "branch": "research/scope",
+  "cells": 18,
+  "primary_cell": "transfer-high-k8",
+  "planned_performance_transactions": 23760,
+  "overlap_set_constructions_checked": [
+    0,
+    0.5,
+    1
+  ],
+  "corpus_definition_counts_verified": true,
+  "original_and_current_source_hashes_preserved": true,
+  "raw_smoke_preserved": true,
+  "benchmarks_executed": 0,
+  "enforcement_changed": false,
+  "dependencies_upgraded": false,
+  "pushed": false,
+  "merged": false,
+  "not_checked_or_certified": [
+    "future workload generator execution",
+    "future SCOPE implementation",
+    "complete PEC certification",
+    "whole-program NE certification",
+    "statistical power",
+    "any measured improvement"
+  ]
+}

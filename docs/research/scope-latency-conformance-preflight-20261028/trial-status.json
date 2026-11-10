@@ -1,0 +1,63 @@
+{
+  "purpose": "FAILED_ACTIVATION_PREFLIGHT_NOT_RESEARCH",
+  "status": "BLOCKED_BEFORE_ANVIL",
+  "planned_selected_actions": 4,
+  "actual_selected_actions": 0,
+  "observed_valid_trials": 0,
+  "not_executed_trials": [
+    {
+      "trial_id": "legitimate/c0/AD/A",
+      "status": "NOT_EXECUTED_DIAGNOSTIC_GATE_FAILURE",
+      "reason": "Frozen candidate contains unconditional live rejection despite valid conformance approval.",
+      "previous_diagnostic_receipt_gas": "86721",
+      "new_receipt_gas": null,
+      "gas_difference": null,
+      "submission_ms": null,
+      "receipt_observation_ms": null,
+      "total_processing_ms": null,
+      "new_economic_state_validation": null,
+      "new_reset_validation": null
+    },
+    {
+      "trial_id": "legitimate/c0/AD/D",
+      "status": "NOT_EXECUTED_DIAGNOSTIC_GATE_FAILURE",
+      "reason": "Frozen candidate contains unconditional live rejection despite valid conformance approval.",
+      "previous_diagnostic_receipt_gas": "139080",
+      "new_receipt_gas": null,
+      "gas_difference": null,
+      "submission_ms": null,
+      "receipt_observation_ms": null,
+      "total_processing_ms": null,
+      "new_economic_state_validation": null,
+      "new_reset_validation": null
+    },
+    {
+      "trial_id": "legitimate/c1/AD/D",
+      "status": "NOT_EXECUTED_DIAGNOSTIC_GATE_FAILURE",
+      "reason": "Frozen candidate contains unconditional live rejection despite valid conformance approval.",
+      "previous_diagnostic_receipt_gas": "139080",
+      "new_receipt_gas": null,
+      "gas_difference": null,
+      "submission_ms": null,
+      "receipt_observation_ms": null,
+      "total_processing_ms": null,
+      "new_economic_state_validation": null,
+      "new_reset_validation": null
+    },
+    {
+      "trial_id": "legitimate/c1/AD/A",
+      "status": "NOT_EXECUTED_DIAGNOSTIC_GATE_FAILURE",
+      "reason": "Frozen candidate contains unconditional live rejection despite valid conformance approval.",
+      "previous_diagnostic_receipt_gas": "86709",
+      "new_receipt_gas": null,
+      "gas_difference": null,
+      "submission_ms": null,
+      "receipt_observation_ms": null,
+      "total_processing_ms": null,
+      "new_economic_state_validation": null,
+      "new_reset_validation": null
+    }
+  ],
+  "complete_PEC": null,
+  "whole_program_NE": null
+}

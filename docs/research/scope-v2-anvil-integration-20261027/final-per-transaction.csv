@@ -1,0 +1,10 @@
+case,kind,receipt_status,gas_diagnostic,local_fee_wei,strikes_after,quarantined_after,complete_PEC,whole_program_NE
+authorized,LEGITIMATE_SUCCESS,success,138312,152184570502320,0,False,N/A,N/A
+bad-signature,AUTHENTICATION_FAILURE,reverted,67608,73549210323816,0,False,N/A,N/A
+postcondition-1,POLICY_VIOLATION,success,257451,277259839123572,1,False,N/A,N/A
+postcondition-2,POLICY_VIOLATION,success,257463,274839042701925,2,False,N/A,N/A
+postcondition-3,POLICY_VIOLATION,success,259058,274393739058278,3,True,N/A,N/A
+quarantined,QUARANTINE_REJECTION,reverted,41649,43811671305072,3,True,N/A,N/A
+replay,LEGITIMATE_SUCCESS,success,138312,144598748586120,0,False,N/A,N/A
+replay,NONCE_REPLAY_REJECTION,reverted,46458,48308148130716,0,False,N/A,N/A
+ordinary-target-failure,TARGET_FAILURE,success,110428,114277686605424,0,False,N/A,N/A

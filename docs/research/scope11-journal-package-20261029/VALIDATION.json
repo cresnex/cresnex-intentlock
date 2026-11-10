@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "accepted_source_seal_files_verified": 83,
+  "accepted_transactions_indexed": 6,
+  "distinct_hashes": 3,
+  "new_measurement_transactions": 0,
+  "new_chain_launches": 0,
+  "document_integrity_tests_passed": 9,
+  "prospective_design_only": true,
+  "planned_pairs": 90,
+  "planned_selected_transactions": 180,
+  "planned_setup_transactions": 1260,
+  "planned_distinct_contexts": 3,
+  "preexisting_files_verified": 2597,
+  "changed_preexisting_files": [],
+  "git_refs_unchanged": true,
+  "candidate_verifier": "PASS: 167 frozen files and 131 workspace bindings",
+  "contract_and_frontend_sources_changed": false,
+  "test_scope": "New offline document/index/schedule verifier and integrity tests; accepted contract/Node test results cited as historical evidence, not rerun or relabeled.",
+  "plot_data_only": "No rendered figures; matplotlib unavailable; no dependency installed."
+}

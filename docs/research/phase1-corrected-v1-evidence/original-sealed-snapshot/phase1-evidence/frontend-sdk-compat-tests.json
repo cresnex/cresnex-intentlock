@@ -1,0 +1,37 @@
+{
+  "runner": "Existing test assertions transpiled in isolation; no original source edited",
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "file": "intentV2.test",
+      "name": "v2 canonical hashing remains deterministic",
+      "status": "PASS"
+    },
+    {
+      "file": "intentV2.test",
+      "name": "v2 JSON round trip preserves bigint fields and validates hashes",
+      "status": "PASS"
+    },
+    {
+      "file": "intentV2.test",
+      "name": "v2 import rejects content changed after signing",
+      "status": "PASS"
+    },
+    {
+      "file": "v2SignedPackageState.test",
+      "name": "signed package is usable only while current and canonical",
+      "status": "PASS"
+    },
+    {
+      "file": "v2SignedPackageState.test",
+      "name": "signed snapshot is immutable package data, not mutable draft data",
+      "status": "PASS"
+    },
+    {
+      "file": "v2SignedPackageState.test",
+      "name": "recipient, calldata, amount, module, and imported hash mismatches invalidate use",
+      "status": "PASS"
+    }
+  ]
+}

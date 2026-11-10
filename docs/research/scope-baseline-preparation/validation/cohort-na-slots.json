@@ -1,0 +1,362 @@
+[
+  {
+    "arm": "A",
+    "context_id": "precondition/c0",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "precondition/c1",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "precondition/c2",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "precondition/c3",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "postcondition/c0",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "postcondition/c0",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "postcondition/c0",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "postcondition/c1",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "postcondition/c1",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "postcondition/c1",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "postcondition/c2",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "postcondition/c2",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "postcondition/c2",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "postcondition/c3",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "postcondition/c3",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "postcondition/c3",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "evidence/c0",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "evidence/c0",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "evidence/c0",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "evidence/c1",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "evidence/c1",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "evidence/c1",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "evidence/c2",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "evidence/c2",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "evidence/c2",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "evidence/c3",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "evidence/c3",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "evidence/c3",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "quarantine/c0",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "quarantine/c0",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "quarantine/c0",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "quarantine/c1",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "quarantine/c1",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "quarantine/c1",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "quarantine/c2",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "quarantine/c2",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "quarantine/c2",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "A",
+    "context_id": "quarantine/c3",
+    "fixture_hash": "1aeb9f644fb3122ae3d20d96d3073f9e832da0d9d2e19e769033097f33876bb8",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "B",
+    "context_id": "quarantine/c3",
+    "fixture_hash": "7b83f8b320c38e141d6e73714052c840c5f2fb56620be133d150e91a83c04618",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  },
+  {
+    "arm": "C",
+    "context_id": "quarantine/c3",
+    "fixture_hash": "3e4766b669bee592885522f8c3ff0183473870266a54c6a719249c306a72b354",
+    "observations": null,
+    "plan_hash": "1882e3045830388f5e76ca35b72ae95cd058c7913f6854a9127d12ecc272a3cd",
+    "reason": "baseline cannot represent this spend/postcondition/evidence/quarantine security requirement",
+    "status": "N/A"
+  }
+]

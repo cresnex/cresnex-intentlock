@@ -1,0 +1,7 @@
+pair_id,block,scenario,cohort,arm_order,V2_receipt_gas,V11_receipt_gas,gas_saving,gas_saving_pct,V2_total_ms,V11_total_ms,V11_minus_V2_total_ms,protected_state_equivalent
+validation-v1/repeat/block-01/scope11/reject-missing-input-k8,1,scope11/reject-missing-input-k8,STRUCTURAL_REJECTION,AB,80878,77806,3072,3.798313509236133435544894780,556.567118,671.14704,114.5799219999999,True
+validation-v1/repeat/block-01/scope11/swap-k2-early,1,scope11/swap-k2-early,LEGITIMATE_SWAP,AB,222366,221195,1171,0.5266092837933856794653858953,510.742349,546.697505,35.95515599999999,True
+validation-v1/repeat/block-01/scope11/swap-k8-late,1,scope11/swap-k8-late,LEGITIMATE_SWAP,BA,300276,292883,7393,2.462068230561217013680747046,502.5426,616.276847,113.73424699999998,True
+validation-v1/repeat/block-11/scope11/swap-k2-early,11,scope11/swap-k2-early,LEGITIMATE_SWAP,BA,222366,221195,1171,0.5266092837933856794653858953,462.199104,516.786437,54.587333,True
+validation-v1/repeat/block-11/scope11/swap-k8-late,11,scope11/swap-k8-late,LEGITIMATE_SWAP,AB,300276,292883,7393,2.462068230561217013680747046,526.041911,501.23456,-24.80735100000004,True
+validation-v1/repeat/block-11/scope11/reject-missing-input-k8,11,scope11/reject-missing-input-k8,STRUCTURAL_REJECTION,BA,80878,77806,3072,3.798313509236133435544894780,504.333652,458.661663,-45.671988999999996,True

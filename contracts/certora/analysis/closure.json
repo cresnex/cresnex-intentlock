@@ -1,0 +1,37 @@
+{
+  "status": "DRAFT; autosetup NOT RUN",
+  "variants": {
+    "V2": [
+      "src/CresnexIntentLockAccountV2.sol",
+      "CresnexIntentLockAccountV2",
+      "src/policies/Phase4PolicyValidator.sol",
+      "Phase4PolicyValidator"
+    ],
+    "SCOPE-v1": [
+      "research/scope-v1/CresnexIntentLockAccountScopeV1.sol",
+      "CresnexIntentLockAccountScopeV1",
+      "research/scope-v1/ScopeV1PolicyValidator.sol",
+      "ScopeV1PolicyValidator"
+    ],
+    "SCOPE-v1.1": [
+      "research/scope-v1_1/CresnexIntentLockAccountScopeV11.sol",
+      "CresnexIntentLockAccountScopeV11",
+      "research/scope-v1_1/ScopeV11PolicyValidator.sol",
+      "ScopeV11PolicyValidator"
+    ]
+  },
+  "scene": [
+    "main account",
+    "immutable policy validator",
+    "OpenZeppelin libraries inherited/inlined",
+    "FormalInputToken",
+    "FormalOutputToken",
+    "MockDexRouter"
+  ],
+  "external_boundaries": [
+    "Other tokens/targets/vaults/NFTs/oracles not modeled; no blanket verification claim",
+    "Preserve address(this).call execution and rollback",
+    "Keep actual ECDSA/ecrecover and EIP712 behavior; review crypto modeling and reachability",
+    "Reentrancy/unknown target resolution must be checked, not assumed safe"
+  ]
+}

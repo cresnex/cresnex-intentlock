@@ -1,0 +1,56 @@
+{
+  "schema": "scope-v1.1-evaluation-test-config-v1",
+  "branch": "research/scope",
+  "fuzz_seed": "0x7fcb5c43c45f4a18702ba9d58eac77cb95c02b4f011406c4143d7483c801f5f8",
+  "fuzz_runs": 256,
+  "invariant_runs": 128,
+  "invariant_depth": 32,
+  "threads": 1,
+  "memory_max": "4G",
+  "swap_max": 0,
+  "global_internal_decoding": false,
+  "optional_opcode_trace_enabled": false,
+  "expected_normal_passes": 520,
+  "expected_optional_skip": 1,
+  "research_execution_authorized": false,
+  "anvil_execution_authorized": false,
+  "compiler_profile": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "metadata": {
+      "useLiteralContent": false,
+      "bytecodeHash": "ipfs",
+      "appendCBOR": true
+    },
+    "outputSelection": {
+      "*": {
+        "*": [
+          "abi",
+          "evm.bytecode.object",
+          "evm.bytecode.sourceMap",
+          "evm.bytecode.linkReferences",
+          "evm.deployedBytecode.object",
+          "evm.deployedBytecode.sourceMap",
+          "evm.deployedBytecode.linkReferences",
+          "evm.deployedBytecode.immutableReferences",
+          "evm.methodIdentifiers",
+          "metadata"
+        ]
+      }
+    },
+    "evmVersion": "cancun",
+    "viaIR": true,
+    "libraries": {},
+    "remappings": [
+      "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+      "erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "forge-std/=lib/forge-std/src/",
+      "halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+      "openzeppelin-contracts/=lib/openzeppelin-contracts/"
+    ]
+  },
+  "seed_note": "This literal seed is the exact running confirmation command. The initial generated draft seed was not used; draft is preserved. No seed was selected based on a test result. Earlier accepted random-seed runs remain separate and cannot be exactly replayed from recorded metadata.",
+  "unused_initial_seed": "0xf3dd452c0e2429aadaaf02397c4c4da548329b91f3e935f2d2c6d71d4cb087a8"
+}

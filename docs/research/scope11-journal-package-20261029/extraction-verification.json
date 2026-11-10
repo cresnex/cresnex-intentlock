@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "source_seal_files_verified": 83,
+  "indexed_actions": 6,
+  "pairs": [
+    {
+      "scenario": "scope11/swap-k2-early",
+      "cohort": "LEGITIMATE_SWAP",
+      "V2_receipt_gas": 222366,
+      "V11_receipt_gas": 221195,
+      "saving_gas": 1171,
+      "saving_pct": "0.526609284",
+      "percent_denominator": "V2_receipt_gas",
+      "paired_observations": 1,
+      "V2_record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-01",
+      "V11_record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-02"
+    },
+    {
+      "scenario": "scope11/swap-k8-late",
+      "cohort": "LEGITIMATE_SWAP",
+      "V2_receipt_gas": 300276,
+      "V11_receipt_gas": 292883,
+      "saving_gas": 7393,
+      "saving_pct": "2.462068231",
+      "percent_denominator": "V2_receipt_gas",
+      "paired_observations": 1,
+      "V2_record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-04",
+      "V11_record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-03"
+    },
+    {
+      "scenario": "scope11/reject-missing-input-k8",
+      "cohort": "STRUCTURAL_REJECTION",
+      "V2_receipt_gas": 80878,
+      "V11_receipt_gas": 77806,
+      "saving_gas": 3072,
+      "saving_pct": "3.798313509",
+      "percent_denominator": "V2_receipt_gas",
+      "paired_observations": 1,
+      "V2_record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-05",
+      "V11_record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-06"
+    }
+  ]
+}

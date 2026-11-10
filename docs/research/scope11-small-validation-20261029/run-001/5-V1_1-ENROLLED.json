@@ -1,0 +1,27 @@
+{
+  "id": "validation-v1/repeat/block-01/scope11/swap-k8-late/V1.1",
+  "slot": {
+    "planned_slot": 5,
+    "block": 1,
+    "scenario_position": 3,
+    "pair_id": "validation-v1/repeat/block-01/scope11/swap-k8-late",
+    "scenario": "scope11/swap-k8-late",
+    "cohort": "LEGITIMATE_SWAP",
+    "arm_order": "BA",
+    "within_pair": 1,
+    "implementation": "V1.1",
+    "trial_id": "validation-v1/repeat/block-01/scope11/swap-k8-late/V1.1",
+    "source_action_id": "scope11/swap-k8-late/V1.1",
+    "source_packet_index": 2,
+    "source_transaction_hash": "0xb90c3e3c9b078226c0b507770e2e8cd4fee9f17cec3fe7fd481ee2def1c47397",
+    "expected_receipt_status": 1,
+    "setup_transactions": 7,
+    "state": "PROPOSED_NOT_AUTHORIZED",
+    "validation_slot": 5,
+    "source_planned_slot": 5,
+    "main_experiment_credit": 0
+  },
+  "freeze": "fc19631a3ef342d46c9634c2c08f54f338d551d0df57e846b0b65164a8fc5658",
+  "expected_transaction_hash": "0xb90c3e3c9b078226c0b507770e2e8cd4fee9f17cec3fe7fd481ee2def1c47397",
+  "status": "ENROLLED_BEFORE_SETUP"
+}

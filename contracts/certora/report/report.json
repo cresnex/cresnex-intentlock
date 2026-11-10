@@ -1,0 +1,111 @@
+{
+  "summary": {
+    "PROVED": 0,
+    "DISPROVED": 0,
+    "INCONCLUSIVE": 0,
+    "NOT RUN": 3
+  },
+  "properties": [
+    {
+      "property": "Nonce replay prevention",
+      "status": "NOT RUN",
+      "variants": {
+        "V2": "NOT RUN",
+        "SCOPE v1": "NOT RUN",
+        "SCOPE v1.1": "NOT RUN"
+      },
+      "evidence": [
+        "analysis/preflight.json",
+        "logs/certora-cli-attempt.log",
+        "logs/proof-preflight-results.json",
+        "specs/nonce.spec",
+        "properties/draft-review-round1.md"
+      ],
+      "reason": "Required CLI/tool manager and API credentials unavailable; skill mandatory preflight blocked.",
+      "assumptions": [
+        "No proof result exists; draft CVL and configuration templates have NOT been typechecked. No cloud job was submitted.",
+        "Run separately on unchanged V2, SCOPE v1 and SCOPE v1.1; no cross-version proof result may be inferred.",
+        "Owner may intentionally unquarantine an agent; quarantine enforcement is evaluated at executeIntent entry, not permanent administrator lockout.",
+        "Non-reverting accepted attempts include returned ordinary/policy failure and must consume their nonce; authentication reverts must not be mistaken for accepted attempts.",
+        "Rollback token storage equality covers two explicit ordinary ERC20 fixtures (all balances, allowances and supply), plus nativeBalances. Arbitrary third-party token implementations, NFTs, rebasing/fee-on-transfer assets, vaults and oracle behaviors are not covered by this draft scene.",
+        "Direct token.balanceOf calls on symbolic token addresses implicitly select implementations in the verification scene; this is a scene restriction, not universal arbitrary-token coverage.",
+        "No authentication, ECDSA, validator, external-self-call or asset-transfer summaries/stubs were added. Linking, library/crypto semantics, unknown callees, callback behavior and sound summaries must be validated by autosetup and actual proof reports.",
+        "No optimistic loop/recursion/fallback configuration is enabled. Loop soundness, call-resolution and immutable-validator links must be checked before any claim.",
+        "Companion satisfy rules require an accepted attempt and a returned contained failure. They do not yet establish a path with nonzero attempted movement or each policy-violation class; additional movement witnesses are required before accepting the rollback proof.",
+        "Successful execution rule covers listed ERC20 maxSpend, minReceive, minFinalBalance. Successful final-allowance bounds and native max-spend/final-balance rules remain missing obligations; failure-rollback assertions include allowances and native balances.",
+        "No inductive reachable-state invariants have been assumed or proved. Guard rules intentionally examine arbitrary prestates; any later invariant must be independently justified and proved.",
+        "Foundry tests and Solidity fixture compilation provide supporting evidence only and are not formal proofs."
+      ]
+    },
+    {
+      "property": "Quarantine enforcement",
+      "status": "NOT RUN",
+      "variants": {
+        "V2": "NOT RUN",
+        "SCOPE v1": "NOT RUN",
+        "SCOPE v1.1": "NOT RUN"
+      },
+      "evidence": [
+        "analysis/preflight.json",
+        "logs/certora-cli-attempt.log",
+        "logs/proof-preflight-results.json",
+        "specs/quarantine.spec",
+        "properties/draft-review-round1.md"
+      ],
+      "reason": "Required CLI/tool manager and API credentials unavailable; skill mandatory preflight blocked.",
+      "assumptions": [
+        "No proof result exists; draft CVL and configuration templates have NOT been typechecked. No cloud job was submitted.",
+        "Run separately on unchanged V2, SCOPE v1 and SCOPE v1.1; no cross-version proof result may be inferred.",
+        "Owner may intentionally unquarantine an agent; quarantine enforcement is evaluated at executeIntent entry, not permanent administrator lockout.",
+        "Non-reverting accepted attempts include returned ordinary/policy failure and must consume their nonce; authentication reverts must not be mistaken for accepted attempts.",
+        "Rollback token storage equality covers two explicit ordinary ERC20 fixtures (all balances, allowances and supply), plus nativeBalances. Arbitrary third-party token implementations, NFTs, rebasing/fee-on-transfer assets, vaults and oracle behaviors are not covered by this draft scene.",
+        "Direct token.balanceOf calls on symbolic token addresses implicitly select implementations in the verification scene; this is a scene restriction, not universal arbitrary-token coverage.",
+        "No authentication, ECDSA, validator, external-self-call or asset-transfer summaries/stubs were added. Linking, library/crypto semantics, unknown callees, callback behavior and sound summaries must be validated by autosetup and actual proof reports.",
+        "No optimistic loop/recursion/fallback configuration is enabled. Loop soundness, call-resolution and immutable-validator links must be checked before any claim.",
+        "Companion satisfy rules require an accepted attempt and a returned contained failure. They do not yet establish a path with nonzero attempted movement or each policy-violation class; additional movement witnesses are required before accepting the rollback proof.",
+        "Successful execution rule covers listed ERC20 maxSpend, minReceive, minFinalBalance. Successful final-allowance bounds and native max-spend/final-balance rules remain missing obligations; failure-rollback assertions include allowances and native balances.",
+        "No inductive reachable-state invariants have been assumed or proved. Guard rules intentionally examine arbitrary prestates; any later invariant must be independently justified and proved.",
+        "Foundry tests and Solidity fixture compilation provide supporting evidence only and are not formal proofs."
+      ]
+    },
+    {
+      "property": "Rollback of unauthorized asset transfers",
+      "status": "NOT RUN",
+      "variants": {
+        "V2": "NOT RUN",
+        "SCOPE v1": "NOT RUN",
+        "SCOPE v1.1": "NOT RUN"
+      },
+      "evidence": [
+        "analysis/preflight.json",
+        "logs/certora-cli-attempt.log",
+        "logs/proof-preflight-results.json",
+        "specs/rollback.spec",
+        "properties/draft-review-round1.md"
+      ],
+      "reason": "Required CLI/tool manager and API credentials unavailable; skill mandatory preflight blocked.",
+      "assumptions": [
+        "No proof result exists; draft CVL and configuration templates have NOT been typechecked. No cloud job was submitted.",
+        "Run separately on unchanged V2, SCOPE v1 and SCOPE v1.1; no cross-version proof result may be inferred.",
+        "Owner may intentionally unquarantine an agent; quarantine enforcement is evaluated at executeIntent entry, not permanent administrator lockout.",
+        "Non-reverting accepted attempts include returned ordinary/policy failure and must consume their nonce; authentication reverts must not be mistaken for accepted attempts.",
+        "Rollback token storage equality covers two explicit ordinary ERC20 fixtures (all balances, allowances and supply), plus nativeBalances. Arbitrary third-party token implementations, NFTs, rebasing/fee-on-transfer assets, vaults and oracle behaviors are not covered by this draft scene.",
+        "Direct token.balanceOf calls on symbolic token addresses implicitly select implementations in the verification scene; this is a scene restriction, not universal arbitrary-token coverage.",
+        "No authentication, ECDSA, validator, external-self-call or asset-transfer summaries/stubs were added. Linking, library/crypto semantics, unknown callees, callback behavior and sound summaries must be validated by autosetup and actual proof reports.",
+        "No optimistic loop/recursion/fallback configuration is enabled. Loop soundness, call-resolution and immutable-validator links must be checked before any claim.",
+        "Companion satisfy rules require an accepted attempt and a returned contained failure. They do not yet establish a path with nonzero attempted movement or each policy-violation class; additional movement witnesses are required before accepting the rollback proof.",
+        "Successful execution rule covers listed ERC20 maxSpend, minReceive, minFinalBalance. Successful final-allowance bounds and native max-spend/final-balance rules remain missing obligations; failure-rollback assertions include allowances and native balances.",
+        "No inductive reachable-state invariants have been assumed or proved. Guard rules intentionally examine arbitrary prestates; any later invariant must be independently justified and proved.",
+        "Foundry tests and Solidity fixture compilation provide supporting evidence only and are not formal proofs."
+      ]
+    }
+  ],
+  "supporting_foundry": {
+    "passed": 67,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "logs/supporting-foundry.log"
+  },
+  "production_changes": [],
+  "cloud_jobs": []
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "accepted_journal_package": "be993e6e61a94e33840274242a5ff0c4b16dd448e866f3bd1c0980e82e2b38dd",
+  "contexts_verified": 3,
+  "pairs_verified": 90,
+  "selected_design_slots": 180,
+  "validation_design_slots": 12,
+  "new_transactions": 0,
+  "security_rows": 13,
+  "SIVA_OBER_EBAQ": "UNRESOLVED_NOT_INVENTED"
+}

@@ -1,0 +1,66 @@
+{
+  "CresnexIntentLockAccountV2": {
+    "runtime_template_bytes": 15420,
+    "initcode_bytes": 31188,
+    "runtime_template_sha256": "a45d99c8079ea0024e3e3fb1d17c3246923b2a8ea02b4b54ce4b08a557e172ef",
+    "EIP170_runtime_size_within_24576": true,
+    "initcode_within_49152": true,
+    "note": "Compiler bytecode templates, not a deployed-network runtime hash. Actual test runtime hashes appear in differential trace logs."
+  },
+  "CresnexIntentLockAccountScopeV1": {
+    "runtime_template_bytes": 15420,
+    "initcode_bytes": 31459,
+    "runtime_template_sha256": "a19c5094dfac453897c82c9110959143e0c25d14d7133ea6e554fc796eb4a05f",
+    "EIP170_runtime_size_within_24576": true,
+    "initcode_within_49152": true,
+    "note": "Compiler bytecode templates, not a deployed-network runtime hash. Actual test runtime hashes appear in differential trace logs."
+  },
+  "CresnexIntentLockAccountScopeV11": {
+    "runtime_template_bytes": 15420,
+    "initcode_bytes": 31390,
+    "runtime_template_sha256": "46ed10047a5641a26c514e12533eeae2df1ba4fea06b80c4bd5c2e471b5ad6a6",
+    "EIP170_runtime_size_within_24576": true,
+    "initcode_within_49152": true,
+    "note": "Compiler bytecode templates, not a deployed-network runtime hash. Actual test runtime hashes appear in differential trace logs."
+  },
+  "CresnexIntentLockAccountScopeV12": {
+    "runtime_template_bytes": 15420,
+    "initcode_bytes": 31462,
+    "runtime_template_sha256": "8ee8c2c263f1b514ec2abc2e52c5650ff7682ddda075c107db7366dc0e0be2e5",
+    "EIP170_runtime_size_within_24576": true,
+    "initcode_within_49152": true,
+    "note": "Compiler bytecode templates, not a deployed-network runtime hash. Actual test runtime hashes appear in differential trace logs."
+  },
+  "Phase4PolicyValidator": {
+    "runtime_template_bytes": 14412,
+    "initcode_bytes": 14438,
+    "runtime_template_sha256": "94f70e4c49f053ba555ef5e65c6be0aa9c9577cb8ac8ef9dc9b58ea02b95e019",
+    "EIP170_runtime_size_within_24576": true,
+    "initcode_within_49152": true,
+    "note": "Compiler bytecode templates, not a deployed-network runtime hash. Actual test runtime hashes appear in differential trace logs."
+  },
+  "ScopeV1PolicyValidator": {
+    "runtime_template_bytes": 14683,
+    "initcode_bytes": 14709,
+    "runtime_template_sha256": "09a5f2fa69945615b63db6eb9c0fa91733b5ec46d78c8bf0ebd3662e7b88131d",
+    "EIP170_runtime_size_within_24576": true,
+    "initcode_within_49152": true,
+    "note": "Compiler bytecode templates, not a deployed-network runtime hash. Actual test runtime hashes appear in differential trace logs."
+  },
+  "ScopeV11PolicyValidator": {
+    "runtime_template_bytes": 14614,
+    "initcode_bytes": 14640,
+    "runtime_template_sha256": "a670f1ba87bb5fa622a005a0eec5cb7ecd81f51af38b958647cdcf2d32994575",
+    "EIP170_runtime_size_within_24576": true,
+    "initcode_within_49152": true,
+    "note": "Compiler bytecode templates, not a deployed-network runtime hash. Actual test runtime hashes appear in differential trace logs."
+  },
+  "ScopeV12PolicyValidator": {
+    "runtime_template_bytes": 14686,
+    "initcode_bytes": 14712,
+    "runtime_template_sha256": "1689694b12a904eb152cefe1712c33910e7737ea3339a1402d6687d122b8e43c",
+    "EIP170_runtime_size_within_24576": true,
+    "initcode_within_49152": true,
+    "note": "Compiler bytecode templates, not a deployed-network runtime hash. Actual test runtime hashes appear in differential trace logs."
+  }
+}

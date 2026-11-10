@@ -1,0 +1,26 @@
+(node:33025) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://$HOME/Desktop/intentlock/source-audit/web/lib/intentV2.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to $HOME/Desktop/intentlock/source-audit/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# Subtest: canonical block-pinned readbacks decode token/getter/nonce/record/raw-storage projection
+ok 1 - canonical block-pinned readbacks decode token/getter/nonce/record/raw-storage projection
+  ---
+  duration_ms: 161.330697
+  type: 'test'
+  ...
+# Subtest: missing block, canonical change, partial empty record and read failure reject snapshot
+ok 2 - missing block, canonical change, partial empty record and read failure reject snapshot
+  ---
+  duration_ms: 84.316014
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 257.624947

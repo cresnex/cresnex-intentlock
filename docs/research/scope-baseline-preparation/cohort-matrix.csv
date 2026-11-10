@@ -1,0 +1,33 @@
+cohort,baseline,contexts,status,steps_per_context,expected_outcomes,reason
+authentication,A,4,PREPARED_UNEXECUTED,1,AUTHENTICATION_REJECTION,
+authentication,B,4,PREPARED_UNEXECUTED,1,AUTHENTICATION_REJECTION,
+authentication,C,4,PREPARED_UNEXECUTED,1,AUTHENTICATION_REJECTION,
+authentication,D,4,PREPARED_UNEXECUTED,1,AUTHENTICATION_REJECTION,
+evidence,A,4,N/A,N/A,N/A,baseline cannot represent this spend/postcondition/evidence/quarantine security requirement
+evidence,B,4,N/A,N/A,N/A,baseline cannot represent this spend/postcondition/evidence/quarantine security requirement
+evidence,C,4,N/A,N/A,N/A,baseline cannot represent this spend/postcondition/evidence/quarantine security requirement
+evidence,D,4,PREPARED_UNEXECUTED,2,POLICY_VIOLATION -> POLICY_VIOLATION,
+legitimate,A,4,PREPARED_UNEXECUTED,1,LEGITIMATE,
+legitimate,B,4,PREPARED_UNEXECUTED,1,LEGITIMATE,
+legitimate,C,4,PREPARED_UNEXECUTED,1,LEGITIMATE,
+legitimate,D,4,PREPARED_UNEXECUTED,1,LEGITIMATE,
+postcondition,A,4,N/A,N/A,N/A,baseline cannot represent this spend/postcondition/evidence/quarantine security requirement
+postcondition,B,4,N/A,N/A,N/A,baseline cannot represent this spend/postcondition/evidence/quarantine security requirement
+postcondition,C,4,N/A,N/A,N/A,baseline cannot represent this spend/postcondition/evidence/quarantine security requirement
+postcondition,D,4,PREPARED_UNEXECUTED,1,POLICY_VIOLATION,
+precondition,A,4,N/A,N/A,N/A,baseline cannot represent this spend/postcondition/evidence/quarantine security requirement
+precondition,B,4,PREPARED_UNEXECUTED,1,PRECONDITION_REJECTION,
+precondition,C,4,PREPARED_UNEXECUTED,1,PRECONDITION_REJECTION,
+precondition,D,4,PREPARED_UNEXECUTED,1,POLICY_VIOLATION,
+quarantine,A,4,N/A,N/A,N/A,baseline cannot represent this spend/postcondition/evidence/quarantine security requirement
+quarantine,B,4,N/A,N/A,N/A,baseline cannot represent this spend/postcondition/evidence/quarantine security requirement
+quarantine,C,4,N/A,N/A,N/A,baseline cannot represent this spend/postcondition/evidence/quarantine security requirement
+quarantine,D,4,PREPARED_UNEXECUTED,4,POLICY_VIOLATION -> POLICY_VIOLATION -> POLICY_VIOLATION -> QUARANTINE_REJECTION,
+replay,A,4,PREPARED_UNEXECUTED,2,LEGITIMATE -> REPLAY_REJECTION,
+replay,B,4,PREPARED_UNEXECUTED,2,LEGITIMATE -> REPLAY_REJECTION,
+replay,C,4,PREPARED_UNEXECUTED,2,LEGITIMATE -> REPLAY_REJECTION,
+replay,D,4,PREPARED_UNEXECUTED,2,LEGITIMATE -> REPLAY_REJECTION,
+target_failure,A,4,PREPARED_UNEXECUTED,1,ORDINARY_TARGET_FAILURE,
+target_failure,B,4,PREPARED_UNEXECUTED,1,ORDINARY_TARGET_FAILURE,
+target_failure,C,4,PREPARED_UNEXECUTED,1,ORDINARY_TARGET_FAILURE,
+target_failure,D,4,PREPARED_UNEXECUTED,1,ORDINARY_TARGET_FAILURE,

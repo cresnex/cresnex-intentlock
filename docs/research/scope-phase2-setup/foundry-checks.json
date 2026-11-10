@@ -1,0 +1,46 @@
+[
+  {
+    "name": "format",
+    "command": [
+      "forge",
+      "fmt",
+      "--root",
+      "contracts",
+      "--check"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "build",
+    "command": [
+      "forge",
+      "build",
+      "--root",
+      "contracts",
+      "--build-info"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "versions",
+    "command": [
+      "python3",
+      "-B",
+      "scripts/paper/reproduce.py",
+      "--stage",
+      "versions"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "forge-tests",
+    "command": [
+      "forge",
+      "test",
+      "--root",
+      "contracts",
+      "--summary"
+    ],
+    "exit_code": 0
+  }
+]

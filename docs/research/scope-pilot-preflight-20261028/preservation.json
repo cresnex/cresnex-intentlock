@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "pre_existing_protected_files_unchanged": 663,
+  "original_tracked_files_unchanged": 333,
+  "all_refs_unchanged": true,
+  "frozen_execution_sources_unchanged": true,
+  "new_anvil_chains": 0,
+  "new_research_transactions": 0,
+  "new_setup_transactions": 0,
+  "frozen_request_hash": "f7e4e5c927829fbed8952ddcaa5c7ab84acdffcd180230f9b53b97cbcb2bb0a0",
+  "pilot_executed": false
+}

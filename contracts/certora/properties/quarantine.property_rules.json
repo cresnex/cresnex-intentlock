@@ -1,0 +1,10 @@
+{
+  "title": "Quarantine enforcement",
+  "rules": [
+    "quarantinedCallerCannotExecute",
+    "quarantinedManifestAgentCannotExecute"
+  ],
+  "reachability": [
+    "acceptedAttemptIsReachable (nonce.spec)"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "origin": "LOCAL_ANVIL_INTEGRATION_DIAGNOSTIC_NOT_RESEARCH",
+  "status": "PASS",
+  "actual_observations": 17,
+  "verified_cohort_resets": 14,
+  "per_baseline": {
+    "A": 5,
+    "B": 6,
+    "C": 6
+  },
+  "PEC_complete": null,
+  "NE_whole_program_predicates": null,
+  "comparative_collection_enabled": false,
+  "scientific_endpoint_accepted": false
+}

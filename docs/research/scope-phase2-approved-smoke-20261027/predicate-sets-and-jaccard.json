@@ -1,0 +1,215 @@
+{
+  "definition": "J(A,B)=|A intersection B|/|A union B|; mean over complete declared sets within the same module; empty unions and incomplete/cross-module pairs excluded",
+  "sets": {
+    "PILOT-03/D/MEASURED/1": {
+      "status": "COMPLETE_DEFINED_LITERAL_FIELD_SET",
+      "instanceId": "PILOT-03/D",
+      "module": 0,
+      "policyHash": "0x95436508566543955083d18c656f7fb9ba9ac384440705b6f3fb480b7b5b7104",
+      "atoms": [
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\",\"received\",\"ge\",\"0\"]",
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"finalBalance\",\"ge\",\"0\"]",
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"spend\",\"le\",\"1000000\"]",
+        "[\"module\",\"eq\",0]",
+        "[\"module\",0,\"maxAmount\",\"le\",\"1000000\"]",
+        "[\"module\",0,\"nativeTransfer\",\"eq\",false]",
+        "[\"module\",0,\"recipient\",\"eq\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\"]",
+        "[\"module\",0,\"selector\",\"eq\",\"0xa9059cbb\"]",
+        "[\"module\",0,\"target\",\"eq\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\"]",
+        "[\"module\",0,\"token\",\"eq\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\"]",
+        "[\"native\",\"finalBalance\",\"ge\",\"0\"]",
+        "[\"native\",\"spend\",\"le\",\"0\"]"
+      ],
+      "source": {
+        "[\"module\",\"eq\",0]": [
+          "policy.module"
+        ],
+        "[\"native\",\"spend\",\"le\",\"0\"]": [
+          "policy.nativeConstraint.maxSpend"
+        ],
+        "[\"native\",\"finalBalance\",\"ge\",\"0\"]": [
+          "policy.nativeConstraint.minFinalBalance"
+        ],
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"spend\",\"le\",\"1000000\"]": [
+          "policy.assets[0].maxSpend"
+        ],
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\",\"received\",\"ge\",\"0\"]": [
+          "policy.assets[0].minReceive"
+        ],
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"finalBalance\",\"ge\",\"0\"]": [
+          "policy.assets[0].minFinalBalance"
+        ],
+        "[\"module\",0,\"token\",\"eq\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\"]": [
+          "policy.moduleData.token"
+        ],
+        "[\"module\",0,\"recipient\",\"eq\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\"]": [
+          "policy.moduleData.recipient"
+        ],
+        "[\"module\",0,\"maxAmount\",\"le\",\"1000000\"]": [
+          "policy.moduleData.maxAmount"
+        ],
+        "[\"module\",0,\"nativeTransfer\",\"eq\",false]": [
+          "policy.moduleData.nativeTransfer"
+        ],
+        "[\"module\",0,\"target\",\"eq\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\"]": [
+          "policy.moduleData.target"
+        ],
+        "[\"module\",0,\"selector\",\"eq\",\"0xa9059cbb\"]": [
+          "policy.moduleData.selector"
+        ]
+      },
+      "objectHash": "0x9ed3f8f629c78324ee49058ed543ef03ba979a3e4da36319dab61cd9beb0ca94",
+      "scope": "Declared policy field conditions only; excludes authorization and implicit universal validator checks; no signature authenticity claim."
+    },
+    "PILOT-01/D/MEASURED/1": {
+      "status": "COMPLETE_DEFINED_LITERAL_FIELD_SET",
+      "instanceId": "PILOT-01/D",
+      "module": 0,
+      "policyHash": "0x95436508566543955083d18c656f7fb9ba9ac384440705b6f3fb480b7b5b7104",
+      "atoms": [
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\",\"received\",\"ge\",\"0\"]",
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"finalBalance\",\"ge\",\"0\"]",
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"spend\",\"le\",\"1000000\"]",
+        "[\"module\",\"eq\",0]",
+        "[\"module\",0,\"maxAmount\",\"le\",\"1000000\"]",
+        "[\"module\",0,\"nativeTransfer\",\"eq\",false]",
+        "[\"module\",0,\"recipient\",\"eq\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\"]",
+        "[\"module\",0,\"selector\",\"eq\",\"0xa9059cbb\"]",
+        "[\"module\",0,\"target\",\"eq\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\"]",
+        "[\"module\",0,\"token\",\"eq\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\"]",
+        "[\"native\",\"finalBalance\",\"ge\",\"0\"]",
+        "[\"native\",\"spend\",\"le\",\"0\"]"
+      ],
+      "source": {
+        "[\"module\",\"eq\",0]": [
+          "policy.module"
+        ],
+        "[\"native\",\"spend\",\"le\",\"0\"]": [
+          "policy.nativeConstraint.maxSpend"
+        ],
+        "[\"native\",\"finalBalance\",\"ge\",\"0\"]": [
+          "policy.nativeConstraint.minFinalBalance"
+        ],
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"spend\",\"le\",\"1000000\"]": [
+          "policy.assets[0].maxSpend"
+        ],
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\",\"received\",\"ge\",\"0\"]": [
+          "policy.assets[0].minReceive"
+        ],
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"finalBalance\",\"ge\",\"0\"]": [
+          "policy.assets[0].minFinalBalance"
+        ],
+        "[\"module\",0,\"token\",\"eq\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\"]": [
+          "policy.moduleData.token"
+        ],
+        "[\"module\",0,\"recipient\",\"eq\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\"]": [
+          "policy.moduleData.recipient"
+        ],
+        "[\"module\",0,\"maxAmount\",\"le\",\"1000000\"]": [
+          "policy.moduleData.maxAmount"
+        ],
+        "[\"module\",0,\"nativeTransfer\",\"eq\",false]": [
+          "policy.moduleData.nativeTransfer"
+        ],
+        "[\"module\",0,\"target\",\"eq\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\"]": [
+          "policy.moduleData.target"
+        ],
+        "[\"module\",0,\"selector\",\"eq\",\"0xa9059cbb\"]": [
+          "policy.moduleData.selector"
+        ]
+      },
+      "objectHash": "0x9ed3f8f629c78324ee49058ed543ef03ba979a3e4da36319dab61cd9beb0ca94",
+      "scope": "Declared policy field conditions only; excludes authorization and implicit universal validator checks; no signature authenticity claim."
+    },
+    "PILOT-01/A/MEASURED/1": {
+      "status": "INCOMPLETE",
+      "instanceId": "PILOT-01/A",
+      "reason": "not a V2 executeIntent"
+    },
+    "PILOT-01/C/MEASURED/1": {
+      "status": "INCOMPLETE",
+      "instanceId": "PILOT-01/C",
+      "reason": "not a V2 executeIntent"
+    },
+    "PILOT-05/D/MEASURED/1": {
+      "status": "COMPLETE_DEFINED_LITERAL_FIELD_SET",
+      "instanceId": "PILOT-05/D",
+      "module": 1,
+      "policyHash": "0x51ac9972c41c93f8e8933ff487d68023bc9dc4af53b5d0cb1d56828ab7f392e7",
+      "atoms": [
+        "[\"allowance\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"0x0165878a594ca255338adfa4d48449f69242eb8f\",\"finalAllowance\",\"le\",\"0\"]",
+        "[\"asset\",\"0x5fc8d32690cc91d4c39d9d3abcbd16989f875707\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\",\"received\",\"ge\",\"2000000\"]",
+        "[\"asset\",\"0x5fc8d32690cc91d4c39d9d3abcbd16989f875707\",\"finalBalance\",\"ge\",\"0\"]",
+        "[\"asset\",\"0x5fc8d32690cc91d4c39d9d3abcbd16989f875707\",\"spend\",\"le\",\"0\"]",
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9\",\"received\",\"ge\",\"0\"]",
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"finalBalance\",\"ge\",\"0\"]",
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"spend\",\"le\",\"1000000\"]",
+        "[\"module\",\"eq\",1]",
+        "[\"module\",1,\"inputToken\",\"eq\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\"]",
+        "[\"module\",1,\"outputToken\",\"eq\",\"0x5fc8d32690cc91d4c39d9d3abcbd16989f875707\"]",
+        "[\"module\",1,\"recipient\",\"eq\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\"]",
+        "[\"module\",1,\"router\",\"eq\",\"0x0165878a594ca255338adfa4d48449f69242eb8f\"]",
+        "[\"native\",\"finalBalance\",\"ge\",\"0\"]",
+        "[\"native\",\"spend\",\"le\",\"0\"]"
+      ],
+      "source": {
+        "[\"module\",\"eq\",1]": [
+          "policy.module"
+        ],
+        "[\"native\",\"spend\",\"le\",\"0\"]": [
+          "policy.nativeConstraint.maxSpend"
+        ],
+        "[\"native\",\"finalBalance\",\"ge\",\"0\"]": [
+          "policy.nativeConstraint.minFinalBalance"
+        ],
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"spend\",\"le\",\"1000000\"]": [
+          "policy.assets[0].maxSpend"
+        ],
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9\",\"received\",\"ge\",\"0\"]": [
+          "policy.assets[0].minReceive"
+        ],
+        "[\"asset\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"finalBalance\",\"ge\",\"0\"]": [
+          "policy.assets[0].minFinalBalance"
+        ],
+        "[\"asset\",\"0x5fc8d32690cc91d4c39d9d3abcbd16989f875707\",\"spend\",\"le\",\"0\"]": [
+          "policy.assets[1].maxSpend"
+        ],
+        "[\"asset\",\"0x5fc8d32690cc91d4c39d9d3abcbd16989f875707\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\",\"received\",\"ge\",\"2000000\"]": [
+          "policy.assets[1].minReceive"
+        ],
+        "[\"asset\",\"0x5fc8d32690cc91d4c39d9d3abcbd16989f875707\",\"finalBalance\",\"ge\",\"0\"]": [
+          "policy.assets[1].minFinalBalance"
+        ],
+        "[\"allowance\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\",\"0x0165878a594ca255338adfa4d48449f69242eb8f\",\"finalAllowance\",\"le\",\"0\"]": [
+          "policy.allowances[0].maxFinalAllowance"
+        ],
+        "[\"module\",1,\"router\",\"eq\",\"0x0165878a594ca255338adfa4d48449f69242eb8f\"]": [
+          "policy.moduleData.router"
+        ],
+        "[\"module\",1,\"inputToken\",\"eq\",\"0xdc64a140aa3e981100a9beca4e685f962f0cf6c9\"]": [
+          "policy.moduleData.inputToken"
+        ],
+        "[\"module\",1,\"outputToken\",\"eq\",\"0x5fc8d32690cc91d4c39d9d3abcbd16989f875707\"]": [
+          "policy.moduleData.outputToken"
+        ],
+        "[\"module\",1,\"recipient\",\"eq\",\"0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc\"]": [
+          "policy.moduleData.recipient"
+        ]
+      },
+      "objectHash": "0x137fcc87872394bad1feed28b4d23c3750da4a923bbb63710057df3cd66687cc",
+      "scope": "Declared policy field conditions only; excludes authorization and implicit universal validator checks; no signature authenticity claim."
+    },
+    "PILOT-01/B/MEASURED/1": {
+      "status": "INCOMPLETE",
+      "instanceId": "PILOT-01/B",
+      "reason": "not a V2 executeIntent"
+    }
+  },
+  "eligible_pair_count": 1,
+  "excluded_pair_count": 14,
+  "intersection_size": 12,
+  "union_size": 12,
+  "jaccard": 1.0,
+  "mean": 1,
+  "warning": "literal field-condition overlap; not semantic or whole-program equivalence"
+}

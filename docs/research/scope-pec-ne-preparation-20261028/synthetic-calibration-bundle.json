@@ -1,0 +1,343 @@
+{
+  "schema": "pec-ne-fixture-bundle-v1",
+  "baseline": "D",
+  "origin": "SYNTHETIC_FIXTURE",
+  "compiler": {
+    "version": "0.8.26",
+    "input": {
+      "language": "Solidity",
+      "sources": {
+        "fixture.sol": {
+          "content": "function policy() { return 1 == 1; }"
+        }
+      },
+      "settings": {
+        "optimizer": {
+          "enabled": true,
+          "runs": 200
+        },
+        "viaIR": true,
+        "evmVersion": "cancun"
+      }
+    },
+    "output": {
+      "sources": {
+        "fixture.sol": {
+          "id": 0,
+          "ast": {
+            "nodes": [
+              {
+                "id": 10,
+                "nodeType": "FunctionDefinition",
+                "src": "0:36:0",
+                "body": {
+                  "nodes": [
+                    {
+                      "id": 11,
+                      "nodeType": "BinaryOperation",
+                      "operator": "==",
+                      "src": "4:4:0",
+                      "typeDescriptions": {
+                        "typeString": "bool"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "contracts": {
+        "fixture.sol": {
+          "Root": {
+            "evm": {
+              "deployedBytecode": {
+                "object": "f100",
+                "sourceMap": "0:36:0;0:36:0",
+                "immutableReferences": {},
+                "functionDebugData": {}
+              }
+            }
+          },
+          "Policy": {
+            "evm": {
+              "deployedBytecode": {
+                "object": "5b5f5f1400",
+                "sourceMap": "0:36:0;4:4:0;4:4:0;4:4:0;0:36:0",
+                "immutableReferences": {},
+                "functionDebugData": {
+                  "policy": {
+                    "id": 10,
+                    "entryPoint": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "codes": [
+    {
+      "bytecode": "0xf100",
+      "codeHash": "0xa3ff6918d6ac8f93d9cad75f0e7a3f6a4631755a1ebb87b83d5559213cf11c5c",
+      "sourcePath": "fixture.sol",
+      "contractName": "Root",
+      "sourceMap": "0:36:0;0:36:0",
+      "sites": [
+        {
+          "pc": 0,
+          "sourceFile": "fixture.sol",
+          "sourceId": 0,
+          "sourceRange": [
+            0,
+            36
+          ],
+          "boundary": "policy_support",
+          "reviewId": "SYNTHETIC-REVIEW-ONLY"
+        },
+        {
+          "pc": 1,
+          "sourceFile": "fixture.sol",
+          "sourceId": 0,
+          "sourceRange": [
+            0,
+            36
+          ],
+          "boundary": "authorization",
+          "reviewId": "SYNTHETIC-REVIEW-ONLY"
+        }
+      ]
+    },
+    {
+      "bytecode": "0x5b5f5f1400",
+      "codeHash": "0xc5dc87e2fc19cbb59d2ff6c06f8aaf6520d7ce3add28c8462c65ccfa16db86cf",
+      "sourcePath": "fixture.sol",
+      "contractName": "Policy",
+      "sourceMap": "0:36:0;4:4:0;4:4:0;4:4:0;0:36:0",
+      "sites": [
+        {
+          "pc": 0,
+          "sourceFile": "fixture.sol",
+          "sourceId": 0,
+          "sourceRange": [
+            0,
+            36
+          ],
+          "boundary": "policy_predicate",
+          "reviewId": "SYNTHETIC-REVIEW-ONLY"
+        },
+        {
+          "pc": 1,
+          "sourceFile": "fixture.sol",
+          "sourceId": 0,
+          "sourceRange": [
+            4,
+            4
+          ],
+          "boundary": "policy_predicate",
+          "reviewId": "SYNTHETIC-REVIEW-ONLY"
+        },
+        {
+          "pc": 2,
+          "sourceFile": "fixture.sol",
+          "sourceId": 0,
+          "sourceRange": [
+            4,
+            4
+          ],
+          "boundary": "policy_predicate",
+          "reviewId": "SYNTHETIC-REVIEW-ONLY"
+        },
+        {
+          "pc": 3,
+          "sourceFile": "fixture.sol",
+          "sourceId": 0,
+          "sourceRange": [
+            4,
+            4
+          ],
+          "boundary": "policy_predicate",
+          "reviewId": "SYNTHETIC-REVIEW-ONLY"
+        },
+        {
+          "pc": 4,
+          "sourceFile": "fixture.sol",
+          "sourceId": 0,
+          "sourceRange": [
+            0,
+            36
+          ],
+          "boundary": "policy_predicate",
+          "reviewId": "SYNTHETIC-REVIEW-ONLY"
+        }
+      ]
+    }
+  ],
+  "review": {
+    "id": "SYNTHETIC-REVIEW-ONLY",
+    "mappingSha256": "914596d84e4a736fa2793b99f047b7e6113e5c3c42ab1ce8e151d84c50c7ff23",
+    "compilerInputSha256": "f8b5ac4dcf592c56b6d4304ad6aa13dfcf85363032275d7dcc78f7b6d7d073ce",
+    "compilerOutputSha256": "bea2e19de48963c9b37396ba7042382a27d772a39dbde144fea639f1f2dc3f8a"
+  },
+  "trace": {
+    "structLogs": [
+      {
+        "depth": 1,
+        "pc": 0,
+        "op": "CALL",
+        "gas": 1000,
+        "gasCost": 510,
+        "stack": [
+          "0x02",
+          "0x1f4"
+        ]
+      },
+      {
+        "depth": 2,
+        "pc": 0,
+        "op": "JUMPDEST",
+        "gas": 500,
+        "gasCost": 1,
+        "stack": []
+      },
+      {
+        "depth": 2,
+        "pc": 1,
+        "op": "PUSH0",
+        "gas": 499,
+        "gasCost": 2,
+        "stack": []
+      },
+      {
+        "depth": 2,
+        "pc": 2,
+        "op": "PUSH0",
+        "gas": 497,
+        "gasCost": 2,
+        "stack": []
+      },
+      {
+        "depth": 2,
+        "pc": 3,
+        "op": "EQ",
+        "gas": 495,
+        "gasCost": 3,
+        "stack": []
+      },
+      {
+        "depth": 2,
+        "pc": 4,
+        "op": "STOP",
+        "gas": 492,
+        "gasCost": 0,
+        "stack": []
+      },
+      {
+        "depth": 1,
+        "pc": 1,
+        "op": "STOP",
+        "gas": 982,
+        "gasCost": 0,
+        "stack": []
+      }
+    ],
+    "frames": [
+      {
+        "start": 0,
+        "end": 6,
+        "bytecode": "0xf100",
+        "codeHash": "0xa3ff6918d6ac8f93d9cad75f0e7a3f6a4631755a1ebb87b83d5559213cf11c5c",
+        "address": "0x0000000000000000000000000000000000000001",
+        "storageAddress": "0x0000000000000000000000000000000000000001"
+      },
+      {
+        "start": 1,
+        "end": 5,
+        "bytecode": "0x5b5f5f1400",
+        "codeHash": "0xc5dc87e2fc19cbb59d2ff6c06f8aaf6520d7ce3add28c8462c65ccfa16db86cf",
+        "address": "0x0000000000000000000000000000000000000002",
+        "storageAddress": "0x0000000000000000000000000000000000000002",
+        "input": "0x12345678",
+        "selector": "0x12345678",
+        "dispatchVerified": true,
+        "dispatchEntryPc": 0
+      }
+    ],
+    "complete": true,
+    "truncated": false,
+    "disableStack": false,
+    "failed": false,
+    "chainId": 31337,
+    "hardfork": "cancun",
+    "callData": "0x",
+    "accessList": [],
+    "transactionType": "eip1559",
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "receipt": {
+      "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": 1,
+      "gasUsed": "21018",
+      "effectiveGasPrice": "2000000000"
+    },
+    "intrinsicGas": 21000,
+    "refundApplied": 0
+  },
+  "markers": [
+    {
+      "id": "policy-decision",
+      "kind": "evaluation_start",
+      "codeHash": "0xc5dc87e2fc19cbb59d2ff6c06f8aaf6520d7ce3add28c8462c65ccfa16db86cf",
+      "pc": 0,
+      "astId": 10,
+      "reviewId": "SYNTHETIC-REVIEW-ONLY",
+      "entry": {
+        "kind": "external-dispatch",
+        "selector": "0x12345678"
+      }
+    },
+    {
+      "id": "validate-shape",
+      "kind": "external_entry",
+      "codeHash": "0xc5dc87e2fc19cbb59d2ff6c06f8aaf6520d7ce3add28c8462c65ccfa16db86cf",
+      "pc": 0,
+      "astId": 10,
+      "reviewId": "SYNTHETIC-REVIEW-ONLY",
+      "entry": {
+        "kind": "external-dispatch",
+        "selector": "0x12345678"
+      }
+    },
+    {
+      "kind": "predicate_check",
+      "id": "atom-11",
+      "astId": 11,
+      "ast": {
+        "id": 11,
+        "nodeType": "BinaryOperation",
+        "operator": "==",
+        "src": "4:4:0",
+        "typeDescriptions": {
+          "typeString": "bool"
+        }
+      },
+      "codeHash": "0xc5dc87e2fc19cbb59d2ff6c06f8aaf6520d7ce3add28c8462c65ccfa16db86cf",
+      "pc": 3,
+      "reviewId": "SYNTHETIC-REVIEW-ONLY"
+    }
+  ],
+  "workload": {
+    "policyId": "SYNTHETIC-POLICY",
+    "unit": "policy-decision-attempt",
+    "transactionCount": 1,
+    "expectedEvaluationStarts": [
+      {
+        "index": 1,
+        "frameStart": 1,
+        "id": "policy-decision"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: only current exact validation grant accepted, not full study or old grants
+ok 1 - only current exact validation grant accepted, not full study or old grants
+  ---
+  duration_ms: 1.249692
+  type: 'test'
+  ...
+# Subtest: all 12 exact slots complete only after 7 setup + 1 selected + reset/shutdown
+ok 2 - all 12 exact slots complete only after 7 setup + 1 selected + reset/shutdown
+  ---
+  duration_ms: 247.623401
+  type: 'test'
+  ...
+# Subtest: wrong blocks, reordered selection, extra slots and main-study IDs rejected
+ok 3 - wrong blocks, reordered selection, extra slots and main-study IDs rejected
+  ---
+  duration_ms: 0.686644
+  type: 'test'
+  ...
+# Subtest: early selected, duplicate setup, wrong implementation and wrong signed fields rejected
+ok 4 - early selected, duplicate setup, wrong implementation and wrong signed fields rejected
+  ---
+  duration_ms: 326.400243
+  type: 'test'
+  ...
+# Subtest: failed reset or shutdown, incomplete setup and concurrent begin cannot advance
+ok 5 - failed reset or shutdown, incomplete setup and concurrent begin cannot advance
+  ---
+  duration_ms: 41.412357
+  type: 'test'
+  ...
+# Subtest: one AB and BA per context; only blocks 1/11 and 84 setup transactions
+ok 6 - one AB and BA per context; only blocks 1/11 and 84 setup transactions
+  ---
+  duration_ms: 0.253211
+  type: 'test'
+  ...
+# Subtest: setup/state and selected timing bodies unchanged; enrollment/persistence outside timing
+ok 7 - setup/state and selected timing bodies unchanged; enrollment/persistence outside timing
+  ---
+  duration_ms: 0.362503
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 624.892476
+(node:54886) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[LOCAL_PATH] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [LOCAL_PATH]
+(Use `node --trace-warnings ...` to show where the warning was created)

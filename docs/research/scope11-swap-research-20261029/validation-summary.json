@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "contract_tests": {
+    "Success": 551,
+    "Skipped": 1
+  },
+  "node_tests_passed": 220,
+  "memory_max": "4G",
+  "swap_max": 0,
+  "threads": 1,
+  "protected_files_unchanged": 2251,
+  "git_refs_unchanged": true,
+  "preflight_before_live_execution": true,
+  "evidence": {
+    "node-summary.json": "2943e367ce411611425c2043f135d2ff5c930f59852dd5296175da5ade9e998c",
+    "contract-tests.json": "e08995364b015bd146ed98bdbf5d577da6db59fd3da8fd5bb16db8be1575ab55",
+    "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint.log": "b6ea64bb5df4229fda8a4d23e002e8826af7c0cc796c34bb00139a79e47cc7d9",
+    "typecheck.log": "dc7a115073f33a811b93636c7535f0c306ef184d37ca5b51ed9bfe40c425b046",
+    "build.log": "5b0081feb9e9323a9f35f4f49542170f6af7306d066fd88e21597dbedf5719e2",
+    "activation-review.json": "82ea563ac748c167a040b8fa89e7a863457b0622dcc04810dc79d9ff8240c477",
+    "activation-reviewed.patch": "9f6c45b98cf701c023b64b9942f8fce2e4a1ad6fd1fffd624a20760526be30b4"
+  }
+}

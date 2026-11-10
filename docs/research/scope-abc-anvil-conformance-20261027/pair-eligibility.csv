@@ -1,0 +1,193 @@
+pair_id,design_eligibility,same_input_conformance,reason,performance_result,full_transaction_equivalent,security_policy_equivalent
+replay/c1/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+postcondition/c2/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+target_failure/c2/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+quarantine/c3/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c0/AC,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+quarantine/c3/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+precondition/c3/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+evidence/c2/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+target_failure/c0/AC,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c1/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c2/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c1/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c2/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+postcondition/c3/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+evidence/c1/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+target_failure/c2/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c0/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c3/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+postcondition/c3/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+postcondition/c1/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c2/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c2/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+precondition/c2/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+quarantine/c0/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c3/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+quarantine/c2/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c1/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c1/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+postcondition/c2/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c0/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c3/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+authentication/c2/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c2/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+postcondition/c0/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c0/BC,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c0/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+precondition/c0/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+authentication/c3/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+authentication/c3/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c3/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+replay/c3/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+quarantine/c3/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+postcondition/c0/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+precondition/c2/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+authentication/c1/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c2/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c2/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c1/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+quarantine/c3/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c1/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c2/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+precondition/c1/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+postcondition/c0/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+target_failure/c3/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c3/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+legitimate/c3/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c2/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c0/BC,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c3/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c1/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+authentication/c0/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c0/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c1/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c1/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+legitimate/c1/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+precondition/c3/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+postcondition/c2/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+legitimate/c3/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+quarantine/c2/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+replay/c0/AC,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c0/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c0/BC,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c1/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c2/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c0/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+target_failure/c1/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c0/AB,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c3/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c3/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+quarantine/c2/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+legitimate/c0/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c1/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+quarantine/c1/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+postcondition/c3/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+quarantine/c2/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+postcondition/c1/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+evidence/c1/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c3/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+precondition/c1/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+evidence/c0/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+target_failure/c1/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+quarantine/c0/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+evidence/c1/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+quarantine/c2/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+quarantine/c0/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+quarantine/c1/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+target_failure/c0/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+precondition/c1/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+quarantine/c3/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+legitimate/c2/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+precondition/c3/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+replay/c3/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+precondition/c0/BC,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+precondition/c0/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+target_failure/c0/BC,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c2/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+quarantine/c0/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c2/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c2/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c1/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+quarantine/c0/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+postcondition/c3/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+precondition/c1/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+authentication/c1/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c2/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+evidence/c3/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c0/AB,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+postcondition/c3/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+quarantine/c3/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+postcondition/c1/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+postcondition/c0/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c3/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c2/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+precondition/c2/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+quarantine/c1/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+quarantine/c0/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+legitimate/c1/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+precondition/c3/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+legitimate/c0/AC,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c0/AB,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c2/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+replay/c2/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c1/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+postcondition/c1/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+postcondition/c1/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+replay/c3/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+postcondition/c0/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+evidence/c3/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+legitimate/c0/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c0/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+legitimate/c0/AB,PLANNED_CONDITIONAL_ACTION_PAIR,OBSERVED_COMMON_ACTION_C0_ONLY,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+authentication/c1/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c1/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+precondition/c0/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+postcondition/c2/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+quarantine/c1/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+legitimate/c3/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c3/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+postcondition/c0/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+evidence/c2/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+precondition/c2/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+authentication/c2/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c3/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+authentication/c1/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c0/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+target_failure/c2/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+precondition/c1/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+precondition/c2/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+precondition/c3/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+evidence/c0/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+quarantine/c1/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+target_failure/c3/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+quarantine/c2/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+precondition/c2/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+precondition/c3/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c3/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+legitimate/c2/AC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+precondition/c0/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+quarantine/c1/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c0/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c1/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+postcondition/c2/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c3/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+postcondition/c1/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+replay/c1/CD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+precondition/c0/AD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+replay/c3/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+postcondition/c2/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+postcondition/c3/BC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+evidence/c2/AC,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+legitimate/c2/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c0/BD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+replay/c1/AD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+target_failure/c3/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+precondition/c1/AB,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+authentication/c2/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c3/BC,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+evidence/c1/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,unsupported security-condition capability,N/A,False,False
+target_failure/c0/CD,N/A,N/A_UNSUPPORTED_OR_NON_EQUIVALENT,"non-equivalent expected enforcement, receipt or nonce semantics",N/A,False,False
+replay/c0/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+replay/c2/AB,PLANNED_CONDITIONAL_ACTION_PAIR,PREPARED_INPUT_NOT_EXECUTED,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False
+legitimate/c3/BD,PLANNED_CONDITIONAL_ACTION_PAIR,PENDING_D_EXACT_PREPARED_INPUTS,identical inner action and financial-state projection; different outer ABI/authorization scope,N/A,False,False

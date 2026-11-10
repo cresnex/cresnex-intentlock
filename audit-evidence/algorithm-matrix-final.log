@@ -1,0 +1,205 @@
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 75.66s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/evaluation/AlgorithmEvaluation.t.sol:229:18:
+    |
+229 |                 (bool success,) = abi.decode(result, (bool, bytes32));
+    |                  ^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/evaluation/AlgorithmEvaluation.t.sol:261:9:
+    |
+261 |         bool success = outer;
+    |         ^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/evaluation/AlgorithmEvaluation.t.sol:226:23:
+    |
+226 |             (bool ok, bytes memory result) = address(account).call(setupPayload);
+    |                       ^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/evaluation/AlgorithmEvaluation.t.sol:254:22:
+    |
+254 |         (bool outer, bytes memory result) = address(account).call{gas: 5_000_000}(payload);
+    |                      ^^^^^^^^^^^^^^^^^^^
+
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  lastCallGas(): replaced by `lastFrameGas`
+Ran 1 test for test/evaluation/AlgorithmEvaluation.t.sol:AlgorithmEvaluationTest
+[PASS] testAlgorithmMatrix() (gas: 613299537)
+Logs:
+  DEPLOY|signature-only|363048
+  ROW|signature-only|token-transfer|59433|0|true|true|0|false
+  DEPLOY|V2|6123794
+  ROW|V2|token-transfer|104276|0|true|true|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|token-transfer|104276|0|true|true|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|token-transfer|104276|0|true|true|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|token-transfer|104371|0|true|true|0|false
+  DEPLOY|signature-only|363048
+  ROW|signature-only|native-transfer|64100|0|true|true|0|false
+  DEPLOY|V2|6123794
+  ROW|V2|native-transfer|97499|0|true|true|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|native-transfer|97499|0|true|true|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|native-transfer|97499|0|true|true|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|native-transfer|97567|0|true|true|0|false
+  DEPLOY|signature-only|363048
+  ROW|signature-only|erc20-approval|56928|0|true|true|0|false
+  DEPLOY|V2|6123794
+  ROW|V2|erc20-approval|96346|0|true|true|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|erc20-approval|96346|0|true|true|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|erc20-approval|96346|0|true|true|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|erc20-approval|96448|0|true|true|0|false
+  NA|signature-only|swap-2-early|interface-or-guarantee-not-comparable
+  DEPLOY|V2|6123794
+  ROW|V2|swap-2-early|202882|19900|true|true|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|swap-2-early|203130|19900|true|true|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|swap-2-early|201711|19900|true|true|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|swap-2-early|200972|19900|true|true|0|false
+  NA|signature-only|swap-8-late|interface-or-guarantee-not-comparable
+  DEPLOY|V2|6123794
+  ROW|V2|swap-8-late|274132|19900|true|true|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|swap-8-late|271841|19900|true|true|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|swap-8-late|266739|19900|true|true|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|swap-8-late|264272|19900|true|true|0|false
+  NA|signature-only|swap-8-early|interface-or-guarantee-not-comparable
+  DEPLOY|V2|6123794
+  ROW|V2|swap-8-early|267130|19900|true|true|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|swap-8-early|267017|19900|true|true|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|swap-8-early|265959|19900|true|true|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|swap-8-early|264272|19900|true|true|0|false
+  NA|signature-only|ordered-batch|interface-or-guarantee-not-comparable
+  DEPLOY|V2|6123794
+  ROW|V2|ordered-batch|107656|0|true|true|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|ordered-batch|107656|0|true|true|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|ordered-batch|107656|0|true|true|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|ordered-batch|107758|0|true|true|0|false
+  DEPLOY|signature-only|363048
+  ROW|signature-only|invalid-signature|9417|0|false|false|0|false
+  DEPLOY|V2|6123794
+  ROW|V2|invalid-signature|33572|0|false|false|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|invalid-signature|33572|0|false|false|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|invalid-signature|33572|0|false|false|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|invalid-signature|33667|0|false|false|0|false
+  DEPLOY|signature-only|363048
+  ROW|signature-only|nonce-replay|5145|0|false|false|0|false
+  DEPLOY|V2|6123794
+  ROW|V2|nonce-replay|12422|0|false|false|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|nonce-replay|12422|0|false|false|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|nonce-replay|12422|0|false|false|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|nonce-replay|12422|0|false|false|0|false
+  NA|signature-only|overspend-rollback|interface-or-guarantee-not-comparable
+  DEPLOY|V2|6123794
+  ROW|V2|overspend-rollback|385320|0|true|false|1|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|overspend-rollback|383029|0|true|false|1|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|overspend-rollback|377927|0|true|false|1|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|overspend-rollback|375460|0|true|false|1|false
+  DEPLOY|signature-only|363048
+  ROW|signature-only|native-target-failure|39342|0|false|false|0|false
+  DEPLOY|V2|6123794
+  ROW|V2|native-target-failure|72929|0|true|false|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|native-target-failure|72929|0|true|false|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|native-target-failure|72929|0|true|false|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|native-target-failure|72997|0|true|false|0|false
+  NA|signature-only|third-strike-quarantine|interface-or-guarantee-not-comparable
+  DEPLOY|V2|6123794
+  ROW|V2|third-strike-quarantine|390242|0|true|false|3|true
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|third-strike-quarantine|387951|0|true|false|3|true
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|third-strike-quarantine|382849|0|true|false|3|true
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|third-strike-quarantine|380382|0|true|false|3|true
+  NA|signature-only|post-quarantine-rejection|interface-or-guarantee-not-comparable
+  DEPLOY|V2|6123794
+  ROW|V2|post-quarantine-rejection|7613|0|false|false|3|true
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|post-quarantine-rejection|7613|0|false|false|3|true
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|post-quarantine-rejection|7613|0|false|false|3|true
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|post-quarantine-rejection|7613|0|false|false|3|true
+  NA|signature-only|wrong-recipient-rollback|interface-or-guarantee-not-comparable
+  DEPLOY|V2|6123794
+  ROW|V2|wrong-recipient-rollback|390461|0|true|false|1|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|wrong-recipient-rollback|388170|0|true|false|1|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|wrong-recipient-rollback|383068|0|true|false|1|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|wrong-recipient-rollback|380601|0|true|false|1|false
+  NA|signature-only|ordered-call-mutation|interface-or-guarantee-not-comparable
+  DEPLOY|V2|6123794
+  ROW|V2|ordered-call-mutation|24468|0|false|false|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|ordered-call-mutation|24468|0|false|false|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|ordered-call-mutation|24468|0|false|false|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|ordered-call-mutation|24570|0|false|false|0|false
+  NA|signature-only|policy-substitution|interface-or-guarantee-not-comparable
+  DEPLOY|V2|6123794
+  ROW|V2|policy-substitution|28562|0|false|false|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|policy-substitution|28562|0|false|false|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|policy-substitution|28562|0|false|false|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|policy-substitution|28657|0|false|false|0|false
+  NA|signature-only|wrong-chain|interface-or-guarantee-not-comparable
+  DEPLOY|V2|6123794
+  ROW|V2|wrong-chain|10065|0|false|false|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|wrong-chain|10065|0|false|false|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|wrong-chain|10065|0|false|false|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|wrong-chain|10065|0|false|false|0|false
+  DEPLOY|signature-only|363048
+  ROW|signature-only|unsigned-recipient-mutation|59433|0|true|true|0|false
+  DEPLOY|V2|6123794
+  ROW|V2|unsigned-recipient-mutation|23844|0|false|false|0|false
+  DEPLOY|SCOPE-v1|6182586
+  ROW|SCOPE-v1|unsigned-recipient-mutation|23844|0|false|false|0|false
+  DEPLOY|SCOPE-v1.1|6168751
+  ROW|SCOPE-v1.1|unsigned-recipient-mutation|23844|0|false|false|0|false
+  DEPLOY|SCOPE-v1.2-candidate|6183213
+  ROW|SCOPE-v1.2-candidate|unsigned-recipient-mutation|23939|0|false|false|0|false
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 174.76ms (168.45ms CPU time)
+
+Ran 1 test suite in 176.70ms (174.76ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+2026-11-09T14:30:10.492240Z  WARN evm::traces: failed to flush signature cache err=failed to create file "$HOME/.foundry/cache/signatures": Read-only file system (os error 30)

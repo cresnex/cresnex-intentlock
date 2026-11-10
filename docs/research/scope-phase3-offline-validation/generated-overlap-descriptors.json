@@ -1,0 +1,276 @@
+{
+  "cells": {
+    "batch-high-k2": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.5,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          1.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "batch-high-k4": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.5,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          1.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "batch-high-k8": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.5,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          1.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "batch-low-k2": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.38461538461538464,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "batch-low-k4": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.30434782608695654,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "batch-low-k8": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.2558139534883721,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "batch-medium-k2": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.4000859854829704,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.5
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "batch-medium-k4": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.28609199845380745,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.5
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "batch-medium-k8": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.18242457789059216,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.5
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "transfer-high-k2": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.5,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          1.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "transfer-high-k4": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.5,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          1.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "transfer-high-k8": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.5,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          1.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "transfer-low-k2": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.4285714285714285,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "transfer-low-k4": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.3548387096774194,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "transfer-low-k8": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.29411764705882354,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.0
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "transfer-medium-k2": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.44449995073406245,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.5
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "transfer-medium-k4": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.36387130457482214,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.5
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    },
+    "transfer-medium-k8": {
+      "PO_inter_policy": {
+        "eligible_pairs": 19900,
+        "excluded_pairs": 0,
+        "mean": 0.2672187667034314,
+        "unique_instances": 200,
+        "unit": "base_paper_whole_policy_instance_pairs"
+      },
+      "PO_within_policy": {
+        "means": [
+          0.5
+        ],
+        "unit": "asset_constraint_group_pairs_within_signed_policy"
+      }
+    }
+  },
+  "note": "Workload high/medium/low refers only to within-policy overlap; it does not assert the base-paper inter-policy value.",
+  "origin": "GENERATED_INPUT_PROPERTIES_NOT_MEASURED_RESULTS"
+}

@@ -1,0 +1,11 @@
+{
+  "inspection": "PASS",
+  "exactly_matches_approved_proposal": true,
+  "changed_execution_files": [
+    "web/scripts/scope-phase3-comparative-bridge.mjs",
+    "web/scripts/scope-phase3-comparative-runtime.mjs"
+  ],
+  "behavior": "Matching explicit hash-bound approval permits only selected-input-conformance; candidate paired-pilot independently rejected. Frozen request validation and exact four-trial selection remain in place.",
+  "production_contract_changes": false,
+  "measurement_method_changes": false
+}

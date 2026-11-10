@@ -1,0 +1,66 @@
+[
+  {
+    "name": "scope11-setup-conformance",
+    "exit": 0,
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "name": "scope11-setup-receipts",
+    "exit": 0,
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "name": "scope11-experiment",
+    "exit": 0,
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "name": "scope-phase3-deadline-wait",
+    "exit": 0,
+    "tests": 16,
+    "pass": 16,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "name": "scope-phase3-fixed-fees",
+    "exit": 0,
+    "tests": 21,
+    "pass": 21,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "name": "scope-phase3-latency",
+    "exit": 0,
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "name": "scope-phase3-v2-adapter",
+    "exit": 0,
+    "tests": 35,
+    "pass": 35,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "name": "scope-phase3-comparative-bridge",
+    "exit": 0,
+    "tests": 28,
+    "pass": 28,
+    "fail": 0,
+    "skipped": 0
+  }
+]

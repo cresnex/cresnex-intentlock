@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: new freeze exact replay selections, budgets, environment and disabled research scope
+ok 1 - new freeze exact replay selections, budgets, environment and disabled research scope
+  ---
+  duration_ms: 1244.158779
+  type: 'test'
+  ...
+# Subtest: full in-memory driver runs four diagnostic slots, 14 setup packets and verified sequence resets
+ok 2 - full in-memory driver runs four diagnostic slots, 14 setup packets and verified sequence resets
+  ---
+  duration_ms: 4928.415661
+  type: 'test'
+  ...
+# Subtest: replay driver agrees with all accepted adapter observation checks on synthetic records
+ok 3 - replay driver agrees with all accepted adapter observation checks on synthetic records
+  ---
+  duration_ms: 4597.593183
+  type: 'test'
+  ...
+# Subtest: missing/incorrect execution approval is rejected before factory start
+ok 4 - missing/incorrect execution approval is rejected before factory start
+  ---
+  duration_ms: 1.756641
+  type: 'test'
+  ...
+# Subtest: ordering and extra/unsupported signed packets cannot pass submission gate
+ok 5 - ordering and extra/unsupported signed packets cannot pass submission gate
+  ---
+  duration_ms: 1.836788
+  type: 'test'
+  ...
+# Subtest: stale nonce is rejected without selected submission or second arm
+ok 6 - stale nonce is rejected without selected submission or second arm
+  ---
+  duration_ms: 1870.876318
+  type: 'test'
+  ...
+# Subtest: unexpected nonce consumption or protected balance changes stop subsequent actions
+ok 7 - unexpected nonce consumption or protected balance changes stop subsequent actions
+  ---
+  duration_ms: 4844.781356
+  type: 'test'
+  ...
+# Subtest: multiple null setup receipts poll original hashes without duplicate submissions
+ok 8 - multiple null setup receipts poll original hashes without duplicate submissions
+  ---
+  duration_ms: 4434.137982
+  type: 'test'
+  ...
+# Subtest: missing selected receipt retains original hash and stops without retry
+ok 9 - missing selected receipt retains original hash and stops without retry
+  ---
+  duration_ms: 2272.433262
+  type: 'test'
+  ...
+# Subtest: failed reset and incomplete trace stop next arm and preserve observations
+ok 10 - failed reset and incomplete trace stop next arm and preserve observations
+  ---
+  duration_ms: 5583.639902
+  type: 'test'
+  ...
+# Subtest: contradictory receipt, allowance and replay intent state cannot pass validator
+ok 11 - contradictory receipt, allowance and replay intent state cannot pass validator
+  ---
+  duration_ms: 4508.859929
+  type: 'test'
+  ...
+# Subtest: no journal writes occur during measured intervals; trace is collected after timing
+ok 12 - no journal writes occur during measured intervals; trace is collected after timing
+  ---
+  duration_ms: 4415.020464
+  type: 'test'
+  ...
+# Subtest: entry imports cannot launch Anvil, and old offline adapter live gate stays unchanged
+ok 13 - entry imports cannot launch Anvil, and old offline adapter live gate stays unchanged
+  ---
+  duration_ms: 1.135144
+  type: 'test'
+  ...
+# Subtest: self-rehashed source/setup/selection tampering cannot weaken manifest checks
+ok 14 - self-rehashed source/setup/selection tampering cannot weaken manifest checks
+  ---
+  duration_ms: 1576.149408
+  type: 'test'
+  ...
+# Subtest: setup RPC failure retains original deployment hash and prevents all selected actions
+ok 15 - setup RPC failure retains original deployment hash and prevents all selected actions
+  ---
+  duration_ms: 1675.997557
+  type: 'test'
+  ...
+# Subtest: shutdown verification rejects live PID or retained loopback listener
+ok 16 - shutdown verification rejects live PID or retained loopback listener
+  ---
+  duration_ms: 0.399401
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41989.151212

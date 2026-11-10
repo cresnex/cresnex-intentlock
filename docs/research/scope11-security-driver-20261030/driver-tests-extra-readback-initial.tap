@@ -1,0 +1,393 @@
+(node:49184) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[LOCAL_PATH] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [LOCAL_PATH]
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# Subtest: exact primary ten slots and distinct two-slot target scope; all grants initially false
+ok 1 - exact primary ten slots and distinct two-slot target scope; all grants initially false
+  ---
+  duration_ms: 1016.851323
+  type: 'test'
+  ...
+# Subtest: all source-bound signed inputs, including bad owner signature and ordinary target fixture, verify
+ok 2 - all source-bound signed inputs, including bad owner signature and ordinary target fixture, verify
+  ---
+  duration_ms: 73.041862
+  type: 'test'
+  ...
+# Subtest: full primary in-memory driver retains containment state and produces matched ten outcomes
+not ok 3 - full primary in-memory driver retains containment state and produces matched ten outcomes
+  ---
+  duration_ms: 1167.173766
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async good (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: new facade agrees with accepted pure adapter checks for prepared primary fixtures
+not ok 4 - new facade agrees with accepted pure adapter checks for prepared primary fixtures
+  ---
+  duration_ms: 1133.524709
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async good (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: native baseline includes funded recipient and charges actual receipt gas to agent only
+not ok 5 - native baseline includes funded recipient and charges actual receipt gas to agent only
+  ---
+  duration_ms: 1173.996522
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async good (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: missing actual provisional writes, allowance exercise, or isolated revert is not rollback proof
+not ok 6 - missing actual provisional writes, allowance exercise, or isolated revert is not rollback proof
+  ---
+  duration_ms: 1117.083346
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async good (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: unexpected balances, allowances and raw storage are rejected
+not ok 7 - unexpected balances, allowances and raw storage are rejected
+  ---
+  duration_ms: 1156.479643
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async good (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: incorrect strikes, threshold and early/late quarantine are rejected
+not ok 8 - incorrect strikes, threshold and early/late quarantine are rejected
+  ---
+  duration_ms: 1142.909204
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async good (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: records must match exact binding and persist through later violations and denial
+not ok 9 - records must match exact binding and persist through later violations and denial
+  ---
+  duration_ms: 1149.437792
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async good (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: authentication failure never consumes signed nonce, strikes or evidence
+not ok 10 - authentication failure never consumes signed nonce, strikes or evidence
+  ---
+  duration_ms: 1165.124419
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async good (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: post-quarantine denial leaves fresh signed nonce unused and prior three records intact
+not ok 11 - post-quarantine denial leaves fresh signed nonce unused and prior three records intact
+  ---
+  duration_ms: 1169.849072
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async good (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ordinary target failure consumes intent but never adds policy strike/evidence
+not ok 12 - ordinary target failure consumes intent but never adds policy strike/evidence
+  ---
+  duration_ms: 1156.588625
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ordinary target error and failure hash cannot be substituted by policy violation
+not ok 13 - ordinary target error and failure hash cannot be substituted by policy violation
+  ---
+  duration_ms: 1174.169607
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: wrong approval, replay grant and target grant cannot enable primary actions
+ok 14 - wrong approval, replay grant and target grant cannot enable primary actions
+  ---
+  duration_ms: 0.732979
+  type: 'test'
+  ...
+# Subtest: source/selection/runtime/fee mutations cannot pass a self-rehashed freeze
+ok 15 - source/selection/runtime/fee mutations cannot pass a self-rehashed freeze
+  ---
+  duration_ms: 5158.724037
+  type: 'test'
+  ...
+# Subtest: out-of-order sequences, extra actions and concurrent duplicate submissions fail closed
+ok 16 - out-of-order sequences, extra actions and concurrent duplicate submissions fail closed
+  ---
+  duration_ms: 7.325251
+  type: 'test'
+  ...
+# Subtest: incomplete receipts, source trace contradictions and missing timing cannot pass
+not ok 17 - incomplete receipts, source trace contradictions and missing timing cannot pass
+  ---
+  duration_ms: 1168.016233
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async good (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: driver stops on nonce, protected-state, missing-receipt and reset failures
+ok 18 - driver stops on nonce, protected-state, missing-receipt and reset failures
+  ---
+  duration_ms: 7006.165826
+  type: 'test'
+  ...
+# Subtest: delayed setup receipts poll the original transaction without resubmission
+not ok 19 - delayed setup receipts poll the original transaction without resubmission
+  ---
+  duration_ms: 1158.570753
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: live capability cannot be spoofed in offline implementation
+ok 20 - live capability cannot be spoofed in offline implementation
+  ---
+  duration_ms: 0.246001
+  type: 'test'
+  ...
+# Subtest: all native and protected economic projections match across implementations
+not ok 21 - all native and protected economic projections match across implementations
+  ---
+  duration_ms: 1144.887262
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async good (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: missing retained evidence in a completed violation stops later sequences without retry
+not ok 22 - missing retained evidence in a completed violation stops later sequences without retry
+  ---
+  duration_ms: 1176.275403
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    Object.<anonymous> (file://[LOCAL_PATH])
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ordinary failure record absence requires getter and all raw record slots
+not ok 23 - ordinary failure record absence requires getter and all raw record slots
+  ---
+  duration_ms: 1179.392984
+  type: 'test'
+  location: '[LOCAL_PATH]'
+  failureType: 'testCodeFailure'
+  error: 'missing/nonempty ordinary-failure policy record readback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file://[LOCAL_PATH])
+    verifyNonpolicyEvidence (file://[LOCAL_PATH])
+    file://[LOCAL_PATH]
+    async limited (file://[LOCAL_PATH])
+    async runSecurityDriver (file://[LOCAL_PATH])
+    async execute (file://[LOCAL_PATH])
+    async TestContext.<anonymous> (file://[LOCAL_PATH])
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 7
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31807.670623

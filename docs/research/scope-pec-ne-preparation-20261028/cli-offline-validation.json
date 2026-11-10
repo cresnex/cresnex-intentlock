@@ -1,0 +1,81 @@
+{
+  "schema": "offline-pec-ne-preparation-v1",
+  "status": "VALIDATED_FIXTURE_OR_PARTIAL_EVIDENCE_NOT_CERTIFIED",
+  "origin": "SYNTHETIC_FIXTURE",
+  "baseline": "D",
+  "provenance": {
+    "bundleSha256": "b5871be853c4dcd5d1ba0500bd63e7790802a4d439cb3f9b6bb7eb29a31fd182",
+    "compilerInputSha256": "f8b5ac4dcf592c56b6d4304ad6aa13dfcf85363032275d7dcc78f7b6d7d073ce",
+    "compilerOutputSha256": "bea2e19de48963c9b37396ba7042382a27d772a39dbde144fea639f1f2dc3f8a",
+    "runtimeHashes": [
+      "0xa3ff6918d6ac8f93d9cad75f0e7a3f6a4631755a1ebb87b83d5559213cf11c5c",
+      "0xc5dc87e2fc19cbb59d2ff6c06f8aaf6520d7ce3add28c8462c65ccfa16db86cf"
+    ],
+    "traceSha256": "76a1cd847813332c7ca53ba650befc2aa6febcf6795d797f6ffd2c7edc961f94"
+  },
+  "gas": {
+    "receiptTransactionGas": "21018",
+    "grossExecutionGas": "18",
+    "intrinsicGas": "21000",
+    "refundApplied": "0",
+    "boundaries": {
+      "authorization": "0",
+      "policy_predicate": "8",
+      "policy_support": "10",
+      "execution": "0",
+      "rollback": "0",
+      "evidence": "0",
+      "quarantine": "0",
+      "shared": "0",
+      "unassigned": "0"
+    },
+    "partialPolicyOpcodeGas": "8",
+    "completePEC": null,
+    "policyAllocatedETH": null,
+    "totalTransactionFeeWei": "42036000000000"
+  },
+  "NE": {
+    "unit": "semantic-policy-stage-start",
+    "policyId": "SYNTHETIC-POLICY",
+    "observedDeclaredEvaluationStarts": 1,
+    "completeWorkloadNE": null,
+    "counts": {
+      "evaluation_start": 1,
+      "external_entry": 1,
+      "internal_helper": 0,
+      "predicate_check": 1
+    },
+    "events": [
+      {
+        "index": 1,
+        "frameStart": 1,
+        "id": "validateShape",
+        "kind": "evaluation_start",
+        "codeHash": "0xc5dc87e2fc19cbb59d2ff6c06f8aaf6520d7ce3add28c8462c65ccfa16db86cf",
+        "pc": 0
+      },
+      {
+        "index": 1,
+        "frameStart": 1,
+        "id": "validate-shape",
+        "kind": "external_entry",
+        "codeHash": "0xc5dc87e2fc19cbb59d2ff6c06f8aaf6520d7ce3add28c8462c65ccfa16db86cf",
+        "pc": 0
+      },
+      {
+        "index": 4,
+        "frameStart": 1,
+        "id": "atom-11",
+        "kind": "predicate_check",
+        "codeHash": "0xc5dc87e2fc19cbb59d2ff6c06f8aaf6520d7ce3add28c8462c65ccfa16db86cf",
+        "pc": 3
+      }
+    ]
+  },
+  "certificationBlockers": [
+    "Independent compiler/source/PC ownership and dynamic-entry coverage review required.",
+    "Oracle and trace completeness must be independently established, not self-attested.",
+    "Synthetic fixtures do not certify real deployed code.",
+    "Shared/opaque/refund and storage-context costs remain separate; no net policy fee allocated."
+  ]
+}

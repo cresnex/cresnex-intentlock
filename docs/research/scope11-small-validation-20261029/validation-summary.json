@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "contract_tests": {
+    "Success": 551,
+    "Skipped": 1
+  },
+  "node_tests_passed": 227,
+  "preexisting_files_unchanged": 2651,
+  "git_refs_unchanged": true,
+  "workflow": {
+    "MemoryMax": "4G",
+    "MemorySwapMax": 0,
+    "threads": 1
+  },
+  "initial_fixture_failure": "viem refused to sign tip-above-cap negative fixture; corrected fixture to valid unapproved cap without changing any guard. Initial log preserved.",
+  "evidence": {
+    "node-summary.json": "2c9cc79c125f1009a2a9c76e6b4633609172a99df90e702c9e74c6284d7248c7",
+    "contract-tests.json": "3813d695b9a9da659814a0644f097c65560fce4ac43f6e4637c9543c7744afbf",
+    "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint.log": "b6ea64bb5df4229fda8a4d23e002e8826af7c0cc796c34bb00139a79e47cc7d9",
+    "typecheck.log": "dc7a115073f33a811b93636c7535f0c306ef184d37ca5b51ed9bfe40c425b046",
+    "build.log": "98dc9b6baf178f9d6e1701c5a2675321196d93016ee76bb4de3c919818a9a1ca",
+    "activation-reviewed.patch": "6ce1be708483bbcdad3a0c07552b61e47453588be30c9902c5b8813fb5cb74d5",
+    "activation-review.json": "8af590ab4d1abc9b057c44e1fe502f2d0327b2ffa4192fdfe1655aaedbbf3171"
+  }
+}

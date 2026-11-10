@@ -1,0 +1,26 @@
+{
+  "schema": "scope-abcd-security-cohorts-v1",
+  "origin": "PREPARED_UNEXECUTED_SECURITY_DEFINITIONS",
+  "common_invariants": [
+    "chain, owned loopback configuration, artifact/runtime hashes and deployment identities match each baseline's pinned fixture",
+    "owner and agent identities remain unchanged; no pending transactions at reset boundaries",
+    "allowances and native owner/account balances remain unchanged; agent native delta equals negative actual receipt gas times effective gas price",
+    "outer sender nonce increments once per mined diagnostic transaction, including reverted transactions",
+    "only the declared intent nonce may change; all earlier evidence remains identical",
+    "protected token balances must match prescribed target effects, or remain unchanged for rejection/rollback",
+    "unsupported containment/evidence invariants are N/A, never fabricated zero observations",
+    "restore complete arm-local pre-state after each cohort; preserve sequential state inside replay/evidence/quarantine cohorts"
+  ],
+  "cohorts": [
+    {"id":"legitimate","reference":"PILOT-01","steps":["authorized_transfer"],"required":"exact token debit/credit and ordered target effects; consumed intent nonce; no new violation"},
+    {"id":"authentication","reference":"PILOT-01 plus separately declared wrong-owner signature mutation","steps":["bad_signature"],"required":"outer revert with baseline-specific authorization error; no protected effects or intent nonce consumption"},
+    {"id":"precondition","reference":"PILOT-03; narrower comparability than original pilot applicability","steps":["overspend"],"required":"A cannot represent a signed spend cap and is N/A in this security comparison; B/C revert before effects with nonce unused; D rejects with retained code-1 evidence and consumed nonce"},
+    {"id":"postcondition","reference":"additive Transfer minimum-receive definition; not a rewrite of frozen PILOT-05 Swap","steps":["insufficient_receive"],"required":"A/B/C cannot represent the minimum-output condition and are N/A; D has code-2 retained evidence, consumed nonce and observed inner writes followed by rollback"},
+    {"id":"replay","reference":"PILOT-07 exact same signed outer-call packet","steps":["authorized_transfer","exact_replay"],"required":"first call completes; identical account calldata/signature replay reverts, preserves consumed intent nonce and all protected state; outer sender nonce still increments"},
+    {"id":"evidence","reference":"existing V2 retained-violation implementation","steps":["overspend","overspend"],"required":"D-only: distinct intent nonces, two persistent matching event/storage records and strikes 1 then 2; no inner effects; no reset between steps"},
+    {"id":"quarantine","reference":"existing three-strike V2 Anvil integration definition","steps":["insufficient_receive","insufficient_receive","insufficient_receive","quarantined_attempt"],"required":"D-only: three code-2 violations restore protected balances, retain all records, reach strike 3/quarantine, then deny a fresh authorized attempt without consuming its intent nonce or adding a strike"},
+    {"id":"target_failure","reference":"existing ordinary-target-failure V2 integration definition","steps":["insufficient_token_balance"],"required":"policy-authorized transfer exceeds token balance; A/B/C revert with nonce unused; D returns ExecutionFailed with consumed nonce and no strike/evidence; never count as an attack rejection"}
+  ],
+  "unsupported": {"A":["precondition","postcondition","evidence","quarantine"],"B":["postcondition","evidence","quarantine"],"C":["postcondition","evidence","quarantine"],"D":[]},
+  "scope_limits": ["mock standard ERC-20 Transfer only", "no full corpus, stateful module, owner-recovery or nonstandard-token certification", "fixture validation is not a research measurement", "full PEC and whole-program NE remain N/A"]
+}

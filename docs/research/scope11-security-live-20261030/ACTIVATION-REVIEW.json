@@ -1,0 +1,11 @@
+{
+  "activation": "Separate exact-scope grant; no covered source change",
+  "freeze_id": "2702f54bb455702d3784b5771d263e6b6d6d9224531689530ea620aa84944ad7",
+  "source_changes": false,
+  "successor_required": false,
+  "selected": 10,
+  "setup": 28,
+  "chains": 4,
+  "optional_target_failure_authorized": false,
+  "approval_basis": "Explicit human response in this chat: Approve exactly the 10-action /28-setup conformance batch"
+}

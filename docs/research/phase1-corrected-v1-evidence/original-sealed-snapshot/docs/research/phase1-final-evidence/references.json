@@ -1,0 +1,33 @@
+{
+  "verification": "primary institutional/paper/standard sources opened during handoff preparation",
+  "references": [
+    {
+      "work": "Akhtar et al. 2024",
+      "doi": "10.1109/TDSC.2024.3356811",
+      "source": "https://orca.cardiff.ac.uk/id/eprint/165872/",
+      "role": "selected conceptual policy-enforcement base; historical code lineage NOT established"
+    },
+    {
+      "work": "EIP-712",
+      "source": "https://eips.ethereum.org/EIPS/eip-712",
+      "role": "actual typed-signature standard; excludes built-in replay protection"
+    },
+    {
+      "work": "Solythesis PLDI 2020",
+      "doi": "10.1145/3385412.3385982",
+      "source": "https://www.cs.toronto.edu/~fanl/papers/solythesis-pldi20.pdf",
+      "role": "runtime invariant/source instrumentation comparison; not reimplemented"
+    },
+    {
+      "work": "SODA NDSS 2020",
+      "doi": "10.14722/ndss.2020.24449",
+      "source": "https://www.ndss-symposium.org/wp-content/uploads/2020/02/24449-paper.pdf",
+      "role": "runtime detection comparison; not reimplemented"
+    },
+    {
+      "work": "EIP-140",
+      "source": "https://eips.ethereum.org/EIPS/eip-140",
+      "role": "actual EVM rollback platform semantics"
+    }
+  ]
+}

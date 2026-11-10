@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "reviewed_before_apply": true,
+  "allowed_changes": [
+    "approval-scoped freeze/dispatch",
+    "exact signed-input and six-action sequence gate",
+    "fresh output paths",
+    "completion/reset/shutdown guard"
+  ],
+  "setup_and_state_functions_byte_identical": true,
+  "selected_measurement_block_byte_identical": true,
+  "production_sources_changed": false,
+  "scenario_or_fee_changes": false,
+  "proposal_patch_sha256": "9f6c45b98cf701c023b64b9942f8fce2e4a1ad6fd1fffd624a20760526be30b4"
+}

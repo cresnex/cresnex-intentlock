@@ -1,0 +1,44 @@
+TAP version 13
+# Subtest: predicted fixture is deterministic, public-only and not deployed
+ok 1 - predicted fixture is deterministic, public-only and not deployed
+  ---
+  duration_ms: 827.910369
+  type: 'test'
+  ...
+# Subtest: canonical signed Transfer preserves eight duplicate signed constraints
+ok 2 - canonical signed Transfer preserves eight duplicate signed constraints
+  ---
+  duration_ms: 286.941408
+  type: 'test'
+  ...
+# Subtest: Batch preserves both target calls and allowBatch commitment
+ok 3 - Batch preserves both target calls and allowBatch commitment
+  ---
+  duration_ms: 274.709806
+  type: 'test'
+  ...
+# Subtest: input integrity and semantic mutations fail before signing
+ok 4 - input integrity and semantic mutations fail before signing
+  ---
+  duration_ms: 404.7837
+  type: 'test'
+  ...
+# Subtest: repeated offline binding is byte-identical across paired arms
+ok 5 - repeated offline binding is byte-identical across paired arms
+  ---
+  duration_ms: 431.572742
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2242.156849
+(node:20602) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[LOCAL_PATH] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [LOCAL_PATH]
+(Use `node --trace-warnings ...` to show where the warning was created)

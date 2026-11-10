@@ -1,0 +1,7 @@
+{"status":"PASS","files":19,"filename":"cresnex-intentlock-0.0.1-rc.0.tgz","integrity":"sha512-q6MxGl66Sd3qSXgnOwoVSCRItIprwaH26CfqKu3ZXimGZX072i68FD/3FtgwLaHiCaO7qZqU8Q1cK4G2Vo+egw=="}
+
+up to date in 131ms
+
+added 20 packages in 1s
+PASS clean consumer ESM imports, execution of createIntent/hashIntent and explicit unsupported CJS require
+PASS: clean temporary npm tarball consumer runtime and strict TypeScript declarations

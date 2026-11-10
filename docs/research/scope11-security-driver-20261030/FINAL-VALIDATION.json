@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "branch": "research/scope",
+  "preserved_files": 3000,
+  "refs_unchanged": true,
+  "production_or_candidate_changes": false,
+  "actual_chain_launches": 0,
+  "actual_transactions": 0,
+  "execution_approved": false,
+  "final_freezes": [
+    "2702f54bb455702d3784b5771d263e6b6d6d9224531689530ea620aa84944ad7",
+    "5eb365f06cc57dd494640ca0c60211007a62afe0b50016378caa70054fd841be"
+  ]
+}

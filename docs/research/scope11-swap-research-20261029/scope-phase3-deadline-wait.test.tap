@@ -1,0 +1,108 @@
+TAP version 13
+# Subtest: early wakeups satisfy a single monotonic poll deadline without another transaction/query
+ok 1 - early wakeups satisfy a single monotonic poll deadline without another transaction/query
+  ---
+  duration_ms: 2.953668
+  type: 'test'
+  ...
+# Subtest: late wakeups satisfy a single monotonic poll deadline without another transaction/query
+ok 2 - late wakeups satisfy a single monotonic poll deadline without another transaction/query
+  ---
+  duration_ms: 0.347593
+  type: 'test'
+  ...
+# Subtest: multiple partial wakeups satisfy a single monotonic poll deadline without another transaction/query
+ok 3 - multiple partial wakeups satisfy a single monotonic poll deadline without another transaction/query
+  ---
+  duration_ms: 0.378611
+  type: 'test'
+  ...
+# Subtest: no-progress scheduler is bounded and preserves all 32 wake records before throwing
+ok 4 - no-progress scheduler is bounded and preserves all 32 wake records before throwing
+  ---
+  duration_ms: 2.119025
+  type: 'test'
+  ...
+# Subtest: overall budget is never extended to satisfy a later 25-ms poll deadline
+ok 5 - overall budget is never extended to satisfy a later 25-ms poll deadline
+  ---
+  duration_ms: 0.881532
+  type: 'test'
+  ...
+# Subtest: late scheduler wake beyond observation budget fails with requested and observed durations
+ok 6 - late scheduler wake beyond observation budget fails with requested and observed durations
+  ---
+  duration_ms: 0.412969
+  type: 'test'
+  ...
+# Subtest: receipt deadline is anchored to acknowledgement, not reset on observer entry
+ok 7 - receipt deadline is anchored to acknowledgement, not reset on observer entry
+  ---
+  duration_ms: 0.753653
+  type: 'test'
+  ...
+# Subtest: post-submission RPC failure is persisted only after timing stops and is never classified unsent
+ok 8 - post-submission RPC failure is persisted only after timing stops and is never classified unsent
+  ---
+  duration_ms: 0.915337
+  type: 'test'
+  ...
+# Subtest: persistence failure retains original timing failure and pending records without retry
+ok 9 - persistence failure retains original timing failure and pending records without retry
+  ---
+  duration_ms: 0.874111
+  type: 'test'
+  ...
+# Subtest: clock regression retains offending sample and partial wake before propagating
+ok 10 - clock regression retains offending sample and partial wake before propagating
+  ---
+  duration_ms: 0.790116
+  type: 'test'
+  ...
+# Subtest: unacknowledged broadcast failure remains outcome-unknown, not incorrectly unsent
+ok 11 - unacknowledged broadcast failure remains outcome-unknown, not incorrectly unsent
+  ---
+  duration_ms: 0.265962
+  type: 'test'
+  ...
+# Subtest: wrong or missing receipt identity retains submitted state and failure evidence
+ok 12 - wrong or missing receipt identity retains submitted state and failure evidence
+  ---
+  duration_ms: 0.511018
+  type: 'test'
+  ...
+# Subtest: multiple early wakes do not issue another receipt query before response+25 ms
+ok 13 - multiple early wakes do not issue another receipt query before response+25 ms
+  ---
+  duration_ms: 0.402896
+  type: 'test'
+  ...
+# Subtest: late RPC cannot silently extend the final observation budget
+ok 14 - late RPC cannot silently extend the final observation budget
+  ---
+  duration_ms: 0.350028
+  type: 'test'
+  ...
+# Subtest: hung poll sleep has a hard abort and retained failure telemetry
+ok 15 - hung poll sleep has a hard abort and retained failure telemetry
+  ---
+  duration_ms: 1.111861
+  type: 'test'
+  ...
+# Subtest: historical timing remains readable but cannot satisfy the new frozen profile
+ok 16 - historical timing remains readable but cannot satisfy the new frozen profile
+  ---
+  duration_ms: 3.386911
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39.58964
+(node:10389) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

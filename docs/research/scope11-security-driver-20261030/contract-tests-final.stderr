@@ -1,0 +1,6 @@
+Running as unit: run-p46005-i46006.service; invocation ID: b54f7f47cb7e4e7c97656ddc0d1dbb20
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 45.354s
+             CPU time consumed: 45.280s
+                   Memory peak: 1001.6M (swap: 0B)

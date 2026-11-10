@@ -1,0 +1,30 @@
+{
+  "slither": {
+    "status": "NOT RUN",
+    "reason": "Executable unavailable in the execution environment"
+  },
+  "aderyn": {
+    "status": "NOT RUN",
+    "reason": "Executable unavailable in the execution environment"
+  },
+  "halmos": {
+    "status": "NOT RUN",
+    "reason": "Executable unavailable in the execution environment"
+  },
+  "certoraRun": {
+    "status": "NOT RUN",
+    "reason": "Executable unavailable in the execution environment"
+  },
+  "certora-autosetup": {
+    "status": "NOT RUN",
+    "reason": "Executable unavailable in the execution environment"
+  },
+  "uv": {
+    "status": "NOT RUN",
+    "reason": "Executable unavailable in the execution environment"
+  },
+  "npm": {
+    "status": "NOT RUN",
+    "reason": "Executable unavailable in the execution environment"
+  }
+}

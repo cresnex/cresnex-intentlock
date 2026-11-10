@@ -1,0 +1,416 @@
+{
+  "status": "COMPLETE",
+  "freeze": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590",
+  "slots": [
+    {
+      "slot": 1,
+      "id": "scope11/swap-k2-early/V2",
+      "arm": "V2",
+      "status": "VERIFIED",
+      "receipt_gas": 222366,
+      "reason": null,
+      "receipt_status": "success",
+      "hash": "0x9b9494a73e5129bb0c534dcc76c6d425b8084d6434047ff94717a11973e839e3",
+      "reset_verified": true,
+      "shutdown_verified": true,
+      "latency": {
+        "schema": "scope-latency-summary-v1",
+        "submission_ns": "8363430",
+        "receipt_observation_ns": "40213587",
+        "broadcast_to_receipt_ns": "48577017",
+        "total_processing_ns": "462309975",
+        "preparation_ns": "132073681",
+        "signing_ns": "1194757",
+        "post_state_validation_ns": "270245810",
+        "mining_latency_ns": null,
+        "submission_ms": 8.36343,
+        "receipt_observation_ms": 40.213587,
+        "total_processing_ms": 462.309975,
+        "availability_bracket": {
+          "last_absent_query_start_ns": "666150806870",
+          "first_present_response_end_ns": "666190978578",
+          "interpretation": "RPC receipt availability only; not exact mining/inclusion time"
+        }
+      },
+      "selected_queries": 2,
+      "selected_waits": [
+        {
+          "start_ns": "666151864563",
+          "entered_ns": "666152203764",
+          "end_ns": "666177581092",
+          "deadline_ns": "666176864563",
+          "overall_deadline_ns": "676150779761",
+          "requested_ms": 25,
+          "requested_duration_ns": "25000000",
+          "elapsed_ns": "25716529",
+          "wakeups": [
+            {
+              "start_ns": "666152203764",
+              "end_ns": "666177581092",
+              "requested_ms": 25,
+              "elapsed_ns": "25377328",
+              "error": null
+            }
+          ],
+          "status": "SATISFIED",
+          "error": null,
+          "transaction_hash": "0x9b9494a73e5129bb0c534dcc76c6d425b8084d6434047ff94717a11973e839e3"
+        }
+      ],
+      "paid_fee_wei": "444732000000000",
+      "intrinsic_gas": 36584,
+      "setup_receipts": 7,
+      "outcome": "LEGITIMATE_SUCCESS"
+    },
+    {
+      "slot": 2,
+      "id": "scope11/swap-k2-early/V1.1",
+      "arm": "V1.1",
+      "status": "VERIFIED",
+      "receipt_gas": 221195,
+      "reason": null,
+      "receipt_status": "success",
+      "hash": "0x9b9494a73e5129bb0c534dcc76c6d425b8084d6434047ff94717a11973e839e3",
+      "reset_verified": true,
+      "shutdown_verified": true,
+      "latency": {
+        "schema": "scope-latency-summary-v1",
+        "submission_ns": "7921477",
+        "receipt_observation_ns": "39478771",
+        "broadcast_to_receipt_ns": "47400248",
+        "total_processing_ns": "387223135",
+        "preparation_ns": "108467721",
+        "signing_ns": "1124170",
+        "post_state_validation_ns": "222195962",
+        "mining_latency_ns": null,
+        "submission_ms": 7.921477,
+        "receipt_observation_ms": 39.478771,
+        "total_processing_ms": 387.223135,
+        "availability_bracket": {
+          "last_absent_query_start_ns": "667879311864",
+          "first_present_response_end_ns": "667918745476",
+          "interpretation": "RPC receipt availability only; not exact mining/inclusion time"
+        }
+      },
+      "selected_queries": 2,
+      "selected_waits": [
+        {
+          "start_ns": "667880103328",
+          "entered_ns": "667880139740",
+          "end_ns": "667905700453",
+          "deadline_ns": "667905103328",
+          "overall_deadline_ns": "677879277904",
+          "requested_ms": 25,
+          "requested_duration_ns": "25000000",
+          "elapsed_ns": "25597125",
+          "wakeups": [
+            {
+              "start_ns": "667880139740",
+              "end_ns": "667905700453",
+              "requested_ms": 25,
+              "elapsed_ns": "25560713",
+              "error": null
+            }
+          ],
+          "status": "SATISFIED",
+          "error": null,
+          "transaction_hash": "0x9b9494a73e5129bb0c534dcc76c6d425b8084d6434047ff94717a11973e839e3"
+        }
+      ],
+      "paid_fee_wei": "442390000000000",
+      "intrinsic_gas": 36584,
+      "setup_receipts": 7,
+      "outcome": "LEGITIMATE_SUCCESS"
+    },
+    {
+      "slot": 3,
+      "id": "scope11/swap-k8-late/V1.1",
+      "arm": "V1.1",
+      "status": "VERIFIED",
+      "receipt_gas": 292883,
+      "reason": null,
+      "receipt_status": "success",
+      "hash": "0xb90c3e3c9b078226c0b507770e2e8cd4fee9f17cec3fe7fd481ee2def1c47397",
+      "reset_verified": true,
+      "shutdown_verified": true,
+      "latency": {
+        "schema": "scope-latency-summary-v1",
+        "submission_ns": "8555656",
+        "receipt_observation_ns": "46620076",
+        "broadcast_to_receipt_ns": "55175732",
+        "total_processing_ns": "523720917",
+        "preparation_ns": "121495845",
+        "signing_ns": "1273860",
+        "post_state_validation_ns": "328918982",
+        "mining_latency_ns": null,
+        "submission_ms": 8.555656,
+        "receipt_observation_ms": 46.620076,
+        "total_processing_ms": 523.720917,
+        "availability_bracket": {
+          "last_absent_query_start_ns": "669619648894",
+          "first_present_response_end_ns": "669666238127",
+          "interpretation": "RPC receipt availability only; not exact mining/inclusion time"
+        }
+      },
+      "selected_queries": 2,
+      "selected_waits": [
+        {
+          "start_ns": "669620562088",
+          "entered_ns": "669620591582",
+          "end_ns": "669645707183",
+          "deadline_ns": "669645562088",
+          "overall_deadline_ns": "679619627864",
+          "requested_ms": 25,
+          "requested_duration_ns": "25000000",
+          "elapsed_ns": "25145095",
+          "wakeups": [
+            {
+              "start_ns": "669620591582",
+              "end_ns": "669645707183",
+              "requested_ms": 25,
+              "elapsed_ns": "25115601",
+              "error": null
+            }
+          ],
+          "status": "SATISFIED",
+          "error": null,
+          "transaction_hash": "0xb90c3e3c9b078226c0b507770e2e8cd4fee9f17cec3fe7fd481ee2def1c47397"
+        }
+      ],
+      "paid_fee_wei": "585766000000000",
+      "intrinsic_gas": 43244,
+      "setup_receipts": 7,
+      "outcome": "LEGITIMATE_SUCCESS"
+    },
+    {
+      "slot": 4,
+      "id": "scope11/swap-k8-late/V2",
+      "arm": "V2",
+      "status": "VERIFIED",
+      "receipt_gas": 300276,
+      "reason": null,
+      "receipt_status": "success",
+      "hash": "0xb90c3e3c9b078226c0b507770e2e8cd4fee9f17cec3fe7fd481ee2def1c47397",
+      "reset_verified": true,
+      "shutdown_verified": true,
+      "latency": {
+        "schema": "scope-latency-summary-v1",
+        "submission_ns": "8620590",
+        "receipt_observation_ns": "43881596",
+        "broadcast_to_receipt_ns": "52502186",
+        "total_processing_ns": "378222899",
+        "preparation_ns": "106881022",
+        "signing_ns": "1278286",
+        "post_state_validation_ns": "208161517",
+        "mining_latency_ns": null,
+        "submission_ms": 8.62059,
+        "receipt_observation_ms": 43.881596,
+        "total_processing_ms": 378.222899,
+        "availability_bracket": {
+          "last_absent_query_start_ns": "671322239605",
+          "first_present_response_end_ns": "671366091403",
+          "interpretation": "RPC receipt availability only; not exact mining/inclusion time"
+        }
+      },
+      "selected_queries": 2,
+      "selected_waits": [
+        {
+          "start_ns": "671323033738",
+          "entered_ns": "671323064007",
+          "end_ns": "671348747178",
+          "deadline_ns": "671348033738",
+          "overall_deadline_ns": "681322219187",
+          "requested_ms": 25,
+          "requested_duration_ns": "25000000",
+          "elapsed_ns": "25713440",
+          "wakeups": [
+            {
+              "start_ns": "671323064007",
+              "end_ns": "671348747178",
+              "requested_ms": 25,
+              "elapsed_ns": "25683171",
+              "error": null
+            }
+          ],
+          "status": "SATISFIED",
+          "error": null,
+          "transaction_hash": "0xb90c3e3c9b078226c0b507770e2e8cd4fee9f17cec3fe7fd481ee2def1c47397"
+        }
+      ],
+      "paid_fee_wei": "600552000000000",
+      "intrinsic_gas": 43244,
+      "setup_receipts": 7,
+      "outcome": "LEGITIMATE_SUCCESS"
+    },
+    {
+      "slot": 5,
+      "id": "scope11/reject-missing-input-k8/V2",
+      "arm": "V2",
+      "status": "VERIFIED",
+      "receipt_gas": 80878,
+      "reason": null,
+      "receipt_status": "reverted",
+      "hash": "0x67b27a01e0dbab84c739cfe74aea494f8c3123c78508e29eb97cf33db0560c46",
+      "reset_verified": true,
+      "shutdown_verified": true,
+      "latency": {
+        "schema": "scope-latency-summary-v1",
+        "submission_ns": "8161439",
+        "receipt_observation_ns": "34154413",
+        "broadcast_to_receipt_ns": "42315852",
+        "total_processing_ns": "397602005",
+        "preparation_ns": "129939332",
+        "signing_ns": "1248629",
+        "post_state_validation_ns": "219555838",
+        "mining_latency_ns": null,
+        "submission_ms": 8.161439,
+        "receipt_observation_ms": 34.154413,
+        "total_processing_ms": 397.602005,
+        "availability_bracket": {
+          "last_absent_query_start_ns": "673009408207",
+          "first_present_response_end_ns": "673043519564",
+          "interpretation": "RPC receipt availability only; not exact mining/inclusion time"
+        }
+      },
+      "selected_queries": 2,
+      "selected_waits": [
+        {
+          "start_ns": "673010274196",
+          "entered_ns": "673010292036",
+          "end_ns": "673035761722",
+          "deadline_ns": "673035274196",
+          "overall_deadline_ns": "683009377313",
+          "requested_ms": 25,
+          "requested_duration_ns": "25000000",
+          "elapsed_ns": "25487526",
+          "wakeups": [
+            {
+              "start_ns": "673010292036",
+              "end_ns": "673035761722",
+              "requested_ms": 25,
+              "elapsed_ns": "25469686",
+              "error": null
+            }
+          ],
+          "status": "SATISFIED",
+          "error": null,
+          "transaction_hash": "0x67b27a01e0dbab84c739cfe74aea494f8c3123c78508e29eb97cf33db0560c46"
+        }
+      ],
+      "paid_fee_wei": "161756000000000",
+      "intrinsic_gas": 43232,
+      "setup_receipts": 7,
+      "outcome": "STRUCTURAL_POLICY_REJECTION_BEFORE_OWNER_RECOVERY"
+    },
+    {
+      "slot": 6,
+      "id": "scope11/reject-missing-input-k8/V1.1",
+      "arm": "V1.1",
+      "status": "VERIFIED",
+      "receipt_gas": 77806,
+      "reason": null,
+      "receipt_status": "reverted",
+      "hash": "0x67b27a01e0dbab84c739cfe74aea494f8c3123c78508e29eb97cf33db0560c46",
+      "reset_verified": true,
+      "shutdown_verified": true,
+      "latency": {
+        "schema": "scope-latency-summary-v1",
+        "submission_ns": "8167789",
+        "receipt_observation_ns": "33037232",
+        "broadcast_to_receipt_ns": "41205021",
+        "total_processing_ns": "436821769",
+        "preparation_ns": "117333320",
+        "signing_ns": "1296897",
+        "post_state_validation_ns": "271791251",
+        "mining_latency_ns": null,
+        "submission_ms": 8.167789,
+        "receipt_observation_ms": 33.037232,
+        "total_processing_ms": 436.821769,
+        "availability_bracket": {
+          "last_absent_query_start_ns": "674803857018",
+          "first_present_response_end_ns": "674836863623",
+          "interpretation": "RPC receipt availability only; not exact mining/inclusion time"
+        }
+      },
+      "selected_queries": 2,
+      "selected_waits": [
+        {
+          "start_ns": "674804509382",
+          "entered_ns": "674804520057",
+          "end_ns": "674830140454",
+          "deadline_ns": "674829509382",
+          "overall_deadline_ns": "684803837427",
+          "requested_ms": 25,
+          "requested_duration_ns": "25000000",
+          "elapsed_ns": "25631072",
+          "wakeups": [
+            {
+              "start_ns": "674804520057",
+              "end_ns": "674830140454",
+              "requested_ms": 25,
+              "elapsed_ns": "25620397",
+              "error": null
+            }
+          ],
+          "status": "SATISFIED",
+          "error": null,
+          "transaction_hash": "0x67b27a01e0dbab84c739cfe74aea494f8c3123c78508e29eb97cf33db0560c46"
+        }
+      ],
+      "paid_fee_wei": "155612000000000",
+      "intrinsic_gas": 43232,
+      "setup_receipts": 7,
+      "outcome": "STRUCTURAL_POLICY_REJECTION_BEFORE_OWNER_RECOVERY"
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "scope11/swap-k2-early",
+      "V2_receipt_gas": 222366,
+      "V11_receipt_gas": 221195,
+      "saving_gas": 1171,
+      "saving_percent": 0.5266092837933857,
+      "paired_verified": true,
+      "expected_receipt_status": 1,
+      "historical_development_account_call_gas": {
+        "V2": 198482,
+        "V11": 197311
+      },
+      "protected_economic_equivalence": true
+    },
+    {
+      "pair": "scope11/swap-k8-late",
+      "V2_receipt_gas": 300276,
+      "V11_receipt_gas": 292883,
+      "saving_gas": 7393,
+      "saving_percent": 2.462068230561217,
+      "paired_verified": true,
+      "expected_receipt_status": 1,
+      "historical_development_account_call_gas": {
+        "V2": 267232,
+        "V11": 259839
+      },
+      "protected_economic_equivalence": true
+    },
+    {
+      "pair": "scope11/reject-missing-input-k8",
+      "V2_receipt_gas": 80878,
+      "V11_receipt_gas": 77806,
+      "saving_gas": 3072,
+      "saving_percent": 3.7983135092361335,
+      "paired_verified": true,
+      "expected_receipt_status": 0,
+      "historical_development_account_call_gas": {
+        "V2": 35146,
+        "V11": 32074
+      },
+      "protected_economic_equivalence": true
+    }
+  ],
+  "verified_slots": 6,
+  "preserved_files": 2251,
+  "prior_partial_result_pooled": false,
+  "complete_PEC": null,
+  "whole_program_NE": null,
+  "precise_mining_latency": null
+}

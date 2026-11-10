@@ -1,0 +1,16 @@
+{
+  "mode": "SCOPE11_EXPLORATORY_RESEARCH_SIX_ONLY",
+  "approved": true,
+  "freeze_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590",
+  "candidate": "9cf8cdbfe0389bcd26dd596f4acd1393c444a81f0eb30a93afe3503a8b5b1bc8",
+  "order": [
+    "scope11/swap-k2-early/V2",
+    "scope11/swap-k2-early/V1.1",
+    "scope11/swap-k8-late/V1.1",
+    "scope11/swap-k8-late/V2",
+    "scope11/reject-missing-input-k8/V2",
+    "scope11/reject-missing-input-k8/V1.1"
+  ],
+  "max_selected": 6,
+  "no_retry": true
+}

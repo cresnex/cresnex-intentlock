@@ -1,0 +1,2274 @@
+{
+  "network": {
+    "host": "127.0.0.1",
+    "port": 37477,
+    "chainId": 31337,
+    "externalRpc": false
+  },
+  "completed": true,
+  "passed": 32,
+  "failed": 0,
+  "anvilStopped": true,
+  "results": [
+    {
+      "name": "CresnexIntentLockAccountV2 ALLOW/hash/JSON/replay",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "would-execute",
+          "success": true,
+          "evidenceHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "executed",
+          "intentDigest": "0x34195729f9391f607ae918b3a3d15a42c06eccd8a0bb36b141ce9f0e47a8d37e"
+        },
+        "transactionHash": "0x66ab996632c8db27a8a16df8ecc2af3490179a6213493c85a3b1da86f379ea1a",
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        },
+        "replayDenied": true
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 mined expiry race transaction revert",
+      "status": "PASS",
+      "details": {
+        "transactionHash": "0x39e39394f628e3d4eed03022c7e1857f7a9d36a1fbea80f25db38fcf372a800a",
+        "receiptStatus": "reverted",
+        "nonceUsed": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 BLOCK invalid signature",
+      "status": "PASS",
+      "details": {
+        "code": "INVALID_SIGNATURE",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 wrong chain",
+      "status": "PASS",
+      "details": {
+        "nonceUsed": false
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 wrong account",
+      "status": "PASS",
+      "details": {
+        "code": "INVALID_SIGNATURE",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 expired",
+      "status": "PASS",
+      "details": {
+        "code": "SIMULATION_FAILED",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 modified calls",
+      "status": "PASS",
+      "details": {
+        "code": "HASH_MISMATCH",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 reordered calls",
+      "status": "PASS",
+      "details": {
+        "code": "HASH_MISMATCH",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 invalid address/unsafe number",
+      "status": "PASS",
+      "details": {
+        "failClosed": true
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 wrong recipient",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0x5ae246c040e36d963534e186ec7f3789c5e1a6fbdddde559ef331c1106c889d9",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "policy-violation",
+          "intentDigest": "0x691a478481a0cfa5e3b5af0609d8c4e01d428f77dd8f70b9ac963f1b4bfa938a",
+          "evidenceHash": "0xaed4af79dc2035c88b60bc15b7ce2405c8e1bca90ebf981d57e701dbc8c5297c",
+          "code": 3,
+          "module": 0,
+          "strikeCount": "1",
+          "quarantined": false
+        },
+        "transactionHash": "0x13f06a8c3168be37df7c8e534288549e397f41847f591c35e0dff779e2be85a2",
+        "stored": {
+          "kind": "stored-policy-violation",
+          "key": "0xaed4af79dc2035c88b60bc15b7ce2405c8e1bca90ebf981d57e701dbc8c5297c",
+          "record": {
+            "intentDigest": "0x691a478481a0cfa5e3b5af0609d8c4e01d428f77dd8f70b9ac963f1b4bfa938a",
+            "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "code": 3,
+            "module": 0,
+            "callsHash": "0xc7e8d9d761bd35eb424eee5e780ebc3b49058ac29eb22dff36949c076a5970eb",
+            "innerEvidenceHash": "0x4473679f67f61939217a8f15add0d83f63ef5750486f60d7d7c02764c1b79431",
+            "strikeCount": "1",
+            "quarantined": false,
+            "blockNumber": "9",
+            "timestamp": 1794271694
+          }
+        },
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 excessive spending",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0xc4bfad9c77500b2a282b779be163faceeac2a24f23e4719b508775bb07c613d2",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "policy-violation",
+          "intentDigest": "0x9843dc61dcb8ca1006d8cf89749351ad6621691e1564db1a917c099241a71da3",
+          "evidenceHash": "0x67457802cd0a06b2fc915db4bf41d3ed00b0b2204177a1faad314e6e74b81dae",
+          "code": 1,
+          "module": 0,
+          "strikeCount": "1",
+          "quarantined": false
+        },
+        "transactionHash": "0x2d5c0225c753e8cb976f52f000dcf22839d66045ee4804fff8069bfed993ba56",
+        "stored": {
+          "kind": "stored-policy-violation",
+          "key": "0x67457802cd0a06b2fc915db4bf41d3ed00b0b2204177a1faad314e6e74b81dae",
+          "record": {
+            "intentDigest": "0x9843dc61dcb8ca1006d8cf89749351ad6621691e1564db1a917c099241a71da3",
+            "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "code": 1,
+            "module": 0,
+            "callsHash": "0xfd9db995438e91decb33ae7bc704b2bc966dad3793ed8ead8e0fb19ee6089049",
+            "innerEvidenceHash": "0xb3728bd5512f40bdd23415e8f2cc1990c7651ff2188a6b867ec8389d8f5f5edc",
+            "strikeCount": "1",
+            "quarantined": false,
+            "blockNumber": "12",
+            "timestamp": 1794271697
+          }
+        },
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 ordinary target failure no strike",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0x1325c80625d6bf8d6694d1f07515683fef54cecd168794dadb6a0e750c97f303",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "execution-failed",
+          "intentDigest": "0x711179a941a837ac9e7f0669c5138a0248068bfe3654b7e442a471b8a5733659",
+          "evidenceHash": "0x1325c80625d6bf8d6694d1f07515683fef54cecd168794dadb6a0e750c97f303"
+        },
+        "transactionHash": "0x7c5520a100d90cbe13820dc3bfc72dde56f91d935b518c2ff3a6232f8535d178",
+        "status": {
+          "registered": true,
+          "quarantined": false,
+          "strikes": "0"
+        },
+        "stored": {
+          "kind": "not-stored",
+          "key": "0x1325c80625d6bf8d6694d1f07515683fef54cecd168794dadb6a0e750c97f303"
+        },
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 ROLLBACK strike 1",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0x97486a2174b57833a581d8f0bca5e5bc15cda1090498faa12853b15a2b0c8fdf",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "policy-violation",
+          "intentDigest": "0x7e5b1559dd28ec0ecde790163fae9600ffbe6bc510c24a760241e4c619c9be82",
+          "evidenceHash": "0x58394551477215aca32655b7da060d45058cff79e5e826820bd8e25c17eda5f6",
+          "code": 2,
+          "module": 1,
+          "strikeCount": "1",
+          "quarantined": false
+        },
+        "transactionHash": "0x358cd0be920118a61034d68cad18d09d8af449531a3ca8227e10298c57f5e3f2",
+        "stored": {
+          "kind": "stored-policy-violation",
+          "key": "0x58394551477215aca32655b7da060d45058cff79e5e826820bd8e25c17eda5f6",
+          "record": {
+            "intentDigest": "0x7e5b1559dd28ec0ecde790163fae9600ffbe6bc510c24a760241e4c619c9be82",
+            "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "code": 2,
+            "module": 1,
+            "callsHash": "0x26b2f15c44cc0d0c200267688feff3c891023de8c6c4e15ee87d7462af5013bd",
+            "innerEvidenceHash": "0xeaf779e33476b9aa730aa630195c6490dffd32185459ba644dec28a543691476",
+            "strikeCount": "1",
+            "quarantined": false,
+            "blockNumber": "16",
+            "timestamp": 1794271701
+          }
+        },
+        "status": {
+          "registered": true,
+          "quarantined": false,
+          "strikes": "1"
+        },
+        "before": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        },
+        "after": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 ROLLBACK strike 2",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0xe177f5d131e94aefb232f0cc7612d295a67ea81bb1612f5fdf5014f0818e614c",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "policy-violation",
+          "intentDigest": "0x1646cb662a72abe121e3e10164814738fac339912c2a54c2742a503a2c5704b4",
+          "evidenceHash": "0xf4c68a5124b98fb8d2c122253da6e302094d531e21dea184310ce6b01fe2784a",
+          "code": 2,
+          "module": 1,
+          "strikeCount": "2",
+          "quarantined": false
+        },
+        "transactionHash": "0x75366293b4ba927050dd459d527ade9c8a4015b2444d483e4759e7e76359ae06",
+        "stored": {
+          "kind": "stored-policy-violation",
+          "key": "0xf4c68a5124b98fb8d2c122253da6e302094d531e21dea184310ce6b01fe2784a",
+          "record": {
+            "intentDigest": "0x1646cb662a72abe121e3e10164814738fac339912c2a54c2742a503a2c5704b4",
+            "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "code": 2,
+            "module": 1,
+            "callsHash": "0x26b2f15c44cc0d0c200267688feff3c891023de8c6c4e15ee87d7462af5013bd",
+            "innerEvidenceHash": "0xeaf779e33476b9aa730aa630195c6490dffd32185459ba644dec28a543691476",
+            "strikeCount": "2",
+            "quarantined": false,
+            "blockNumber": "17",
+            "timestamp": 1794271702
+          }
+        },
+        "status": {
+          "registered": true,
+          "quarantined": false,
+          "strikes": "2"
+        },
+        "before": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        },
+        "after": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 ROLLBACK strike 3",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0xe00607555195f8daa6198e31238f2a26a3ca70614b96fd8de6d538d1e636371d",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "policy-violation",
+          "intentDigest": "0x8db26a076e47c4f7937867455aeb91da2b390fcaf6f4052d743d8d1562d1530e",
+          "evidenceHash": "0x95a637f70f6cabc9898a9c0368705a2b9863158f4069a5f79fb12b5f773478fd",
+          "code": 2,
+          "module": 1,
+          "strikeCount": "3",
+          "quarantined": true
+        },
+        "transactionHash": "0xefc8307ee80c36043102c420caa6a4ad4bdc0da40dbd3b794c2683aa347fd541",
+        "stored": {
+          "kind": "stored-policy-violation",
+          "key": "0x95a637f70f6cabc9898a9c0368705a2b9863158f4069a5f79fb12b5f773478fd",
+          "record": {
+            "intentDigest": "0x8db26a076e47c4f7937867455aeb91da2b390fcaf6f4052d743d8d1562d1530e",
+            "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "code": 2,
+            "module": 1,
+            "callsHash": "0x26b2f15c44cc0d0c200267688feff3c891023de8c6c4e15ee87d7462af5013bd",
+            "innerEvidenceHash": "0xeaf779e33476b9aa730aa630195c6490dffd32185459ba644dec28a543691476",
+            "strikeCount": "3",
+            "quarantined": true,
+            "blockNumber": "18",
+            "timestamp": 1794271703
+          }
+        },
+        "status": {
+          "registered": true,
+          "quarantined": true,
+          "strikes": "3"
+        },
+        "before": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        },
+        "after": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountV2 QUARANTINE rejection",
+      "status": "PASS",
+      "details": {
+        "code": "SIMULATION_FAILED",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        },
+        "status": {
+          "registered": true,
+          "quarantined": true,
+          "strikes": "3"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 ALLOW/hash/JSON/replay",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "would-execute",
+          "success": true,
+          "evidenceHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "executed",
+          "intentDigest": "0xa0e5460bb8bf8c53da0e3ef3e6411c954c62af887147d2b87d0da41d996ae728"
+        },
+        "transactionHash": "0x25e86e76471389e5348038ee2415e4643a9dcf5772acf4a26f7992a5cd4961a7",
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        },
+        "replayDenied": true
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 mined expiry race transaction revert",
+      "status": "PASS",
+      "details": {
+        "transactionHash": "0x08ac6269e83191a6468eaab2c125647ceb1973dd4c3eee6a3c8d50d672da7966",
+        "receiptStatus": "reverted",
+        "nonceUsed": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 BLOCK invalid signature",
+      "status": "PASS",
+      "details": {
+        "code": "INVALID_SIGNATURE",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 wrong chain",
+      "status": "PASS",
+      "details": {
+        "nonceUsed": false
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 wrong account",
+      "status": "PASS",
+      "details": {
+        "code": "INVALID_SIGNATURE",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 expired",
+      "status": "PASS",
+      "details": {
+        "code": "SIMULATION_FAILED",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 modified calls",
+      "status": "PASS",
+      "details": {
+        "code": "HASH_MISMATCH",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 reordered calls",
+      "status": "PASS",
+      "details": {
+        "code": "HASH_MISMATCH",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 invalid address/unsafe number",
+      "status": "PASS",
+      "details": {
+        "failClosed": true
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 wrong recipient",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0x08badd68b1d0647fff356981b079c79d83a77da2e0833ca55ef4af8f830d2d24",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "policy-violation",
+          "intentDigest": "0x5dc04625a56c4d667092c5489140fd128a29b23a36f8feeb0b3439c19378c064",
+          "evidenceHash": "0x9e8ca63ac9678b3ea92ebd74519ccf202dd86023aa2e393ee8baeea5a6b074fc",
+          "code": 3,
+          "module": 0,
+          "strikeCount": "1",
+          "quarantined": false
+        },
+        "transactionHash": "0x3c6db047c40bd028e8e54c001573b13ce3dbf23b5b6381a8e3d659957be58d58",
+        "stored": {
+          "kind": "stored-policy-violation",
+          "key": "0x9e8ca63ac9678b3ea92ebd74519ccf202dd86023aa2e393ee8baeea5a6b074fc",
+          "record": {
+            "intentDigest": "0x5dc04625a56c4d667092c5489140fd128a29b23a36f8feeb0b3439c19378c064",
+            "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "code": 3,
+            "module": 0,
+            "callsHash": "0x31e22b0734b514f65ba0991c3c2beb73f8c39bbdc626a760cb26dbbca3ca3081",
+            "innerEvidenceHash": "0x4473679f67f61939217a8f15add0d83f63ef5750486f60d7d7c02764c1b79431",
+            "strikeCount": "1",
+            "quarantined": false,
+            "blockNumber": "27",
+            "timestamp": 1794271742
+          }
+        },
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 excessive spending",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0xe3615e192eaa653e6b3894f2ebe5a641150db44b5b2d772fd7eca890c8d98909",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "policy-violation",
+          "intentDigest": "0x12471a74e710c4affcb7be04f108544bf0b7461be32266e9f0d1da4e1657821f",
+          "evidenceHash": "0x76271177d2ae777734ca5ee8e71747fb2d805a1f18d2f7dd54d72c59f699099b",
+          "code": 1,
+          "module": 0,
+          "strikeCount": "1",
+          "quarantined": false
+        },
+        "transactionHash": "0x77ec1b120de2618201c299432b277206f433158775f7a965d1bb02670d6757f5",
+        "stored": {
+          "kind": "stored-policy-violation",
+          "key": "0x76271177d2ae777734ca5ee8e71747fb2d805a1f18d2f7dd54d72c59f699099b",
+          "record": {
+            "intentDigest": "0x12471a74e710c4affcb7be04f108544bf0b7461be32266e9f0d1da4e1657821f",
+            "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "code": 1,
+            "module": 0,
+            "callsHash": "0x4b2f14a284edc07a7e7888796b79ecb089c1718a5a66fc13467781d0edbba20e",
+            "innerEvidenceHash": "0xb3728bd5512f40bdd23415e8f2cc1990c7651ff2188a6b867ec8389d8f5f5edc",
+            "strikeCount": "1",
+            "quarantined": false,
+            "blockNumber": "30",
+            "timestamp": 1794271745
+          }
+        },
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 ordinary target failure no strike",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0xfea913235d3f341c46e9f0bc0f543d868383c1974dc6f04ff989183c18d7cdae",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "execution-failed",
+          "intentDigest": "0x2f80bb7353150b28d0718b8e756c2530c5eb64299150d1595a6e2806f5e2e25f",
+          "evidenceHash": "0xfea913235d3f341c46e9f0bc0f543d868383c1974dc6f04ff989183c18d7cdae"
+        },
+        "transactionHash": "0x52c268886bf344df80c9b035d13309eb507fd42d50c8aa470b53608d05a34c40",
+        "status": {
+          "registered": true,
+          "quarantined": false,
+          "strikes": "0"
+        },
+        "stored": {
+          "kind": "not-stored",
+          "key": "0xfea913235d3f341c46e9f0bc0f543d868383c1974dc6f04ff989183c18d7cdae"
+        },
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 ROLLBACK strike 1",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0x830f63fb6e4ac2a34b1370000d6e5584dba45effb74bf27149a89495c127d7bd",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "policy-violation",
+          "intentDigest": "0xb01ac87ff4d20d1b96a7e79f7d9c1217b9c3ee916add331217a99fe3392232ce",
+          "evidenceHash": "0x0ea7e9ceef609120fed0ecffc422935bda3dbca793b4e71821b8903812f809f2",
+          "code": 2,
+          "module": 1,
+          "strikeCount": "1",
+          "quarantined": false
+        },
+        "transactionHash": "0x145ed8351d1fb4f6a82149c968fbc53f0b0e7fa44bbf451aeb39c85f7cee9338",
+        "stored": {
+          "kind": "stored-policy-violation",
+          "key": "0x0ea7e9ceef609120fed0ecffc422935bda3dbca793b4e71821b8903812f809f2",
+          "record": {
+            "intentDigest": "0xb01ac87ff4d20d1b96a7e79f7d9c1217b9c3ee916add331217a99fe3392232ce",
+            "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "code": 2,
+            "module": 1,
+            "callsHash": "0x6ce13ba2f9367cd2326f6739e152652a1e1049c510c4c5e234bdcb03055249da",
+            "innerEvidenceHash": "0xeaf779e33476b9aa730aa630195c6490dffd32185459ba644dec28a543691476",
+            "strikeCount": "1",
+            "quarantined": false,
+            "blockNumber": "34",
+            "timestamp": 1794271749
+          }
+        },
+        "status": {
+          "registered": true,
+          "quarantined": false,
+          "strikes": "1"
+        },
+        "before": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        },
+        "after": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 ROLLBACK strike 2",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0xe54bf40192ac5bd55440682d3ca5273d07bd92e2c8caf41cd647d41a3ff88292",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "policy-violation",
+          "intentDigest": "0xd9ba6443fd5330ed2dce3d9e9e126246feb03c8ade7a6ba8dfbc741597ad9cef",
+          "evidenceHash": "0xf63b8e9426131b0c540321e0f51130fcd4d8e8f2f3f0588d64d005c5516117b3",
+          "code": 2,
+          "module": 1,
+          "strikeCount": "2",
+          "quarantined": false
+        },
+        "transactionHash": "0x8bfe58066d496e4c6d44f47a7e20f28f8576d36c9feb1e336a247d116473dcdf",
+        "stored": {
+          "kind": "stored-policy-violation",
+          "key": "0xf63b8e9426131b0c540321e0f51130fcd4d8e8f2f3f0588d64d005c5516117b3",
+          "record": {
+            "intentDigest": "0xd9ba6443fd5330ed2dce3d9e9e126246feb03c8ade7a6ba8dfbc741597ad9cef",
+            "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "code": 2,
+            "module": 1,
+            "callsHash": "0x6ce13ba2f9367cd2326f6739e152652a1e1049c510c4c5e234bdcb03055249da",
+            "innerEvidenceHash": "0xeaf779e33476b9aa730aa630195c6490dffd32185459ba644dec28a543691476",
+            "strikeCount": "2",
+            "quarantined": false,
+            "blockNumber": "35",
+            "timestamp": 1794271750
+          }
+        },
+        "status": {
+          "registered": true,
+          "quarantined": false,
+          "strikes": "2"
+        },
+        "before": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        },
+        "after": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 ROLLBACK strike 3",
+      "status": "PASS",
+      "details": {
+        "prediction": {
+          "outcome": "contained-failure",
+          "success": false,
+          "evidenceHash": "0x26a55c8b53a9422c759ec1c4cc0db2f787598687eb9abf7024a39191cf3cba70",
+          "advisory": true
+        },
+        "outcome": {
+          "kind": "policy-violation",
+          "intentDigest": "0x6cfb161424ccf032336aab8694786dd58a1ab08d5053644019f7b5c7076359a9",
+          "evidenceHash": "0xdb5d050125de471eba2e3aa5ddcc934e77d533fb3d9969a3cbf82ff651d2d909",
+          "code": 2,
+          "module": 1,
+          "strikeCount": "3",
+          "quarantined": true
+        },
+        "transactionHash": "0xac1ae4fbe790354f860b318ab6610d3b6603387ffcaa8a55a863c144bef16356",
+        "stored": {
+          "kind": "stored-policy-violation",
+          "key": "0xdb5d050125de471eba2e3aa5ddcc934e77d533fb3d9969a3cbf82ff651d2d909",
+          "record": {
+            "intentDigest": "0x6cfb161424ccf032336aab8694786dd58a1ab08d5053644019f7b5c7076359a9",
+            "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "code": 2,
+            "module": 1,
+            "callsHash": "0x6ce13ba2f9367cd2326f6739e152652a1e1049c510c4c5e234bdcb03055249da",
+            "innerEvidenceHash": "0xeaf779e33476b9aa730aa630195c6490dffd32185459ba644dec28a543691476",
+            "strikeCount": "3",
+            "quarantined": true,
+            "blockNumber": "36",
+            "timestamp": 1794271751
+          }
+        },
+        "status": {
+          "registered": true,
+          "quarantined": true,
+          "strikes": "3"
+        },
+        "before": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        },
+        "after": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        }
+      }
+    },
+    {
+      "name": "CresnexIntentLockAccountScopeV12 QUARANTINE rejection",
+      "status": "PASS",
+      "details": {
+        "code": "SIMULATION_FAILED",
+        "nonceUsed": false,
+        "transactionSubmitted": false,
+        "state": {
+          "account": "999900000000",
+          "recipient": "100000000",
+          "thief": "0",
+          "router": "0",
+          "allowance": "0",
+          "outputSupply": "0",
+          "outputRecipient": "0"
+        },
+        "status": {
+          "registered": true,
+          "quarantined": true,
+          "strikes": "3"
+        }
+      }
+    }
+  ],
+  "transactions": [
+    {
+      "label": "deploy CresnexIntentLockAccountV2",
+      "hash": "0x2f197552836f4213b3801b9b4463960152e30d20699d0e39665394df6126c1f7",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "6625162",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+              "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+            ],
+            "data": "0x",
+            "blockHash": "0xda38698b77de5c0314dbaaa1080b31bafaaef56b61df213e6e3e3eee056a4d1b",
+            "blockNumber": "1",
+            "blockTimestamp": "1794271656",
+            "transactionHash": "0x2f197552836f4213b3801b9b4463960152e30d20699d0e39665394df6126c1f7",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000040020000000000000100000800000000000000000000000000000000400000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000040000000200000000000000000000000002000000000000000000020000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x2f197552836f4213b3801b9b4463960152e30d20699d0e39665394df6126c1f7",
+        "transactionIndex": 0,
+        "blockHash": "0xda38698b77de5c0314dbaaa1080b31bafaaef56b61df213e6e3e3eee056a4d1b",
+        "blockNumber": "1",
+        "gasUsed": "6625162",
+        "effectiveGasPrice": "2000000000",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": null,
+        "contractAddress": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "blockTimestamp": 1794271656
+      }
+    },
+    {
+      "label": "deploy MockERC20",
+      "hash": "0x5bbc1dde68b153f7e30e57d65f0d789669a29ad514b75dfca6ddcf5c8d3fb093",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "488498",
+        "logs": [],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x5bbc1dde68b153f7e30e57d65f0d789669a29ad514b75dfca6ddcf5c8d3fb093",
+        "transactionIndex": 0,
+        "blockHash": "0xceab7ed16f903fa99cc84c019024ac248abcd06958606758fb26d7c833f8021a",
+        "blockNumber": "2",
+        "gasUsed": "488498",
+        "effectiveGasPrice": "1930209684",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": null,
+        "contractAddress": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "blockTimestamp": 1794271657
+      }
+    },
+    {
+      "label": "deploy MockERC20",
+      "hash": "0x6e23a7b23f45f8ed74af4ead3e2c89841dc34d1c32c0fc847cc13f364c99bdec",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "488498",
+        "logs": [],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x6e23a7b23f45f8ed74af4ead3e2c89841dc34d1c32c0fc847cc13f364c99bdec",
+        "transactionIndex": 0,
+        "blockHash": "0x678f936d4a46f2f0ec87f083afad424bb6017861e3620f892459e92951e7964e",
+        "blockNumber": "3",
+        "gasUsed": "488498",
+        "effectiveGasPrice": "1817720187",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": null,
+        "contractAddress": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "blockTimestamp": 1794271658
+      }
+    },
+    {
+      "label": "deploy MockDexRouter",
+      "hash": "0x90c8cfe78ab8603c01e04ac5a89df7bcd011b9cf9bca4b3c651efe59006ebaa0",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "180528",
+        "logs": [],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x90c8cfe78ab8603c01e04ac5a89df7bcd011b9cf9bca4b3c651efe59006ebaa0",
+        "transactionIndex": 0,
+        "blockHash": "0xc72f794e2ecc2e3441364cece38e7afaecd38a97cb00e67dc4413ac8a44d6494",
+        "blockNumber": "4",
+        "gasUsed": "180528",
+        "effectiveGasPrice": "1718833953",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": null,
+        "contractAddress": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "blockTimestamp": 1794271659
+      }
+    },
+    {
+      "label": "setup registerAgent",
+      "hash": "0x9118af5e8edfd57b75bc76bf991af4fba1b2e8d76afa4c1d45ce5a54c052fca3",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "47290",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0x82d0829d9d481e4cb9913897f9b9c903271c4db68c7b3324071d2a7e3b2c5ff0",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x",
+            "blockHash": "0x9526450a791c5ddb3979da84d265a2220d32240908e9e0c08060b2373fff975f",
+            "blockNumber": "5",
+            "blockTimestamp": "1794271660",
+            "transactionHash": "0x9118af5e8edfd57b75bc76bf991af4fba1b2e8d76afa4c1d45ce5a54c052fca3",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000840000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000010000040000000000000000000000000000000000000200000000000000000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x9118af5e8edfd57b75bc76bf991af4fba1b2e8d76afa4c1d45ce5a54c052fca3",
+        "transactionIndex": 0,
+        "blockHash": "0x9526450a791c5ddb3979da84d265a2220d32240908e9e0c08060b2373fff975f",
+        "blockNumber": "5",
+        "gasUsed": "47290",
+        "effectiveGasPrice": "1630061123",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271660
+      }
+    },
+    {
+      "label": "setup mint",
+      "hash": "0x566b2ee9084a0b0f78339fce39e84afb4da6ceb43cc75bc4f58ff964d4f2e51d",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "68073",
+        "logs": [
+          {
+            "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "0x0000000000000000000000005fbdb2315678afecb367f032d93f642f64180aa3"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000000e8d4a51000",
+            "blockHash": "0x0ba773f0066bf970e8998ae4c8eeaa4c50271afa753858a4489642f54157a715",
+            "blockNumber": "6",
+            "blockTimestamp": "1794271661",
+            "transactionHash": "0x566b2ee9084a0b0f78339fce39e84afb4da6ceb43cc75bc4f58ff964d4f2e51d",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000020000000000000000800800000004000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000001000000000000008000000000000000020000000000000000000000000000000000000000000000000800000000000000000",
+        "transactionHash": "0x566b2ee9084a0b0f78339fce39e84afb4da6ceb43cc75bc4f58ff964d4f2e51d",
+        "transactionIndex": 0,
+        "blockHash": "0x0ba773f0066bf970e8998ae4c8eeaa4c50271afa753858a4489642f54157a715",
+        "blockNumber": "6",
+        "gasUsed": "68073",
+        "effectiveGasPrice": "1551551780",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "contractAddress": null,
+        "blockTimestamp": 1794271661
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountV2 executed",
+      "hash": "0x66ab996632c8db27a8a16df8ecc2af3490179a6213493c85a3b1da86f379ea1a",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "138888",
+        "logs": [
+          {
+            "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x0000000000000000000000005fbdb2315678afecb367f032d93f642f64180aa3",
+              "0x0000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000005f5e100",
+            "blockHash": "0xa29e0e7e71e19753e117a20ae0a1bc5ad13cd039cb58af786f6bf4fde1190da5",
+            "blockNumber": "7",
+            "blockTimestamp": "1794271662",
+            "transactionHash": "0x66ab996632c8db27a8a16df8ecc2af3490179a6213493c85a3b1da86f379ea1a",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          },
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0xce225782647e8b9b9ca0ab517ff23480d344df387c7543aaeedc1d8e91275f6a",
+              "0x34195729f9391f607ae918b3a3d15a42c06eccd8a0bb36b141ce9f0e47a8d37e",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8",
+              "0x10ffe572cb36ff921a9de7601a192f56bb6640e5c454fc55edcc8e869c4a1961"
+            ],
+            "data": "0x",
+            "blockHash": "0xa29e0e7e71e19753e117a20ae0a1bc5ad13cd039cb58af786f6bf4fde1190da5",
+            "blockNumber": "7",
+            "blockTimestamp": "1794271662",
+            "transactionHash": "0x66ab996632c8db27a8a16df8ecc2af3490179a6213493c85a3b1da86f379ea1a",
+            "transactionIndex": 0,
+            "logIndex": 1,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000002000000000000000000000000000000000000000000000010000000000000000000000000100000000000000000000000000008000000000000000000000000000000000000004000000840000000001000000000800000000804000000000000000010000000000000000080000000000000000000000000000000000000000400000200000100000000000000200000000000000000000000000000000000010000000000000000000042000000000000080000001000000000000008000020000000000000000000000000000000000000000000000001000000000000800000000000000000",
+        "transactionHash": "0x66ab996632c8db27a8a16df8ecc2af3490179a6213493c85a3b1da86f379ea1a",
+        "transactionIndex": 0,
+        "blockHash": "0xa29e0e7e71e19753e117a20ae0a1bc5ad13cd039cb58af786f6bf4fde1190da5",
+        "blockNumber": "7",
+        "gasUsed": "138888",
+        "effectiveGasPrice": "1482920690",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271662
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountV2 mined expiry race",
+      "hash": "0x39e39394f628e3d4eed03022c7e1857f7a9d36a1fbea80f25db38fcf372a800a",
+      "receipt": {
+        "type": "eip1559",
+        "status": "reverted",
+        "cumulativeGasUsed": "48060",
+        "logs": [],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x39e39394f628e3d4eed03022c7e1857f7a9d36a1fbea80f25db38fcf372a800a",
+        "transactionIndex": 0,
+        "blockHash": "0x283c61b5b171adcb2f0fcd5724c3c46e93ca26ac17899d86ddb19f5dff4eb9b3",
+        "blockNumber": "8",
+        "gasUsed": "48060",
+        "effectiveGasPrice": "1423114537",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271693
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountV2 policy-violation",
+      "hash": "0x13f06a8c3168be37df7c8e534288549e397f41847f591c35e0dff779e2be85a2",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "216598",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0x7f12f0190c57ccbf336aa4d4d2d75a0d08dce1cc97b3daebd86bf6db9d095056",
+              "0x691a478481a0cfa5e3b5af0609d8c4e01d428f77dd8f70b9ac963f1b4bfa938a",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000aed4af79dc2035c88b60bc15b7ce2405c8e1bca90ebf981d57e701dbc8c5297c00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+            "blockHash": "0x25d635d322338ee9fdf7bf2bd0698fd3d9efb3b10062aedae8af43a314929778",
+            "blockNumber": "9",
+            "blockTimestamp": "1794271694",
+            "transactionHash": "0x13f06a8c3168be37df7c8e534288549e397f41847f591c35e0dff779e2be85a2",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000040000000000000000000000000000000000000000000040000000000000000000000000000000000200000000000840000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000001000000000000000000000000000000010000001000000000000000000000000000000",
+        "transactionHash": "0x13f06a8c3168be37df7c8e534288549e397f41847f591c35e0dff779e2be85a2",
+        "transactionIndex": 0,
+        "blockHash": "0x25d635d322338ee9fdf7bf2bd0698fd3d9efb3b10062aedae8af43a314929778",
+        "blockNumber": "9",
+        "gasUsed": "216598",
+        "effectiveGasPrice": "1370394678",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271694
+      }
+    },
+    {
+      "label": "setup unquarantineAgent",
+      "hash": "0xb8ba345b753ff8ff5b97d4b5b078c1bcc94f51dedb7d8bacc9ac8dc231402fb0",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "27502",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0x7928fb02f23f14be1f284376e02923703022cd29ae4f40a4494b520b6caea111",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x",
+            "blockHash": "0x71937c7b0f4fa0ca74b0765ed54bc0ead8df3c4a1e1ba2def8bce51130a7a810",
+            "blockNumber": "10",
+            "blockTimestamp": "1794271695",
+            "transactionHash": "0xb8ba345b753ff8ff5b97d4b5b078c1bcc94f51dedb7d8bacc9ac8dc231402fb0",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000040000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000840000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0xb8ba345b753ff8ff5b97d4b5b078c1bcc94f51dedb7d8bacc9ac8dc231402fb0",
+        "transactionIndex": 0,
+        "blockHash": "0x71937c7b0f4fa0ca74b0765ed54bc0ead8df3c4a1e1ba2def8bce51130a7a810",
+        "blockNumber": "10",
+        "gasUsed": "27502",
+        "effectiveGasPrice": "1324763900",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271695
+      }
+    },
+    {
+      "label": "setup resetAgentStrikes",
+      "hash": "0x837e82b65250ba353c674f92a7fa44c3482a97cb307d43d373d654194711fa18",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "30943",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0xa6e402f4cde452da2372e37dd7d9c163a7b9a2e0605da949907e6325c6f67ce4",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x",
+            "blockHash": "0x9d79ffc50deb60b2b089d109fcb1724eafbadd494e80a89bda7c6a56e155d3aa",
+            "blockNumber": "11",
+            "blockTimestamp": "1794271696",
+            "transactionHash": "0x837e82b65250ba353c674f92a7fa44c3482a97cb307d43d373d654194711fa18",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000840000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000080000000",
+        "transactionHash": "0x837e82b65250ba353c674f92a7fa44c3482a97cb307d43d373d654194711fa18",
+        "transactionIndex": 0,
+        "blockHash": "0x9d79ffc50deb60b2b089d109fcb1724eafbadd494e80a89bda7c6a56e155d3aa",
+        "blockNumber": "11",
+        "gasUsed": "30943",
+        "effectiveGasPrice": "1284242843",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271696
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountV2 policy-violation",
+      "hash": "0x2d5c0225c753e8cb976f52f000dcf22839d66045ee4804fff8069bfed993ba56",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "216555",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0x7f12f0190c57ccbf336aa4d4d2d75a0d08dce1cc97b3daebd86bf6db9d095056",
+              "0x9843dc61dcb8ca1006d8cf89749351ad6621691e1564db1a917c099241a71da3",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000067457802cd0a06b2fc915db4bf41d3ed00b0b2204177a1faad314e6e74b81dae00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+            "blockHash": "0x94a56c7ed012fe49db869e2fd54ae3e400ace5b6d8cc0714ff88109dc1c52e94",
+            "blockNumber": "12",
+            "blockTimestamp": "1794271697",
+            "transactionHash": "0x2d5c0225c753e8cb976f52f000dcf22839d66045ee4804fff8069bfed993ba56",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000000002000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000010000840000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000042000000000000000000000000000000000000000000000000001000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x2d5c0225c753e8cb976f52f000dcf22839d66045ee4804fff8069bfed993ba56",
+        "transactionIndex": 0,
+        "blockHash": "0x94a56c7ed012fe49db869e2fd54ae3e400ace5b6d8cc0714ff88109dc1c52e94",
+        "blockNumber": "12",
+        "gasUsed": "216555",
+        "effectiveGasPrice": "1248785783",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271697
+      }
+    },
+    {
+      "label": "setup unquarantineAgent",
+      "hash": "0x6e844833f4dae3704fcea3abf05b8d0848e8dd34a7f823739ebe8fb273a12b0a",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "27502",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0x7928fb02f23f14be1f284376e02923703022cd29ae4f40a4494b520b6caea111",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x",
+            "blockHash": "0x6b3bf3e779cb09ac4495a5b9afb30154f9756f1879c2c553fda68e828820b47a",
+            "blockNumber": "13",
+            "blockTimestamp": "1794271698",
+            "transactionHash": "0x6e844833f4dae3704fcea3abf05b8d0848e8dd34a7f823739ebe8fb273a12b0a",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000040000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000840000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x6e844833f4dae3704fcea3abf05b8d0848e8dd34a7f823739ebe8fb273a12b0a",
+        "transactionIndex": 0,
+        "blockHash": "0x6b3bf3e779cb09ac4495a5b9afb30154f9756f1879c2c553fda68e828820b47a",
+        "blockNumber": "13",
+        "gasUsed": "27502",
+        "effectiveGasPrice": "1218136526",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271698
+      }
+    },
+    {
+      "label": "setup resetAgentStrikes",
+      "hash": "0x804d0ab41b0ea0e3515a88247349a0fbd6fd74d2bff5574b5300582df8771e2a",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "30943",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0xa6e402f4cde452da2372e37dd7d9c163a7b9a2e0605da949907e6325c6f67ce4",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x",
+            "blockHash": "0xe32fcec43c88f204dfcb67da65b5aa62e5eb2f730d2bd7a4f385b8d5aa097f7a",
+            "blockNumber": "14",
+            "blockTimestamp": "1794271699",
+            "transactionHash": "0x804d0ab41b0ea0e3515a88247349a0fbd6fd74d2bff5574b5300582df8771e2a",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000840000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000080000000",
+        "transactionHash": "0x804d0ab41b0ea0e3515a88247349a0fbd6fd74d2bff5574b5300582df8771e2a",
+        "transactionIndex": 0,
+        "blockHash": "0xe32fcec43c88f204dfcb67da65b5aa62e5eb2f730d2bd7a4f385b8d5aa097f7a",
+        "blockNumber": "14",
+        "gasUsed": "30943",
+        "effectiveGasPrice": "1190919454",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271699
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountV2 execution-failed",
+      "hash": "0x7c5520a100d90cbe13820dc3bfc72dde56f91d935b518c2ff3a6232f8535d178",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "110884",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0x4aae39c04b40605d9a800c82f3e39eb9f16dd9c341b738f4c4f6d6d2e72e25b5",
+              "0x711179a941a837ac9e7f0669c5138a0248068bfe3654b7e442a471b8a5733659",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8",
+              "0x5a6e072572ae04b757cae3499eeb21cb7b89fb8f064a780c2c8ef3120a9ab937"
+            ],
+            "data": "0x1325c80625d6bf8d6694d1f07515683fef54cecd168794dadb6a0e750c97f303",
+            "blockHash": "0x32c320c6b1949fcd676aabb479cf4964c4e5cfa426a49238bfc8691fefdf4810",
+            "blockNumber": "15",
+            "blockTimestamp": "1794271700",
+            "transactionHash": "0x7c5520a100d90cbe13820dc3bfc72dde56f91d935b518c2ff3a6232f8535d178",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000840000000000000000000000002000000000000000000000000000000000000000000000000001000000000000000000000000000000000000200000100000000000000000000002000000000000000000000000000000000000000000000000040000000000000000000000000000000001000000008000200000040000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x7c5520a100d90cbe13820dc3bfc72dde56f91d935b518c2ff3a6232f8535d178",
+        "transactionIndex": 0,
+        "blockHash": "0x32c320c6b1949fcd676aabb479cf4964c4e5cfa426a49238bfc8691fefdf4810",
+        "blockNumber": "15",
+        "gasUsed": "110884",
+        "effectiveGasPrice": "1167103753",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271700
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountV2 policy-violation",
+      "hash": "0x358cd0be920118a61034d68cad18d09d8af449531a3ca8227e10298c57f5e3f2",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "359620",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0x7f12f0190c57ccbf336aa4d4d2d75a0d08dce1cc97b3daebd86bf6db9d095056",
+              "0x7e5b1559dd28ec0ecde790163fae9600ffbe6bc510c24a760241e4c619c9be82",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000158394551477215aca32655b7da060d45058cff79e5e826820bd8e25c17eda5f600000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+            "blockHash": "0x5fae22682d63beb9f2bef439c377b612295e68cff8d6589aad3428b96681c4b4",
+            "blockNumber": "16",
+            "blockTimestamp": "1794271701",
+            "transactionHash": "0x358cd0be920118a61034d68cad18d09d8af449531a3ca8227e10298c57f5e3f2",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000080000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000840000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000001000000000000000400000000004000000000001000000000000000000000000000000",
+        "transactionHash": "0x358cd0be920118a61034d68cad18d09d8af449531a3ca8227e10298c57f5e3f2",
+        "transactionIndex": 0,
+        "blockHash": "0x5fae22682d63beb9f2bef439c377b612295e68cff8d6589aad3428b96681c4b4",
+        "blockNumber": "16",
+        "gasUsed": "359620",
+        "effectiveGasPrice": "1146370194",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271701
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountV2 policy-violation",
+      "hash": "0x75366293b4ba927050dd459d527ade9c8a4015b2444d483e4759e7e76359ae06",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "359620",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0x7f12f0190c57ccbf336aa4d4d2d75a0d08dce1cc97b3daebd86bf6db9d095056",
+              "0x1646cb662a72abe121e3e10164814738fac339912c2a54c2742a503a2c5704b4",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001f4c68a5124b98fb8d2c122253da6e302094d531e21dea184310ce6b01fe2784a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+            "blockHash": "0x4f5d49879e98b17cd5629761435d752b1b27cbbf70943e156953dbd125994982",
+            "blockNumber": "17",
+            "blockTimestamp": "1794271702",
+            "transactionHash": "0x75366293b4ba927050dd459d527ade9c8a4015b2444d483e4759e7e76359ae06",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000002000000000000000000000000000000000000000000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000840000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000004000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000001000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x75366293b4ba927050dd459d527ade9c8a4015b2444d483e4759e7e76359ae06",
+        "transactionIndex": 0,
+        "blockHash": "0x4f5d49879e98b17cd5629761435d752b1b27cbbf70943e156953dbd125994982",
+        "blockNumber": "17",
+        "gasUsed": "359620",
+        "effectiveGasPrice": "1128512567",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271702
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountV2 policy-violation",
+      "hash": "0xefc8307ee80c36043102c420caa6a4ad4bdc0da40dbd3b794c2683aa347fd541",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "361227",
+        "logs": [
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0x5593c0158cd1db7f401ce563b17fdfb17c01cf2fb19ae47c5f4d5c6201b428dc",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000003",
+            "blockHash": "0xf144cf5fb6867f56c7f8112591d093996d895fb88b9197b4384d92dd83e50a98",
+            "blockNumber": "18",
+            "blockTimestamp": "1794271703",
+            "transactionHash": "0xefc8307ee80c36043102c420caa6a4ad4bdc0da40dbd3b794c2683aa347fd541",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          },
+          {
+            "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+            "topics": [
+              "0x7f12f0190c57ccbf336aa4d4d2d75a0d08dce1cc97b3daebd86bf6db9d095056",
+              "0x8db26a076e47c4f7937867455aeb91da2b390fcaf6f4052d743d8d1562d1530e",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000195a637f70f6cabc9898a9c0368705a2b9863158f4069a5f79fb12b5f773478fd00000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000001",
+            "blockHash": "0xf144cf5fb6867f56c7f8112591d093996d895fb88b9197b4384d92dd83e50a98",
+            "blockNumber": "18",
+            "blockTimestamp": "1794271703",
+            "transactionHash": "0xefc8307ee80c36043102c420caa6a4ad4bdc0da40dbd3b794c2683aa347fd541",
+            "transactionIndex": 0,
+            "logIndex": 1,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x04000000000000000002000000000000000000000000000000000000000000008000000000000000000010000000000000000000000000000000000000000200000000000000000004000000000000000000000000000000000000000200000000000840000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000001000000000000000000000000000000000008001000000000000000000000000000000",
+        "transactionHash": "0xefc8307ee80c36043102c420caa6a4ad4bdc0da40dbd3b794c2683aa347fd541",
+        "transactionIndex": 0,
+        "blockHash": "0xf144cf5fb6867f56c7f8112591d093996d895fb88b9197b4384d92dd83e50a98",
+        "blockNumber": "18",
+        "gasUsed": "361227",
+        "effectiveGasPrice": "1112833627",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "contractAddress": null,
+        "blockTimestamp": 1794271703
+      }
+    },
+    {
+      "label": "deploy CresnexIntentLockAccountScopeV12",
+      "hash": "0x4423d61b5e0d09ac7a9be09fcfdf5de4f7231af7b4e0b47251580ce1e694633a",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "6684514",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+              "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+            ],
+            "data": "0x",
+            "blockHash": "0xd290054bf7515f20dec1d4616e66f794b73c2570a5290d53fdbc14050b2cb26b",
+            "blockNumber": "19",
+            "blockTimestamp": "1794271704",
+            "transactionHash": "0x4423d61b5e0d09ac7a9be09fcfdf5de4f7231af7b4e0b47251580ce1e694633a",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000800000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000020000000000000000020000000000000100000800000000000000000040000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000002000000000000000000020000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x4423d61b5e0d09ac7a9be09fcfdf5de4f7231af7b4e0b47251580ce1e694633a",
+        "transactionIndex": 0,
+        "blockHash": "0xd290054bf7515f20dec1d4616e66f794b73c2570a5290d53fdbc14050b2cb26b",
+        "blockNumber": "19",
+        "gasUsed": "6684514",
+        "effectiveGasPrice": "1099069079",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": null,
+        "contractAddress": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "blockTimestamp": 1794271704
+      }
+    },
+    {
+      "label": "deploy MockERC20",
+      "hash": "0xa091b742683cf503fcf45f8ac97c397532ca52f9b2aca5485e178b9023d0419f",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "488498",
+        "logs": [],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0xa091b742683cf503fcf45f8ac97c397532ca52f9b2aca5485e178b9023d0419f",
+        "transactionIndex": 0,
+        "blockHash": "0x117c83c387fb47cde27f2d6e47f538bdeb95e207dbca1626461a4515baa0b261",
+        "blockNumber": "20",
+        "gasUsed": "488498",
+        "effectiveGasPrice": "1092204017",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": null,
+        "contractAddress": "0xb7f8bc63bbcad18155201308c8f3540b07f84f5e",
+        "blockTimestamp": 1794271705
+      }
+    },
+    {
+      "label": "deploy MockERC20",
+      "hash": "0x30a3dc55c27b97f13ee68b8f4c94e4ce1c0202614b41b01acf3faec069ed6d4c",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "488498",
+        "logs": [],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x30a3dc55c27b97f13ee68b8f4c94e4ce1c0202614b41b01acf3faec069ed6d4c",
+        "transactionIndex": 0,
+        "blockHash": "0xe41126b929e4f9f5a9f2552cfd33e130da53c8fa18a722b5e79b5902c7cbbaa2",
+        "blockNumber": "21",
+        "gasUsed": "488498",
+        "effectiveGasPrice": "1081053861",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": null,
+        "contractAddress": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+        "blockTimestamp": 1794271706
+      }
+    },
+    {
+      "label": "deploy MockDexRouter",
+      "hash": "0xf6bcfd51cc20891cae642c6acc4f178b8631de8eaba7adcd38b1c4b3a261a81c",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "180528",
+        "logs": [],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0xf6bcfd51cc20891cae642c6acc4f178b8631de8eaba7adcd38b1c4b3a261a81c",
+        "transactionIndex": 0,
+        "blockHash": "0xa013b990e1a339ce1322827019e995282db31d4ed86c30bf52f8dad221168634",
+        "blockNumber": "22",
+        "gasUsed": "180528",
+        "effectiveGasPrice": "1071252084",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": null,
+        "contractAddress": "0x0dcd1bf9a1b36ce34237eeafef220932846bcd82",
+        "blockTimestamp": 1794271707
+      }
+    },
+    {
+      "label": "setup registerAgent",
+      "hash": "0x192a8a8eecfe1f87a4b570da00749678014fd72fc73a932bab148d7c4b6086b5",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "47290",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0x82d0829d9d481e4cb9913897f9b9c903271c4db68c7b3324071d2a7e3b2c5ff0",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x",
+            "blockHash": "0x0801e8942512735b87c20df7e04c09c8bfe25da954bc8f9a6334f7901cf12b63",
+            "blockNumber": "23",
+            "blockTimestamp": "1794271708",
+            "transactionHash": "0x192a8a8eecfe1f87a4b570da00749678014fd72fc73a932bab148d7c4b6086b5",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000010000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000800000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x192a8a8eecfe1f87a4b570da00749678014fd72fc73a932bab148d7c4b6086b5",
+        "transactionIndex": 0,
+        "blockHash": "0x0801e8942512735b87c20df7e04c09c8bfe25da954bc8f9a6334f7901cf12b63",
+        "blockNumber": "23",
+        "gasUsed": "47290",
+        "effectiveGasPrice": "1062452766",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271708
+      }
+    },
+    {
+      "label": "setup mint",
+      "hash": "0x593a89af77bb3c18b8bee11557305f1f710c03bf3fc6e330e3930e331b3f5b53",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "68073",
+        "logs": [
+          {
+            "address": "0xb7f8bc63bbcad18155201308c8f3540b07f84f5e",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "0x000000000000000000000000610178da211fef7d417bc0e6fed39f05609ad788"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000000e8d4a51000",
+            "blockHash": "0x327323d36ef9ba39f1bb5cc95461a78ce0961fa52fd666913e7a20fde43029bd",
+            "blockNumber": "24",
+            "blockTimestamp": "1794271709",
+            "transactionHash": "0x593a89af77bb3c18b8bee11557305f1f710c03bf3fc6e330e3930e331b3f5b53",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000100000000000000000000000000000000040000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000800000000000000001000000000000000000020000000000000000000800000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x593a89af77bb3c18b8bee11557305f1f710c03bf3fc6e330e3930e331b3f5b53",
+        "transactionIndex": 0,
+        "blockHash": "0x327323d36ef9ba39f1bb5cc95461a78ce0961fa52fd666913e7a20fde43029bd",
+        "blockNumber": "24",
+        "gasUsed": "68073",
+        "effectiveGasPrice": "1054670782",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0xb7f8bc63bbcad18155201308c8f3540b07f84f5e",
+        "contractAddress": null,
+        "blockTimestamp": 1794271709
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountScopeV12 executed",
+      "hash": "0x25e86e76471389e5348038ee2415e4643a9dcf5772acf4a26f7992a5cd4961a7",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "138983",
+        "logs": [
+          {
+            "address": "0xb7f8bc63bbcad18155201308c8f3540b07f84f5e",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x000000000000000000000000610178da211fef7d417bc0e6fed39f05609ad788",
+              "0x0000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000005f5e100",
+            "blockHash": "0xfb70ad8c2b856d2bb933f40d990c63569558442b3272926a746a81f1ae1bafd2",
+            "blockNumber": "25",
+            "blockTimestamp": "1794271710",
+            "transactionHash": "0x25e86e76471389e5348038ee2415e4643a9dcf5772acf4a26f7992a5cd4961a7",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          },
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0xce225782647e8b9b9ca0ab517ff23480d344df387c7543aaeedc1d8e91275f6a",
+              "0xa0e5460bb8bf8c53da0e3ef3e6411c954c62af887147d2b87d0da41d996ae728",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8",
+              "0x4935248edd0220b9e7266aa7c7b026c390c1edde3401bcbcdd171f8bae31ea06"
+            ],
+            "data": "0x",
+            "blockHash": "0xfb70ad8c2b856d2bb933f40d990c63569558442b3272926a746a81f1ae1bafd2",
+            "blockNumber": "25",
+            "blockTimestamp": "1794271710",
+            "transactionHash": "0x25e86e76471389e5348038ee2415e4643a9dcf5772acf4a26f7992a5cd4961a7",
+            "transactionIndex": 0,
+            "logIndex": 1,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000100000000002000000000000000000000040000000000000000000200000000000000400000000000000000040000000000000000000004000100000000000000000000000000008000000000000800000000000000001020000004000000800000000000000000000000000000800000000000040000010020000000000000000000000000000000000000000000000000000010000000000000100000000000000200000020000000000000000000000040000000000000000000200000002000000000000080000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x25e86e76471389e5348038ee2415e4643a9dcf5772acf4a26f7992a5cd4961a7",
+        "transactionIndex": 0,
+        "blockHash": "0xfb70ad8c2b856d2bb933f40d990c63569558442b3272926a746a81f1ae1bafd2",
+        "blockNumber": "25",
+        "gasUsed": "138983",
+        "effectiveGasPrice": "1047867948",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271710
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountScopeV12 mined expiry race",
+      "hash": "0x08ac6269e83191a6468eaab2c125647ceb1973dd4c3eee6a3c8d50d672da7966",
+      "receipt": {
+        "type": "eip1559",
+        "status": "reverted",
+        "cumulativeGasUsed": "48060",
+        "logs": [],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x08ac6269e83191a6468eaab2c125647ceb1973dd4c3eee6a3c8d50d672da7966",
+        "transactionIndex": 0,
+        "blockHash": "0x62b65c6db0e1f3be668f1dd6dc980bade971096268fe6238516dd21b1c0cf68b",
+        "blockNumber": "26",
+        "gasUsed": "48060",
+        "effectiveGasPrice": "1041939895",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271741
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountScopeV12 policy-violation",
+      "hash": "0x3c6db047c40bd028e8e54c001573b13ce3dbf23b5b6381a8e3d659957be58d58",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "216693",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0x7f12f0190c57ccbf336aa4d4d2d75a0d08dce1cc97b3daebd86bf6db9d095056",
+              "0x5dc04625a56c4d667092c5489140fd128a29b23a36f8feeb0b3439c19378c064",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000009e8ca63ac9678b3ea92ebd74519ccf202dd86023aa2e393ee8baeea5a6b074fc00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+            "blockHash": "0x439d22a33064a7993a95ebc861782ef7c0cde4487c1c1549455d1b770b706550",
+            "blockNumber": "27",
+            "blockTimestamp": "1794271742",
+            "transactionHash": "0x3c6db047c40bd028e8e54c001573b13ce3dbf23b5b6381a8e3d659957be58d58",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000001000000000000000000000000200000000000000400000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020200000000000800000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000001000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x3c6db047c40bd028e8e54c001573b13ce3dbf23b5b6381a8e3d659957be58d58",
+        "transactionIndex": 0,
+        "blockHash": "0x439d22a33064a7993a95ebc861782ef7c0cde4487c1c1549455d1b770b706550",
+        "blockNumber": "27",
+        "gasUsed": "216693",
+        "effectiveGasPrice": "1036714206",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271742
+      }
+    },
+    {
+      "label": "setup unquarantineAgent",
+      "hash": "0x974d165e375eb0db8ef2fa09ec32c25b62ae35a4f024c231041f8e624343d1d4",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "27502",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0x7928fb02f23f14be1f284376e02923703022cd29ae4f40a4494b520b6caea111",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x",
+            "blockHash": "0xc3018a180a74477df393e97476a2fb3e862c11644fbbb5fedc547e6d521ddc41",
+            "blockNumber": "28",
+            "blockTimestamp": "1794271743",
+            "transactionHash": "0x974d165e375eb0db8ef2fa09ec32c25b62ae35a4f024c231041f8e624343d1d4",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000040000020000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000800000000000000000000000000000000000000000040000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x974d165e375eb0db8ef2fa09ec32c25b62ae35a4f024c231041f8e624343d1d4",
+        "transactionIndex": 0,
+        "blockHash": "0xc3018a180a74477df393e97476a2fb3e862c11644fbbb5fedc547e6d521ddc41",
+        "blockNumber": "28",
+        "gasUsed": "27502",
+        "effectiveGasPrice": "1032191228",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271743
+      }
+    },
+    {
+      "label": "setup resetAgentStrikes",
+      "hash": "0xc0ff1810f37ffb7672f10047e95713a6dcc49fbafef1854fc3ba9369c113ec1f",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "30943",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0xa6e402f4cde452da2372e37dd7d9c163a7b9a2e0605da949907e6325c6f67ce4",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x",
+            "blockHash": "0x8e8427afd68a9803e93d9e234d20fee2457ecb5a287e7bf2283815ede9af0b6d",
+            "blockNumber": "29",
+            "blockTimestamp": "1794271744",
+            "transactionHash": "0xc0ff1810f37ffb7672f10047e95713a6dcc49fbafef1854fc3ba9369c113ec1f",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000800000000000000000000020000000000000000000040000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000080000000",
+        "transactionHash": "0xc0ff1810f37ffb7672f10047e95713a6dcc49fbafef1854fc3ba9369c113ec1f",
+        "transactionIndex": 0,
+        "blockHash": "0x8e8427afd68a9803e93d9e234d20fee2457ecb5a287e7bf2283815ede9af0b6d",
+        "blockNumber": "29",
+        "gasUsed": "30943",
+        "effectiveGasPrice": "1028174703",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271744
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountScopeV12 policy-violation",
+      "hash": "0x77ec1b120de2618201c299432b277206f433158775f7a965d1bb02670d6757f5",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "216650",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0x7f12f0190c57ccbf336aa4d4d2d75a0d08dce1cc97b3daebd86bf6db9d095056",
+              "0x12471a74e710c4affcb7be04f108544bf0b7461be32266e9f0d1da4e1657821f",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000076271177d2ae777734ca5ee8e71747fb2d805a1f18d2f7dd54d72c59f699099b00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+            "blockHash": "0x8104af38a3facd9caec19096833a01bd83b72e4f8da974c190f1f7861056bed0",
+            "blockNumber": "30",
+            "blockTimestamp": "1794271745",
+            "transactionHash": "0x77ec1b120de2618201c299432b277206f433158775f7a965d1bb02670d6757f5",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000000000000000400000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020200000000000800000000000000000000000000000000000000000040000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000400000000000000000000000000001000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x77ec1b120de2618201c299432b277206f433158775f7a965d1bb02670d6757f5",
+        "transactionIndex": 0,
+        "blockHash": "0x8104af38a3facd9caec19096833a01bd83b72e4f8da974c190f1f7861056bed0",
+        "blockNumber": "30",
+        "gasUsed": "216650",
+        "effectiveGasPrice": "1024660131",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271745
+      }
+    },
+    {
+      "label": "setup unquarantineAgent",
+      "hash": "0x1b161e105108df244996984ae4156d8bcf5592e19a348d97d167e623fce2418c",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "27502",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0x7928fb02f23f14be1f284376e02923703022cd29ae4f40a4494b520b6caea111",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x",
+            "blockHash": "0xeaca7f4bd15a63ee0dbab38229f55ee6ba8122aff43d3a2e939c26086e76dcda",
+            "blockNumber": "31",
+            "blockTimestamp": "1794271746",
+            "transactionHash": "0x1b161e105108df244996984ae4156d8bcf5592e19a348d97d167e623fce2418c",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000040000020000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000800000000000000000000000000000000000000000040000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x1b161e105108df244996984ae4156d8bcf5592e19a348d97d167e623fce2418c",
+        "transactionIndex": 0,
+        "blockHash": "0xeaca7f4bd15a63ee0dbab38229f55ee6ba8122aff43d3a2e939c26086e76dcda",
+        "blockNumber": "31",
+        "gasUsed": "27502",
+        "effectiveGasPrice": "1021622137",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271746
+      }
+    },
+    {
+      "label": "setup resetAgentStrikes",
+      "hash": "0xde6e34756cf5af50164bce80b5616e1f6d25823481b9b0667133843a718857bf",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "30943",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0xa6e402f4cde452da2372e37dd7d9c163a7b9a2e0605da949907e6325c6f67ce4",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x",
+            "blockHash": "0x84ea940fd075bcdd8c514edb68b53157e12e9dce8905c02b4db10ab6383dfd0e",
+            "blockNumber": "32",
+            "blockTimestamp": "1794271747",
+            "transactionHash": "0xde6e34756cf5af50164bce80b5616e1f6d25823481b9b0667133843a718857bf",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000800000000000000000000020000000000000000000040000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000080000000",
+        "transactionHash": "0xde6e34756cf5af50164bce80b5616e1f6d25823481b9b0667133843a718857bf",
+        "transactionIndex": 0,
+        "blockHash": "0x84ea940fd075bcdd8c514edb68b53157e12e9dce8905c02b4db10ab6383dfd0e",
+        "blockNumber": "32",
+        "gasUsed": "30943",
+        "effectiveGasPrice": "1018924326",
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271747
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountScopeV12 execution-failed",
+      "hash": "0x52c268886bf344df80c9b035d13309eb507fd42d50c8aa470b53608d05a34c40",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "110979",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0x4aae39c04b40605d9a800c82f3e39eb9f16dd9c341b738f4c4f6d6d2e72e25b5",
+              "0x2f80bb7353150b28d0718b8e756c2530c5eb64299150d1595a6e2806f5e2e25f",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8",
+              "0x6f15452cc82998eb1de2d4baa880f7ebaf5b6a12be4e632c1eb8c3c62f33c96a"
+            ],
+            "data": "0xfea913235d3f341c46e9f0bc0f543d868383c1974dc6f04ff989183c18d7cdae",
+            "blockHash": "0x2a14214a750a271e2e805a7cf2aa2987b8560676b85396882f2a369a6aa18238",
+            "blockNumber": "33",
+            "blockTimestamp": "1794271748",
+            "transactionHash": "0x52c268886bf344df80c9b035d13309eb507fd42d50c8aa470b53608d05a34c40",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000010000020000000000000800000000000000000000000000000000010000000040000040000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000008000000000020000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x52c268886bf344df80c9b035d13309eb507fd42d50c8aa470b53608d05a34c40",
+        "transactionIndex": 0,
+        "blockHash": "0x2a14214a750a271e2e805a7cf2aa2987b8560676b85396882f2a369a6aa18238",
+        "blockNumber": "33",
+        "gasUsed": "110979",
+        "effectiveGasPrice": "1016563666",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271748
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountScopeV12 policy-violation",
+      "hash": "0x145ed8351d1fb4f6a82149c968fbc53f0b0e7fa44bbf451aeb39c85f7cee9338",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "357698",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0x7f12f0190c57ccbf336aa4d4d2d75a0d08dce1cc97b3daebd86bf6db9d095056",
+              "0xb01ac87ff4d20d1b96a7e79f7d9c1217b9c3ee916add331217a99fe3392232ce",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010ea7e9ceef609120fed0ecffc422935bda3dbca793b4e71821b8903812f809f200000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+            "blockHash": "0x10268be05c5120ae164aaf3c8e58b5ab6675f75f378990f0343ef2c2e80ec1e0",
+            "blockNumber": "34",
+            "blockTimestamp": "1794271749",
+            "transactionHash": "0x145ed8351d1fb4f6a82149c968fbc53f0b0e7fa44bbf451aeb39c85f7cee9338",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000000000000000400000010000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000020200000000040800000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x145ed8351d1fb4f6a82149c968fbc53f0b0e7fa44bbf451aeb39c85f7cee9338",
+        "transactionIndex": 0,
+        "blockHash": "0x10268be05c5120ae164aaf3c8e58b5ab6675f75f378990f0343ef2c2e80ec1e0",
+        "blockNumber": "34",
+        "gasUsed": "357698",
+        "effectiveGasPrice": "1014508527",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271749
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountScopeV12 policy-violation",
+      "hash": "0x8bfe58066d496e4c6d44f47a7e20f28f8576d36c9feb1e336a247d116473dcdf",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "357710",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0x7f12f0190c57ccbf336aa4d4d2d75a0d08dce1cc97b3daebd86bf6db9d095056",
+              "0xd9ba6443fd5330ed2dce3d9e9e126246feb03c8ade7a6ba8dfbc741597ad9cef",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001f63b8e9426131b0c540321e0f51130fcd4d8e8f2f3f0588d64d005c5516117b300000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+            "blockHash": "0xde75eb699ebd7c7d4e39603a3f5e9f8301facb74598c5e732dec00c2055586b6",
+            "blockNumber": "35",
+            "blockTimestamp": "1794271750",
+            "transactionHash": "0x8bfe58066d496e4c6d44f47a7e20f28f8576d36c9feb1e336a247d116473dcdf",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000000000000000000400000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020200000000000800000000000000000000000000000000008000000040000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000001000000000000000000000000000000000000001000000000000000000000000000000",
+        "transactionHash": "0x8bfe58066d496e4c6d44f47a7e20f28f8576d36c9feb1e336a247d116473dcdf",
+        "transactionIndex": 0,
+        "blockHash": "0xde75eb699ebd7c7d4e39603a3f5e9f8301facb74598c5e732dec00c2055586b6",
+        "blockNumber": "35",
+        "gasUsed": "357710",
+        "effectiveGasPrice": "1012738209",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271750
+      }
+    },
+    {
+      "label": "CresnexIntentLockAccountScopeV12 policy-violation",
+      "hash": "0xac1ae4fbe790354f860b318ab6610d3b6603387ffcaa8a55a863c144bef16356",
+      "receipt": {
+        "type": "eip1559",
+        "status": "success",
+        "cumulativeGasUsed": "359317",
+        "logs": [
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0x5593c0158cd1db7f401ce563b17fdfb17c01cf2fb19ae47c5f4d5c6201b428dc",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000003",
+            "blockHash": "0xeb959f091da2c1aad18e896d16d5835fb5ca152cf1dddb40faf7a8782927b135",
+            "blockNumber": "36",
+            "blockTimestamp": "1794271751",
+            "transactionHash": "0xac1ae4fbe790354f860b318ab6610d3b6603387ffcaa8a55a863c144bef16356",
+            "transactionIndex": 0,
+            "logIndex": 0,
+            "removed": false
+          },
+          {
+            "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+            "topics": [
+              "0x7f12f0190c57ccbf336aa4d4d2d75a0d08dce1cc97b3daebd86bf6db9d095056",
+              "0x6cfb161424ccf032336aab8694786dd58a1ab08d5053644019f7b5c7076359a9",
+              "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001db5d050125de471eba2e3aa5ddcc934e77d533fb3d9969a3cbf82ff651d2d90900000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000001",
+            "blockHash": "0xeb959f091da2c1aad18e896d16d5835fb5ca152cf1dddb40faf7a8782927b135",
+            "blockNumber": "36",
+            "blockTimestamp": "1794271751",
+            "transactionHash": "0xac1ae4fbe790354f860b318ab6610d3b6603387ffcaa8a55a863c144bef16356",
+            "transactionIndex": 0,
+            "logIndex": 1,
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000000000000000002000000000000000000000000000000000000000000008000000000000400000010000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000020200000000000840000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000008001000000000000000000000000000000",
+        "transactionHash": "0xac1ae4fbe790354f860b318ab6610d3b6603387ffcaa8a55a863c144bef16356",
+        "transactionIndex": 0,
+        "blockHash": "0xeb959f091da2c1aad18e896d16d5835fb5ca152cf1dddb40faf7a8782927b135",
+        "blockNumber": "36",
+        "gasUsed": "359317",
+        "effectiveGasPrice": "1011183905",
+        "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "to": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "contractAddress": null,
+        "blockTimestamp": 1794271751
+      }
+    }
+  ]
+}

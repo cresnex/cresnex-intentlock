@@ -1,0 +1,146 @@
+TAP version 13
+# Subtest: frozen contracts/compiler layouts/runtime prediction and readiness package match
+ok 1 - frozen contracts/compiler layouts/runtime prediction and readiness package match
+  ---
+  duration_ms: 59.36643
+  type: 'test'
+  ...
+# Subtest: all exact packets enforce signed fees, EIP712 role, ordered hashes and dual ABI
+ok 2 - all exact packets enforce signed fees, EIP712 role, ordered hashes and dual ABI
+  ---
+  duration_ms: 63.798339
+  type: 'test'
+  ...
+# Subtest: all 14 offline selected slots pass with persistent state and matched arm projections
+ok 3 - all 14 offline selected slots pass with persistent state and matched arm projections
+  ---
+  duration_ms: 523.602038
+  type: 'test'
+  ...
+# Subtest: all 14 slots retain exact prepared classifications and expected state transitions
+ok 4 - all 14 slots retain exact prepared classifications and expected state transitions
+  ---
+  duration_ms: 200.951558
+  type: 'test'
+  ...
+# Subtest: wrong modes, research activation, extended budget and unsupported pair fail closed
+ok 5 - wrong modes, research activation, extended budget and unsupported pair fail closed
+  ---
+  duration_ms: 21.231919
+  type: 'test'
+  ...
+# Subtest: sequence and step order, reset-between-steps and duplicate plan are rejected
+ok 6 - sequence and step order, reset-between-steps and duplicate plan are rejected
+  ---
+  duration_ms: 229.874786
+  type: 'test'
+  ...
+# Subtest: actual equivalent replay uses new EOA nonce but unchanged signed intent
+ok 7 - actual equivalent replay uses new EOA nonce but unchanged signed intent
+  ---
+  duration_ms: 0.27078
+  type: 'test'
+  ...
+# Subtest: packet mutation, wrong owner role, ordered call and fee tampering rejected
+ok 8 - packet mutation, wrong owner role, ordered call and fee tampering rejected
+  ---
+  duration_ms: 2.270365
+  type: 'test'
+  ...
+# Subtest: incorrect code/chain/fork/observer/initial state and setup evidence rejected
+ok 9 - incorrect code/chain/fork/observer/initial state and setup evidence rejected
+  ---
+  duration_ms: 709.334708
+  type: 'test'
+  ...
+# Subtest: stale pre-state, lost evidence, wrong strikes, quarantine, allowances and raw slots rejected
+ok 10 - stale pre-state, lost evidence, wrong strikes, quarantine, allowances and raw slots rejected
+  ---
+  duration_ms: 75.026312
+  type: 'test'
+  ...
+# Subtest: status-1 alone, missing outer return, incorrect error/code and target failure do not pass
+ok 11 - status-1 alone, missing outer return, incorrect error/code and target failure do not pass
+  ---
+  duration_ms: 55.019498
+  type: 'test'
+  ...
+# Subtest: actual provisional storage writes and isolated revert required, not labels
+ok 12 - actual provisional storage writes and isolated revert required, not labels
+  ---
+  duration_ms: 4.092732
+  type: 'test'
+  ...
+# Subtest: prior evidence persists through threshold and denial, denied fresh nonce stays unused
+ok 13 - prior evidence persists through threshold and denial, denied fresh nonce stays unused
+  ---
+  duration_ms: 7.681949
+  type: 'test'
+  ...
+# Subtest: failures after submission preserve original hash, stop subsequent actions and never retry
+ok 14 - failures after submission preserve original hash, stop subsequent actions and never retry
+  ---
+  duration_ms: 82.893127
+  type: 'test'
+  ...
+# Subtest: unknown broadcast response retains uncertain disposition rather than unsent
+ok 15 - unknown broadcast response retains uncertain disposition rather than unsent
+  ---
+  duration_ms: 86.056737
+  type: 'test'
+  ...
+# Subtest: failed reset, altered native/runtime reset and shutdown reject continuation
+ok 16 - failed reset, altered native/runtime reset and shutdown reject continuation
+  ---
+  duration_ms: 380.283994
+  type: 'test'
+  ...
+# Subtest: incomplete receipt, timing, noncanonical block and wrong chain instance fail closed
+ok 17 - incomplete receipt, timing, noncanonical block and wrong chain instance fail closed
+  ---
+  duration_ms: 72.55843
+  type: 'test'
+  ...
+# Subtest: persistence failure is fatal and retains pending offline evidence
+ok 18 - persistence failure is fatal and retains pending offline evidence
+  ---
+  duration_ms: 506.613045
+  type: 'test'
+  ...
+# Subtest: fresh pre-submission snapshot and exact event fields are mandatory
+ok 19 - fresh pre-submission snapshot and exact event fields are mandatory
+  ---
+  duration_ms: 103.135081
+  type: 'test'
+  ...
+# Subtest: wrong acknowledgement makes sequence terminal and preserves uncertain submission
+ok 20 - wrong acknowledgement makes sequence terminal and preserves uncertain submission
+  ---
+  duration_ms: 81.258772
+  type: 'test'
+  ...
+# Subtest: precondition, target failure and postcondition outcomes remain distinct and unsupported cases reject
+ok 21 - precondition, target failure and postcondition outcomes remain distinct and unsupported cases reject
+  ---
+  duration_ms: 18.021046
+  type: 'test'
+  ...
+# Subtest: concurrent sequence/step preparation cannot enroll duplicate transactions
+ok 22 - concurrent sequence/step preparation cannot enroll duplicate transactions
+  ---
+  duration_ms: 93.483233
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3386.933196
+(node:54872) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[LOCAL_PATH] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [LOCAL_PATH]
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,7 @@
+PASS v2 canonical hashing remains deterministic
+PASS v2 JSON round trip preserves bigint fields and validates hashes
+PASS v2 import rejects content changed after signing
+PASS signed package is usable only while current and canonical
+PASS signed snapshot is immutable package data, not mutable draft data
+PASS recipient, calldata, amount, module, and imported hash mismatches invalidate use
+{"passed":6,"failed":0}

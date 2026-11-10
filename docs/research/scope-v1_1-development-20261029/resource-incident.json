@@ -1,0 +1,24 @@
+{
+  "status": "CONFIRMED_KERNEL_OOM_KILL",
+  "local_time": "2026-10-29 05:28:45 Asia/Kolkata",
+  "killed_process": "forge",
+  "pid": 19644,
+  "anon_rss_KiB": 12245484,
+  "file_rss_KiB": 1064,
+  "resident_approximately_GiB": 11.68,
+  "victim_log": "Out of memory: Killed process 19644 (forge) total-vm:49814492kB, anon-rss:12245484kB, file-rss:1064kB, shmem-rss:0kB",
+  "command_context": "Unbounded trace-heavy V1.1 suite with global --decode-internal. Exact per-test heap allocation was not profiled.",
+  "outputs_not_counted": [
+    "V1_1-focused-tests.json",
+    "V1_1-focused-tests-002.json"
+  ],
+  "mitigation": {
+    "single_test_job": true,
+    "global_internal_decoding_for_regression": false,
+    "temporary_command_MemoryMax": "4G",
+    "temporary_command_MemoryHigh": "Initially 3G; compiler scope soft throttle adjusted to 4G while hard cap stayed 4G. Final commands use hard cap without soft throttle.",
+    "temporary_command_MemorySwapMax": 0,
+    "persistent_system_configuration_changed": false
+  },
+  "notes": "Application stopped notification corresponds to resource exhaustion. Low RAM use after the kill is expected. Code and preserved baseline evidence were not discarded."
+}

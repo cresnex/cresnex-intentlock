@@ -1,0 +1,28 @@
+{
+  "status": "PASS_OFFLINE_REVIEW",
+  "preserved_files": 2630,
+  "modified_existing_files": [],
+  "git_refs_unchanged": true,
+  "new_research_transactions": 0,
+  "new_anvil_chains": 0,
+  "new_collector_activations": 0,
+  "source_plan_pairs_verified": 90,
+  "source_plan_contexts_verified": 3,
+  "source_plan_slots_verified": 180,
+  "AB_BA_per_context": [
+    15,
+    15
+  ],
+  "position_balance": "NOT_EXACT_DISCLOSED",
+  "proposed_validation_pairs": 6,
+  "proposed_validation_selected": 12,
+  "proposed_validation_setup": 84,
+  "validation_main_credit": 0,
+  "security_review_rows": 13,
+  "new_offline_integrity_tests": 10,
+  "algorithm_names": "SIVA/OBER/EBAQ definitions and mappings unresolved; no expansions invented",
+  "complete_PEC": null,
+  "whole_program_NE": null,
+  "precise_mining_latency": null,
+  "checks_scope": "Documentation/data review verifier and negative tests; no contract/frontend source changes or research measurements."
+}

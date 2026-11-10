@@ -1,0 +1,8 @@
+{
+  "id": "scope11/swap-k2-early/V1.1",
+  "index": 1,
+  "reason": "Transaction receipt with hash \"0xd1420f93e65cc4c05a0afc0c2f63c2e8039d4c75e0b7b837a679058799795850\" could not be found. The Transaction may not be processed on a block yet.\n\nVersion: viem@2.55.8",
+  "stack": "TransactionReceiptNotFoundError: Transaction receipt with hash \"0xd1420f93e65cc4c05a0afc0c2f63c2e8039d4c75e0b7b837a679058799795850\" could not be found. The Transaction may not be processed on a block yet.\n\nVersion: viem@2.55.8\n    at getTransactionReceipt (file://$HOME/Desktop/intentlock/source-audit/web/node_modules/viem/_esm/actions/public/getTransactionReceipt.js:33:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async setup (file://$HOME/Desktop/intentlock/source-audit/web/scripts/scope11-experiment.mjs:115:72)\n    at async execute (file://$HOME/Desktop/intentlock/source-audit/web/scripts/scope11-experiment.mjs:145:17)\n    at async file://$HOME/Desktop/intentlock/source-audit/web/scripts/scope11-experiment.mjs:175:46",
+  "step": 1,
+  "selected_may_have_been_submitted": false
+}

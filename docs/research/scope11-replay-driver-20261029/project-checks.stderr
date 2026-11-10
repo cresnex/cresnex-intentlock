@@ -1,0 +1,6 @@
+Running as unit: run-p35618-i35619.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 25.738s
+             CPU time consumed: 1min 36.718s
+                   Memory peak: 1.9G (swap: 0B)

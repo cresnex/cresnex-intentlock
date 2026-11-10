@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "matching_compiler_context_required": true,
+  "checks": [
+    {
+      "contract": "CresnexIntentLockAccountV2",
+      "deployed_template_exact": true,
+      "creation_bytecode_exact": true,
+      "immutable_offset_groups_exact": true
+    },
+    {
+      "contract": "CresnexIntentLockAccountScopeV11",
+      "deployed_template_exact": true,
+      "creation_bytecode_exact": true,
+      "immutable_offset_groups_exact": true
+    },
+    {
+      "contract": "MockERC20",
+      "deployed_template_exact": true,
+      "creation_bytecode_exact": true,
+      "immutable_offset_groups_exact": true
+    }
+  ],
+  "broad_attempt_exit": 137,
+  "broad_attempt_counted_as_success": false,
+  "narrow_source_count": 34
+}

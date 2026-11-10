@@ -1,0 +1,13 @@
+{
+  "row_validation": "PASS_FOR_TWO_RECORDED_DIAGNOSTICS_ONLY",
+  "verified_rows": [
+    "legitimate/c0/AD/A",
+    "legitimate/c0/AD/D"
+  ],
+  "whole_suite_validation": "REJECTED_AS_REQUIRED",
+  "reason": "incomplete comparison evidence",
+  "enrolled": 4,
+  "valid": 2,
+  "complete_PEC": null,
+  "whole_program_NE": null
+}

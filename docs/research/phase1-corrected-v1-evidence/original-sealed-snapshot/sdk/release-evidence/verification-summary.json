@@ -1,0 +1,26 @@
+{
+  "recommendation": "GO internal tarball-only RC; NO-GO publication/production",
+  "package": "@cresnex/intentlock@0.0.1-rc.0",
+  "solidity": {
+    "passed": 691,
+    "failed": 0,
+    "skipped": 2
+  },
+  "sdkTests": 43,
+  "frontendTests": {
+    "existing": 6,
+    "newImport": 40,
+    "newDraft": 15,
+    "total": 61
+  },
+  "anvil": {
+    "scenarioGroups": 32,
+    "receipts": 36,
+    "stopped": true
+  },
+  "auditVulnerabilities": 0,
+  "lockedDependencies": 19,
+  "packageFiles": 19,
+  "remoteCi": "NOT RUN",
+  "formalVerification": "NOT RUN"
+}

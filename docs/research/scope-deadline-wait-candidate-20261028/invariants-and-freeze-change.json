@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "previous_request_hash": "7b394404c277057cb579081516f415b9a9575978b6aa1cb98cb1842b4bce672b",
+  "new_request_hash": "ccd52b63d3d64a550c9edb9d234131be7b02778cf8b14a4ad83c20c322c85eae",
+  "unchanged_fields": [
+    "selected_pairs",
+    "trials",
+    "plan_hash",
+    "plan_sha256",
+    "fixtures",
+    "exact_d_inputs",
+    "headers",
+    "artifacts",
+    "selected_transaction_fees",
+    "chain",
+    "d_authorization_configuration",
+    "toolchain_lock",
+    "foundry_config_sha256",
+    "fee_sensitivity_review",
+    "candidate_research_enabled",
+    "candidate_conformance_requires_approval"
+  ],
+  "signed_payload_checks": [
+    {
+      "trial_id": "legitimate/c0/AD/A",
+      "signed_payload_identical": true,
+      "transaction_hash": "0x836d593a7c26264faab80471ee2969b76a9c3c37e48b6e7ead5cb7a9c7894c93",
+      "new_measured_gas": null
+    },
+    {
+      "trial_id": "legitimate/c0/AD/D",
+      "signed_payload_identical": true,
+      "transaction_hash": "0xd0fb75c420fb2f921b2a627307d61e56c75b0f1c73617b096e1b106010550f3d",
+      "new_measured_gas": null
+    },
+    {
+      "trial_id": "legitimate/c1/AD/D",
+      "signed_payload_identical": true,
+      "transaction_hash": "0x231803d79af5bac233d9791ac98408b656a7bc840c1a237dc1dda1837ac18754",
+      "new_measured_gas": null
+    },
+    {
+      "trial_id": "legitimate/c1/AD/A",
+      "signed_payload_identical": true,
+      "transaction_hash": "0x6d2c6035e9ff8f80b34c495dbb10649dc1182d4a647c99b1b861b5efa834825f",
+      "new_measured_gas": null
+    }
+  ],
+  "new_observation_profile": {
+    "max_attempts": 401,
+    "max_wakeups_per_wait": 32,
+    "method": "serial-direct-receipt-rpc",
+    "poll_interval_ms": 25,
+    "retry_rpc_errors": false,
+    "rpc_timeout_ms": 1000,
+    "schedule": "immediate first query; subsequent query after prior completion + interval",
+    "schema": "scope-latency-v2-deadline-wait",
+    "timeout_ms": 10000,
+    "wait_algorithm": "monotonic-not-before-deadline-with-bounded-resleep"
+  },
+  "no_real_chain_or_gas_measurement": true
+}

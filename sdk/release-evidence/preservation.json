@@ -1,0 +1,19 @@
+{
+  "original_files_checked": 4723,
+  "original_changes": [],
+  "prior_frozen_package_files_checked": 4940,
+  "prior_frozen_package_changes": [],
+  "changed_baselined_files_in_isolated_copy": [
+    "sdk/test/anvil.integration.mjs",
+    "web/lib/intentV2.ts",
+    "sdk/package.json",
+    "sdk/tsconfig.json",
+    "sdk/README.md"
+  ],
+  "production_or_research_contract_changes": [],
+  "old_anvil_evidence_changes": [],
+  "sdk_implementation_changes": [],
+  "changed_existing_research_reports": [],
+  "head": "60fcd0a715fe4dd05bcf0771d69b5e99c775857f",
+  "branch": "research/sdk-phase1"
+}

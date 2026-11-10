@@ -1,0 +1,7 @@
+pair_id,V11_minus_V2_total_processing_ns,V11_minus_V2_total_processing_ms
+validation-v1/repeat/block-01/scope11/reject-missing-input-k8,114579922,114.579922
+validation-v1/repeat/block-01/scope11/swap-k2-early,35955156,35.955156
+validation-v1/repeat/block-01/scope11/swap-k8-late,113734247,113.734247
+validation-v1/repeat/block-11/scope11/swap-k2-early,54587333,54.587333
+validation-v1/repeat/block-11/scope11/swap-k8-late,-24807351,-24.807351
+validation-v1/repeat/block-11/scope11/reject-missing-input-k8,-45671989,-45.671989

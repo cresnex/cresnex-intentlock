@@ -1,0 +1,182 @@
+TAP version 13
+# Subtest: exact selected D bytes and schema-specific hashes; counterbalanced distinct contexts
+ok 1 - exact selected D bytes and schema-specific hashes; counterbalanced distinct contexts
+  ---
+  duration_ms: 1.006507
+  type: 'test'
+  ...
+# Subtest: offline four-trial execution reproducible with isolated resets and complete provenance
+ok 2 - offline four-trial execution reproducible with isolated resets and complete provenance
+  ---
+  duration_ms: 2464.579115
+  type: 'test'
+  ...
+# Subtest: rehashed baseline change rejected before backend preparation
+ok 3 - rehashed baseline change rejected before backend preparation
+  ---
+  duration_ms: 965.103368
+  type: 'test'
+  ...
+# Subtest: rehashed pair change rejected before backend preparation
+ok 4 - rehashed pair change rejected before backend preparation
+  ---
+  duration_ms: 957.524036
+  type: 'test'
+  ...
+# Subtest: rehashed scenario change rejected before backend preparation
+ok 5 - rehashed scenario change rejected before backend preparation
+  ---
+  duration_ms: 940.780794
+  type: 'test'
+  ...
+# Subtest: rehashed inputs change rejected before backend preparation
+ok 6 - rehashed inputs change rejected before backend preparation
+  ---
+  duration_ms: 959.013752
+  type: 'test'
+  ...
+# Subtest: rehashed compiler change rejected before backend preparation
+ok 7 - rehashed compiler change rejected before backend preparation
+  ---
+  duration_ms: 944.553037
+  type: 'test'
+  ...
+# Subtest: rehashed feeCap change rejected before backend preparation
+ok 8 - rehashed feeCap change rejected before backend preparation
+  ---
+  duration_ms: 949.132004
+  type: 'test'
+  ...
+# Subtest: rehashed feeType change rejected before backend preparation
+ok 9 - rehashed feeType change rejected before backend preparation
+  ---
+  duration_ms: 937.176849
+  type: 'test'
+  ...
+# Subtest: rehashed deployment change rejected before backend preparation
+ok 10 - rehashed deployment change rejected before backend preparation
+  ---
+  duration_ms: 961.159447
+  type: 'test'
+  ...
+# Subtest: rehashed environment change rejected before backend preparation
+ok 11 - rehashed environment change rejected before backend preparation
+  ---
+  duration_ms: 1077.135024
+  type: 'test'
+  ...
+# Subtest: rehashed definitions change rejected before backend preparation
+ok 12 - rehashed definitions change rejected before backend preparation
+  ---
+  duration_ms: 956.82979
+  type: 'test'
+  ...
+# Subtest: unapproved selector rejected directly
+ok 13 - unapproved selector rejected directly
+  ---
+  duration_ms: 0.24752
+  type: 'test'
+  ...
+# Subtest: default and narrowed/widened approvals cannot construct live backend
+ok 14 - default and narrowed/widened approvals cannot construct live backend
+  ---
+  duration_ms: 930.755684
+  type: 'test'
+  ...
+# Subtest: valid unit attestation cannot replace actual selected-input conformance
+ok 15 - valid unit attestation cannot replace actual selected-input conformance
+  ---
+  duration_ms: 3144.878515
+  type: 'test'
+  ...
+# Subtest: fault stale: retained failure, fixed enrollment, no replacement or retry
+ok 16 - fault stale: retained failure, fixed enrollment, no replacement or retry
+  ---
+  duration_ms: 945.853865
+  type: 'test'
+  ...
+# Subtest: fault hash: retained failure, fixed enrollment, no replacement or retry
+ok 17 - fault hash: retained failure, fixed enrollment, no replacement or retry
+  ---
+  duration_ms: 949.839107
+  type: 'test'
+  ...
+# Subtest: fault chain: retained failure, fixed enrollment, no replacement or retry
+ok 18 - fault chain: retained failure, fixed enrollment, no replacement or retry
+  ---
+  duration_ms: 935.618336
+  type: 'test'
+  ...
+# Subtest: fault input: retained failure, fixed enrollment, no replacement or retry
+ok 19 - fault input: retained failure, fixed enrollment, no replacement or retry
+  ---
+  duration_ms: 1012.685052
+  type: 'test'
+  ...
+# Subtest: fault receipt: retained failure, fixed enrollment, no replacement or retry
+ok 20 - fault receipt: retained failure, fixed enrollment, no replacement or retry
+  ---
+  duration_ms: 1004.377852
+  type: 'test'
+  ...
+# Subtest: fault timing: retained failure, fixed enrollment, no replacement or retry
+ok 21 - fault timing: retained failure, fixed enrollment, no replacement or retry
+  ---
+  duration_ms: 1075.597147
+  type: 'test'
+  ...
+# Subtest: fault outcome: retained failure, fixed enrollment, no replacement or retry
+ok 22 - fault outcome: retained failure, fixed enrollment, no replacement or retry
+  ---
+  duration_ms: 1062.99007
+  type: 'test'
+  ...
+# Subtest: fault authorization: retained failure, fixed enrollment, no replacement or retry
+ok 23 - fault authorization: retained failure, fixed enrollment, no replacement or retry
+  ---
+  duration_ms: 1013.79898
+  type: 'test'
+  ...
+# Subtest: fault events: retained failure, fixed enrollment, no replacement or retry
+ok 24 - fault events: retained failure, fixed enrollment, no replacement or retry
+  ---
+  duration_ms: 1009.637833
+  type: 'test'
+  ...
+# Subtest: fault provenance: retained failure, fixed enrollment, no replacement or retry
+ok 25 - fault provenance: retained failure, fixed enrollment, no replacement or retry
+  ---
+  duration_ms: 1018.052607
+  type: 'test'
+  ...
+# Subtest: fault reset: retained failure, fixed enrollment, no replacement or retry
+ok 26 - fault reset: retained failure, fixed enrollment, no replacement or retry
+  ---
+  duration_ms: 1046.741814
+  type: 'test'
+  ...
+# Subtest: offline cannot invoke an actual-origin backend
+ok 27 - offline cannot invoke an actual-origin backend
+  ---
+  duration_ms: 963.600068
+  type: 'test'
+  ...
+# Subtest: submitted-but-incomplete offline failure remains classified and never becomes an unsent success
+ok 28 - submitted-but-incomplete offline failure remains classified and never becomes an unsent success
+  ---
+  duration_ms: 994.867919
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29234.538399
+(node:35711) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[LOCAL_PATH] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [LOCAL_PATH]
+(Use `node --trace-warnings ...` to show where the warning was created)

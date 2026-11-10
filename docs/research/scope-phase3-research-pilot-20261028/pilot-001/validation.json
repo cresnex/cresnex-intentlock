@@ -1,0 +1,90 @@
+{
+  "action_equivalence_only": true,
+  "complete_PEC": null,
+  "research_measurements_collected": 4,
+  "security_equivalence": false,
+  "status": "PASS",
+  "verified_trials": [
+    {
+      "origin": "APPROVAL_SCOPED_LOCAL_PILOT_OBSERVATION",
+      "security": {
+        "kind": "LEGITIMATE",
+        "metrics": {
+          "NE_whole_program_predicates": null,
+          "PEC_complete": null,
+          "external_validator_entries": null,
+          "internal_helper_entries": null,
+          "partial_policy_gas": null,
+          "receipt_transaction_gas": "86721",
+          "source_comparisons": null,
+          "total_transaction_fee_wei": "173442000000000"
+        },
+        "population_rate": null,
+        "rollback_path_checked": false,
+        "verified": true
+      },
+      "trial_id": "legitimate/c0/AD/A"
+    },
+    {
+      "origin": "APPROVAL_SCOPED_LOCAL_PILOT_OBSERVATION",
+      "security": {
+        "kind": "LEGITIMATE",
+        "metrics": {
+          "NE_whole_program_predicates": null,
+          "PEC_complete": null,
+          "external_validator_entries": null,
+          "internal_helper_entries": null,
+          "partial_policy_gas": null,
+          "receipt_transaction_gas": "139080",
+          "source_comparisons": null,
+          "total_transaction_fee_wei": "278160000000000"
+        },
+        "population_rate": null,
+        "rollback_path_checked": false,
+        "verified": true
+      },
+      "trial_id": "legitimate/c0/AD/D"
+    },
+    {
+      "origin": "APPROVAL_SCOPED_LOCAL_PILOT_OBSERVATION",
+      "security": {
+        "kind": "LEGITIMATE",
+        "metrics": {
+          "NE_whole_program_predicates": null,
+          "PEC_complete": null,
+          "external_validator_entries": null,
+          "internal_helper_entries": null,
+          "partial_policy_gas": null,
+          "receipt_transaction_gas": "139080",
+          "source_comparisons": null,
+          "total_transaction_fee_wei": "278160000000000"
+        },
+        "population_rate": null,
+        "rollback_path_checked": false,
+        "verified": true
+      },
+      "trial_id": "legitimate/c1/AD/D"
+    },
+    {
+      "origin": "APPROVAL_SCOPED_LOCAL_PILOT_OBSERVATION",
+      "security": {
+        "kind": "LEGITIMATE",
+        "metrics": {
+          "NE_whole_program_predicates": null,
+          "PEC_complete": null,
+          "external_validator_entries": null,
+          "internal_helper_entries": null,
+          "partial_policy_gas": null,
+          "receipt_transaction_gas": "86709",
+          "source_comparisons": null,
+          "total_transaction_fee_wei": "173418000000000"
+        },
+        "population_rate": null,
+        "rollback_path_checked": false,
+        "verified": true
+      },
+      "trial_id": "legitimate/c1/AD/A"
+    }
+  ],
+  "whole_program_NE": null
+}

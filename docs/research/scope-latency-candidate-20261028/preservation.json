@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "branch": "research/scope",
+  "pre_existing_protected_files_unchanged": 676,
+  "original_tracked_files_unchanged": 333,
+  "all_refs_unchanged": true,
+  "frozen_candidate_source_hashes_match": true,
+  "candidate_live_enabled": false,
+  "new_anvil_chains": 0,
+  "new_selected_transactions": 0,
+  "new_research_measurements": 0,
+  "complete_PEC": null,
+  "whole_program_NE": null
+}

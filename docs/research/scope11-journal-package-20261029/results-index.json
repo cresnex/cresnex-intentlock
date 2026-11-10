@@ -1,0 +1,507 @@
+{
+  "schema": "scope11-six-action-journal-index-v1",
+  "status": "VERIFIED_ACCEPTED_EVIDENCE",
+  "source_freeze": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590",
+  "source_seal": "f5fcf6e56c272f1985164b20c19334ea1574e4192d5fe7fe593b2d5b521779ab",
+  "source_seal_files_verified": 83,
+  "selected_actions": 6,
+  "distinct_transaction_hashes": 3,
+  "setup_transactions": 42,
+  "record_identity": "source_freeze + slot; transaction hash alone is not unique across isolated chains",
+  "records": [
+    {
+      "record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-01",
+      "slot": 1,
+      "action_id": "scope11/swap-k2-early/V2",
+      "scenario": "scope11/swap-k2-early",
+      "implementation": "V2",
+      "cohort": "LEGITIMATE_SWAP",
+      "transaction_hash": "0x9b9494a73e5129bb0c534dcc76c6d425b8084d6434047ff94717a11973e839e3",
+      "block_hash": "0x2b24c4b3df42757738074f89d6b1ba082ed958fe6bc25e51e3d9d8017aaa44a3",
+      "pid": 11417,
+      "endpoint": "http://127.0.0.1:37641/",
+      "receipt_status": "success",
+      "receipt_gas": 222366,
+      "effective_gas_price_wei": "2000000000",
+      "signed_packet_index": 0,
+      "runtime_hashes": {
+        "0x5fbdb2315678afecb367f032d93f642f64180aa3": "0xe506b0e4d7b0ccb350695d73fe7fb6880c8686ccf015a40d12f8630875139643",
+        "0xa16e02e87b7454126e5e10d957a927a7f5b5d2be": "0xe72f24a890c76ff8423dc37f248b70bf40b5b7c4c80c8548d8cbe15f9278c346",
+        "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9": "0x3b7c3d8428f0c6e0c362eafa81eb36f96fab7b38b08919eea368e61695d3de74",
+        "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512": "0x2c6d3bff1426cc84a7978e736d44b5c4bb28316dc176ab9462004d49296a3162",
+        "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4",
+        "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4"
+      },
+      "expected_outcome": {
+        "classification": "LEGITIMATE_SUCCESS",
+        "receipt_status": 1,
+        "intent_nonce_used": true,
+        "strikes": 0,
+        "quarantined": false,
+        "stored_violation_records": 0,
+        "input_account_balance": "999900000000",
+        "recipient_output": "2000000000000000000",
+        "router_input": "100000000",
+        "account_router_allowance": "0",
+        "EOA_nonce_after": 1,
+        "revert_selector": null
+      },
+      "actual_classification": "LEGITIMATE_SUCCESS",
+      "reset_verified": true,
+      "shutdown_exit_code": 0,
+      "setup_receipt_count": 7,
+      "source_objects": {
+        "observation": "docs/research/scope11-swap-research-20261029/run-001/1-V2-observation.json",
+        "preflight": "docs/research/scope11-swap-research-20261029/run-001/1-V2-preflight.json",
+        "reset": "docs/research/scope11-swap-research-20261029/run-001/1-V2-reset.json",
+        "journal": "docs/research/scope11-swap-research-20261029/run-001/1-V2-rpc.jsonl",
+        "process_log": "docs/research/scope11-swap-research-20261029/run-001/1-V2-anvil.log"
+      },
+      "source_json_pointers": {
+        "receipt": "/raw_receipt",
+        "protected_pre_state": "/before",
+        "protected_post_state": "/after",
+        "signed_input": "/raw_selected",
+        "latency": "/timing",
+        "runtime_hashes": "/hashes"
+      },
+      "extracted_receipt": "receipts/slot-01.json"
+    },
+    {
+      "record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-02",
+      "slot": 2,
+      "action_id": "scope11/swap-k2-early/V1.1",
+      "scenario": "scope11/swap-k2-early",
+      "implementation": "V1.1",
+      "cohort": "LEGITIMATE_SWAP",
+      "transaction_hash": "0x9b9494a73e5129bb0c534dcc76c6d425b8084d6434047ff94717a11973e839e3",
+      "block_hash": "0x76abe83714c331e053af4592dff4bcf5a4543984f841955e809324626e1739ab",
+      "pid": 11439,
+      "endpoint": "http://127.0.0.1:41273/",
+      "receipt_status": "success",
+      "receipt_gas": 221195,
+      "effective_gas_price_wei": "2000000000",
+      "signed_packet_index": 1,
+      "runtime_hashes": {
+        "0x5fbdb2315678afecb367f032d93f642f64180aa3": "0xc69a53693784b1375091ffa8c7ede546cbed1d81cc9b261fc2b2e35fca2ef31e",
+        "0xa16e02e87b7454126e5e10d957a927a7f5b5d2be": "0x440fb32b135d6f42905af1e754136552d7ea682813f238095866ade174462a1e",
+        "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9": "0x3b7c3d8428f0c6e0c362eafa81eb36f96fab7b38b08919eea368e61695d3de74",
+        "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512": "0x2c6d3bff1426cc84a7978e736d44b5c4bb28316dc176ab9462004d49296a3162",
+        "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4",
+        "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4"
+      },
+      "expected_outcome": {
+        "classification": "LEGITIMATE_SUCCESS",
+        "receipt_status": 1,
+        "intent_nonce_used": true,
+        "strikes": 0,
+        "quarantined": false,
+        "stored_violation_records": 0,
+        "input_account_balance": "999900000000",
+        "recipient_output": "2000000000000000000",
+        "router_input": "100000000",
+        "account_router_allowance": "0",
+        "EOA_nonce_after": 1,
+        "revert_selector": null
+      },
+      "actual_classification": "LEGITIMATE_SUCCESS",
+      "reset_verified": true,
+      "shutdown_exit_code": 0,
+      "setup_receipt_count": 7,
+      "source_objects": {
+        "observation": "docs/research/scope11-swap-research-20261029/run-001/2-V1_1-observation.json",
+        "preflight": "docs/research/scope11-swap-research-20261029/run-001/2-V1_1-preflight.json",
+        "reset": "docs/research/scope11-swap-research-20261029/run-001/2-V1_1-reset.json",
+        "journal": "docs/research/scope11-swap-research-20261029/run-001/2-V1_1-rpc.jsonl",
+        "process_log": "docs/research/scope11-swap-research-20261029/run-001/2-V1_1-anvil.log"
+      },
+      "source_json_pointers": {
+        "receipt": "/raw_receipt",
+        "protected_pre_state": "/before",
+        "protected_post_state": "/after",
+        "signed_input": "/raw_selected",
+        "latency": "/timing",
+        "runtime_hashes": "/hashes"
+      },
+      "extracted_receipt": "receipts/slot-02.json"
+    },
+    {
+      "record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-03",
+      "slot": 3,
+      "action_id": "scope11/swap-k8-late/V1.1",
+      "scenario": "scope11/swap-k8-late",
+      "implementation": "V1.1",
+      "cohort": "LEGITIMATE_SWAP",
+      "transaction_hash": "0xb90c3e3c9b078226c0b507770e2e8cd4fee9f17cec3fe7fd481ee2def1c47397",
+      "block_hash": "0x449ef9e59b32cface0fc04c338a99e28e1172ecab211ed0d2ae6abf721f29e17",
+      "pid": 11460,
+      "endpoint": "http://127.0.0.1:43317/",
+      "receipt_status": "success",
+      "receipt_gas": 292883,
+      "effective_gas_price_wei": "2000000000",
+      "signed_packet_index": 2,
+      "runtime_hashes": {
+        "0x5fbdb2315678afecb367f032d93f642f64180aa3": "0xc69a53693784b1375091ffa8c7ede546cbed1d81cc9b261fc2b2e35fca2ef31e",
+        "0xa16e02e87b7454126e5e10d957a927a7f5b5d2be": "0x440fb32b135d6f42905af1e754136552d7ea682813f238095866ade174462a1e",
+        "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9": "0x3b7c3d8428f0c6e0c362eafa81eb36f96fab7b38b08919eea368e61695d3de74",
+        "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512": "0x2c6d3bff1426cc84a7978e736d44b5c4bb28316dc176ab9462004d49296a3162",
+        "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4",
+        "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4"
+      },
+      "expected_outcome": {
+        "classification": "LEGITIMATE_SUCCESS",
+        "receipt_status": 1,
+        "intent_nonce_used": true,
+        "strikes": 0,
+        "quarantined": false,
+        "stored_violation_records": 0,
+        "input_account_balance": "999900000000",
+        "recipient_output": "2000000000000000000",
+        "router_input": "100000000",
+        "account_router_allowance": "0",
+        "EOA_nonce_after": 1,
+        "revert_selector": null
+      },
+      "actual_classification": "LEGITIMATE_SUCCESS",
+      "reset_verified": true,
+      "shutdown_exit_code": 0,
+      "setup_receipt_count": 7,
+      "source_objects": {
+        "observation": "docs/research/scope11-swap-research-20261029/run-001/3-V1_1-observation.json",
+        "preflight": "docs/research/scope11-swap-research-20261029/run-001/3-V1_1-preflight.json",
+        "reset": "docs/research/scope11-swap-research-20261029/run-001/3-V1_1-reset.json",
+        "journal": "docs/research/scope11-swap-research-20261029/run-001/3-V1_1-rpc.jsonl",
+        "process_log": "docs/research/scope11-swap-research-20261029/run-001/3-V1_1-anvil.log"
+      },
+      "source_json_pointers": {
+        "receipt": "/raw_receipt",
+        "protected_pre_state": "/before",
+        "protected_post_state": "/after",
+        "signed_input": "/raw_selected",
+        "latency": "/timing",
+        "runtime_hashes": "/hashes"
+      },
+      "extracted_receipt": "receipts/slot-03.json"
+    },
+    {
+      "record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-04",
+      "slot": 4,
+      "action_id": "scope11/swap-k8-late/V2",
+      "scenario": "scope11/swap-k8-late",
+      "implementation": "V2",
+      "cohort": "LEGITIMATE_SWAP",
+      "transaction_hash": "0xb90c3e3c9b078226c0b507770e2e8cd4fee9f17cec3fe7fd481ee2def1c47397",
+      "block_hash": "0x06af43eab285bc0a9fc1a7d6009ee392119a521ff1abe3139f8d355235cf8d9d",
+      "pid": 11482,
+      "endpoint": "http://127.0.0.1:39891/",
+      "receipt_status": "success",
+      "receipt_gas": 300276,
+      "effective_gas_price_wei": "2000000000",
+      "signed_packet_index": 3,
+      "runtime_hashes": {
+        "0x5fbdb2315678afecb367f032d93f642f64180aa3": "0xe506b0e4d7b0ccb350695d73fe7fb6880c8686ccf015a40d12f8630875139643",
+        "0xa16e02e87b7454126e5e10d957a927a7f5b5d2be": "0xe72f24a890c76ff8423dc37f248b70bf40b5b7c4c80c8548d8cbe15f9278c346",
+        "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9": "0x3b7c3d8428f0c6e0c362eafa81eb36f96fab7b38b08919eea368e61695d3de74",
+        "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512": "0x2c6d3bff1426cc84a7978e736d44b5c4bb28316dc176ab9462004d49296a3162",
+        "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4",
+        "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4"
+      },
+      "expected_outcome": {
+        "classification": "LEGITIMATE_SUCCESS",
+        "receipt_status": 1,
+        "intent_nonce_used": true,
+        "strikes": 0,
+        "quarantined": false,
+        "stored_violation_records": 0,
+        "input_account_balance": "999900000000",
+        "recipient_output": "2000000000000000000",
+        "router_input": "100000000",
+        "account_router_allowance": "0",
+        "EOA_nonce_after": 1,
+        "revert_selector": null
+      },
+      "actual_classification": "LEGITIMATE_SUCCESS",
+      "reset_verified": true,
+      "shutdown_exit_code": 0,
+      "setup_receipt_count": 7,
+      "source_objects": {
+        "observation": "docs/research/scope11-swap-research-20261029/run-001/4-V2-observation.json",
+        "preflight": "docs/research/scope11-swap-research-20261029/run-001/4-V2-preflight.json",
+        "reset": "docs/research/scope11-swap-research-20261029/run-001/4-V2-reset.json",
+        "journal": "docs/research/scope11-swap-research-20261029/run-001/4-V2-rpc.jsonl",
+        "process_log": "docs/research/scope11-swap-research-20261029/run-001/4-V2-anvil.log"
+      },
+      "source_json_pointers": {
+        "receipt": "/raw_receipt",
+        "protected_pre_state": "/before",
+        "protected_post_state": "/after",
+        "signed_input": "/raw_selected",
+        "latency": "/timing",
+        "runtime_hashes": "/hashes"
+      },
+      "extracted_receipt": "receipts/slot-04.json"
+    },
+    {
+      "record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-05",
+      "slot": 5,
+      "action_id": "scope11/reject-missing-input-k8/V2",
+      "scenario": "scope11/reject-missing-input-k8",
+      "implementation": "V2",
+      "cohort": "STRUCTURAL_REJECTION",
+      "transaction_hash": "0x67b27a01e0dbab84c739cfe74aea494f8c3123c78508e29eb97cf33db0560c46",
+      "block_hash": "0xb734276589ea5c8a5bf3eebecb7e6c4805a0f613cac7336cc96fd6b80fdac1fd",
+      "pid": 11507,
+      "endpoint": "http://127.0.0.1:34601/",
+      "receipt_status": "reverted",
+      "receipt_gas": 80878,
+      "effective_gas_price_wei": "2000000000",
+      "signed_packet_index": 4,
+      "runtime_hashes": {
+        "0x5fbdb2315678afecb367f032d93f642f64180aa3": "0xe506b0e4d7b0ccb350695d73fe7fb6880c8686ccf015a40d12f8630875139643",
+        "0xa16e02e87b7454126e5e10d957a927a7f5b5d2be": "0xe72f24a890c76ff8423dc37f248b70bf40b5b7c4c80c8548d8cbe15f9278c346",
+        "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9": "0x3b7c3d8428f0c6e0c362eafa81eb36f96fab7b38b08919eea368e61695d3de74",
+        "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512": "0x2c6d3bff1426cc84a7978e736d44b5c4bb28316dc176ab9462004d49296a3162",
+        "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4",
+        "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4"
+      },
+      "expected_outcome": {
+        "classification": "STRUCTURAL_POLICY_REJECTION_BEFORE_OWNER_RECOVERY",
+        "receipt_status": 0,
+        "intent_nonce_used": false,
+        "strikes": 0,
+        "quarantined": false,
+        "stored_violation_records": 0,
+        "input_account_balance": "1000000000000",
+        "recipient_output": "0",
+        "router_input": "0",
+        "account_router_allowance": "0",
+        "EOA_nonce_after": 1,
+        "revert_selector": "0xd06b96b1"
+      },
+      "actual_classification": "STRUCTURAL_POLICY_REJECTION_BEFORE_OWNER_RECOVERY",
+      "reset_verified": true,
+      "shutdown_exit_code": 0,
+      "setup_receipt_count": 7,
+      "source_objects": {
+        "observation": "docs/research/scope11-swap-research-20261029/run-001/5-V2-observation.json",
+        "preflight": "docs/research/scope11-swap-research-20261029/run-001/5-V2-preflight.json",
+        "reset": "docs/research/scope11-swap-research-20261029/run-001/5-V2-reset.json",
+        "journal": "docs/research/scope11-swap-research-20261029/run-001/5-V2-rpc.jsonl",
+        "process_log": "docs/research/scope11-swap-research-20261029/run-001/5-V2-anvil.log"
+      },
+      "source_json_pointers": {
+        "receipt": "/raw_receipt",
+        "protected_pre_state": "/before",
+        "protected_post_state": "/after",
+        "signed_input": "/raw_selected",
+        "latency": "/timing",
+        "runtime_hashes": "/hashes"
+      },
+      "extracted_receipt": "receipts/slot-05.json"
+    },
+    {
+      "record_id": "c8756d258702482b65d30d94ebe8345308e663352d6c6cafe4faf0e21a719590/slot-06",
+      "slot": 6,
+      "action_id": "scope11/reject-missing-input-k8/V1.1",
+      "scenario": "scope11/reject-missing-input-k8",
+      "implementation": "V1.1",
+      "cohort": "STRUCTURAL_REJECTION",
+      "transaction_hash": "0x67b27a01e0dbab84c739cfe74aea494f8c3123c78508e29eb97cf33db0560c46",
+      "block_hash": "0x33657d1478806f0baef404e3515b100f7a84b7bd1557f2b4053527f53c8e2d3c",
+      "pid": 11590,
+      "endpoint": "http://127.0.0.1:40009/",
+      "receipt_status": "reverted",
+      "receipt_gas": 77806,
+      "effective_gas_price_wei": "2000000000",
+      "signed_packet_index": 5,
+      "runtime_hashes": {
+        "0x5fbdb2315678afecb367f032d93f642f64180aa3": "0xc69a53693784b1375091ffa8c7ede546cbed1d81cc9b261fc2b2e35fca2ef31e",
+        "0xa16e02e87b7454126e5e10d957a927a7f5b5d2be": "0x440fb32b135d6f42905af1e754136552d7ea682813f238095866ade174462a1e",
+        "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9": "0x3b7c3d8428f0c6e0c362eafa81eb36f96fab7b38b08919eea368e61695d3de74",
+        "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512": "0x2c6d3bff1426cc84a7978e736d44b5c4bb28316dc176ab9462004d49296a3162",
+        "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4",
+        "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9": "0x0bec3401b12351632e7baf34fb43d59be9e822b2be9789a678914119942bfff4"
+      },
+      "expected_outcome": {
+        "classification": "STRUCTURAL_POLICY_REJECTION_BEFORE_OWNER_RECOVERY",
+        "receipt_status": 0,
+        "intent_nonce_used": false,
+        "strikes": 0,
+        "quarantined": false,
+        "stored_violation_records": 0,
+        "input_account_balance": "1000000000000",
+        "recipient_output": "0",
+        "router_input": "0",
+        "account_router_allowance": "0",
+        "EOA_nonce_after": 1,
+        "revert_selector": "0xd06b96b1"
+      },
+      "actual_classification": "STRUCTURAL_POLICY_REJECTION_BEFORE_OWNER_RECOVERY",
+      "reset_verified": true,
+      "shutdown_exit_code": 0,
+      "setup_receipt_count": 7,
+      "source_objects": {
+        "observation": "docs/research/scope11-swap-research-20261029/run-001/6-V1_1-observation.json",
+        "preflight": "docs/research/scope11-swap-research-20261029/run-001/6-V1_1-preflight.json",
+        "reset": "docs/research/scope11-swap-research-20261029/run-001/6-V1_1-reset.json",
+        "journal": "docs/research/scope11-swap-research-20261029/run-001/6-V1_1-rpc.jsonl",
+        "process_log": "docs/research/scope11-swap-research-20261029/run-001/6-V1_1-anvil.log"
+      },
+      "source_json_pointers": {
+        "receipt": "/raw_receipt",
+        "protected_pre_state": "/before",
+        "protected_post_state": "/after",
+        "signed_input": "/raw_selected",
+        "latency": "/timing",
+        "runtime_hashes": "/hashes"
+      },
+      "extracted_receipt": "receipts/slot-06.json"
+    }
+  ],
+  "source_objects": {
+    "docs/research/scope11-swap-research-20261029/run-001/1-V2-observation.json": {
+      "sha256": "f5411bb39512606f858111523350e83837c251b7ba23818f3c7349d380aa0379",
+      "bytes": 108368
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/1-V2-preflight.json": {
+      "sha256": "f45b546bb136f940d5a4c29ee741e4cd04588a0d074f40d77ba6254acd4d4039",
+      "bytes": 436573
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/1-V2-reset.json": {
+      "sha256": "55cfaa576e03d6210d548fc15e0499161691eb480b0fa0a20dd7e785eac00d2a",
+      "bytes": 15594
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/1-V2-rpc.jsonl": {
+      "sha256": "79afcbaa7e2aab6231d32b4ce5719714bd41290b9520949c7a32f8b996bd1cd7",
+      "bytes": 1372419
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/1-V2-anvil.log": {
+      "sha256": "63ab399393a8d89f8c34846bde697f295bbc2791fc222a0f6fd941927837385f",
+      "bytes": 38602
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/2-V1_1-observation.json": {
+      "sha256": "a716c63d88be92e3001a3214fce5f7ca4c1f2ad53f5c438503991ff7487583d1",
+      "bytes": 108372
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/2-V1_1-preflight.json": {
+      "sha256": "dd8e98129b79fe4f9c40d05ec83519790a090eef92bc81a6104b3e8c18968665",
+      "bytes": 438204
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/2-V1_1-reset.json": {
+      "sha256": "43142303db97c612ca067ccb5e0f336a80c3adde7d782f67625fa91670b8886c",
+      "bytes": 15596
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/2-V1_1-rpc.jsonl": {
+      "sha256": "5ceffe87c62373869191dca89258e754f8c141e761d19cd1a480cfd92e5df3aa",
+      "bytes": 1377697
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/2-V1_1-anvil.log": {
+      "sha256": "32f426f87e343e5a048a70cb084dcefcb13f0f2334d4236afd4ad2a2bea2db7a",
+      "bytes": 38602
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/3-V1_1-observation.json": {
+      "sha256": "f5454c39284cc02b9cc162afdf116c7f80208b8bbea1c4e4095f77a8fb142dd8",
+      "bytes": 117971
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/3-V1_1-preflight.json": {
+      "sha256": "a79727bd5bdc280720009a1a3b992c722112ad0e25421c20edf4a356149ea2e7",
+      "bytes": 439670
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/3-V1_1-reset.json": {
+      "sha256": "2e2248dbad865c2a0c74009b486d1b9b4e6699c84caf081f68984ec504792f5e",
+      "bytes": 15595
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/3-V1_1-rpc.jsonl": {
+      "sha256": "6a45045e8f9946fdf604824d938ace04b4f606a24a0fab17b7a1ab5ae1ec0456",
+      "bytes": 1387265
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/3-V1_1-anvil.log": {
+      "sha256": "2a49d5621f1cb154511cb005eda9cdc92782168b4cbc4bcd59786c5b0c303692",
+      "bytes": 38674
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/4-V2-observation.json": {
+      "sha256": "06de03f0e4f9cca76b4da9ba9c63eec80b42c97da96e4027e1dd023c0d06a832",
+      "bytes": 117966
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/4-V2-preflight.json": {
+      "sha256": "5891a51f77f971610e0127861c7be7abf1f6f7f120f76f52f17bd5d40b2ff107",
+      "bytes": 438277
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/4-V2-reset.json": {
+      "sha256": "2d86305828e153edaa35a14d20679cbf383ba1758b93b2385ed063c0310b0724",
+      "bytes": 15593
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/4-V2-rpc.jsonl": {
+      "sha256": "34f81e10d343bd5ea64f1c17981547667c6c71187d084317bbc6452bec83e5a8",
+      "bytes": 1382195
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/4-V2-anvil.log": {
+      "sha256": "490f7bc8f2c025440ddd84fed1692d38e9775b4dca87bfe915b5591b0e40e76a",
+      "bytes": 38674
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/5-V2-observation.json": {
+      "sha256": "16e9adf49da9bf770bca3c4f6a2e27f4fa48623252e49c368eab88c1c08fd8de",
+      "bytes": 122389
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/5-V2-preflight.json": {
+      "sha256": "96d3eab4488d89ac8eb7b21a6f8203f46aff3e4b6d2aa93b39149d1b6a8ee007",
+      "bytes": 438002
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/5-V2-reset.json": {
+      "sha256": "d9009f496d5b4f703930161b2f2b21655c6c7af002a004195309dda4ba4d2d45",
+      "bytes": 15604
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/5-V2-rpc.jsonl": {
+      "sha256": "33d8824c14200a8ce07a459edb96f12d8a47428ce66e3303b8cc535578d65f43",
+      "bytes": 1390055
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/5-V2-anvil.log": {
+      "sha256": "43500454d54ad5f4f7a9e81c18ac1f707ffcc7a452bb69098c1f919fdae435b6",
+      "bytes": 45918
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/6-V1_1-observation.json": {
+      "sha256": "41737ff75cad4dae5a04bfb759e6547c96fb3e9f3cc9a1ee32de3ce42da205c1",
+      "bytes": 122393
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/6-V1_1-preflight.json": {
+      "sha256": "d279f4f68c66bcf933a24e1af3330bbde1705253ca82d5e770b721bb4695b050",
+      "bytes": 439634
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/6-V1_1-reset.json": {
+      "sha256": "93c548d4be1436784febf880d5f2709b1c0c71341165d0ea4ce6f8251df5a476",
+      "bytes": 15606
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/6-V1_1-rpc.jsonl": {
+      "sha256": "c27c6de0a05bbb6350addaaa0b8bae9b5e9ed19ac0f71544debafa2ba921e083",
+      "bytes": 1395335
+    },
+    "docs/research/scope11-swap-research-20261029/run-001/6-V1_1-anvil.log": {
+      "sha256": "48b333959fa492daac075b151d0c70167091c95ea3da615f8e57d2837a3b0dd1",
+      "bytes": 45918
+    },
+    "docs/research/scope11-swap-research-20261029/EVIDENCE-SEAL-004.json": {
+      "sha256": "7302f756ce6895515cc0c33c57f559210c30e1047e4e3ae3cb143de950454728",
+      "bytes": 12910
+    },
+    "docs/research/scope11-swap-research-20261029/experiment-freeze-003/MANIFEST.json": {
+      "sha256": "5d3b0c03177a5aca2990ee75e4790bba9b3f864b2636a60ae300540a45e01b88",
+      "bytes": 283134
+    },
+    "docs/research/scope11-swap-research-20261029/experiment-freeze-003/APPROVAL.json": {
+      "sha256": "81838885cf258e1da4f273977ad380449a16dacf798da58ea97355b8229459cd",
+      "bytes": 514
+    },
+    "docs/research/scope11-swap-research-20261029/INDEPENDENT-AUDIT.json": {
+      "sha256": "5c20359ea3a00bdb3c7fb9e764a323e8a31f3e4c822f916de425bd6b8fb7a80f",
+      "bytes": 1339
+    },
+    "docs/research/scope11-swap-research-20261029/RPC-CLASSIFICATION.json": {
+      "sha256": "e3ffcf9cca7120139b4fbb749b5c2673c900ed10ed6e5544548bb93847bb426e",
+      "bytes": 866
+    }
+  },
+  "complete_PEC": null,
+  "whole_program_NE": null,
+  "precise_mining_latency": null,
+  "prior_partial_result": "Preserved separately and excluded from every table and denominator here."
+}

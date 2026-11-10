@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "selected_actions": 12,
+  "pairs": 6,
+  "setup_transactions": 84,
+  "unexecuted_remaining_pairs": 84,
+  "main_experiment_credit": 0,
+  "prior_files_verified": 2651,
+  "modified_prior_files": [],
+  "git_refs_unchanged": true,
+  "mapping_history_commits": 112,
+  "mapping_label_matches": 0,
+  "no_extra_security_cohorts": true,
+  "complete_PEC": null,
+  "whole_program_NE": null,
+  "precise_mining_latency": null
+}
