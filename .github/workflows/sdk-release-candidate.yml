@@ -22,7 +22,7 @@ jobs:
         env:
           ALLOW_REGISTRY: ${{ inputs.allow_registry_access }}
         run: test "$ALLOW_REGISTRY" = true
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
       - uses: actions/setup-node@v5
