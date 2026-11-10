@@ -13,7 +13,7 @@
     "test:x402": "node --experimental-strip-types --test lib/x402/x402.test.ts lib/x402/live/live.test.ts"
   },
   "dependencies": {
-    "@tanstack/react-query": "5.66.9",
+    "@tanstack/react-query": "5.107.1",
     "next": "15.5.21",
     "react": "19.1.0",
     "react-dom": "19.1.0",
