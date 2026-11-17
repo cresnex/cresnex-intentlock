@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "protected_preexisting_files": 881,
-  "original_baseline_files": 333,
-  "all_unchanged": true,
-  "refs_unchanged": true,
-  "freeze_and_execution_hashes_unchanged": true,
-  "branch": "research/scope"
-}

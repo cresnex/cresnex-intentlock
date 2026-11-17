@@ -1,6 +1,0 @@
-{
-  "source": "contracts/out/CresnexIntentLockAccountV2.sol/CresnexIntentLockAccountV2.json",
-  "current_artifact_sha256": "4e6818170d39457b0f2cdb270dfc36cb0ae9449a2d20c27541bf001d9ee6c856",
-  "selected_ABI_sha256": "71fd675de468a175198274c5c581e472cfaac0851f000f151c2d57f4b583fac4",
-  "generated_literal_matches_current_compiler_ABI": true
-}

@@ -1,7 +1,0 @@
-{
-  "exports": true,
-  "callsHash": true,
-  "policyHash": true,
-  "intentDigest": true,
-  "source": "Final allowlisted archive extracted locally; no npm CLI or registry operation"
-}

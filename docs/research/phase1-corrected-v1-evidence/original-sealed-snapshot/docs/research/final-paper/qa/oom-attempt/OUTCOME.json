@@ -1,1 +1,0 @@
-{"status":"FAILED_MEMORY_CAP","service_runtime_seconds":295.392,"memory_peak":"4G","swap":"0B","passed_build":false,"test_count":0,"note":"Clean all-116-file viaIR rebuild exceeded the 4 GiB cap; the service stopped safely. No contracts or frozen sources changed."}

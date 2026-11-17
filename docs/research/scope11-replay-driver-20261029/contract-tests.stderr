@@ -1,6 +1,0 @@
-Running as unit: run-p30106-i30107.service
-          Finished with result: success
-Main processes terminated with: code=exited, status=0/SUCCESS
-               Service runtime: 1min 24.539s
-             CPU time consumed: 1min 20.583s
-                   Memory peak: 398.5M (swap: 0B)

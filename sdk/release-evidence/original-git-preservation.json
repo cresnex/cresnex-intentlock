@@ -1,5 +1,0 @@
-{
-  "comparisonCommand": "git status --short --untracked-files=all",
-  "originalStatusMatchesPriorEvidence": true,
-  "originalHeadMatchesPriorEvidence": true
-}

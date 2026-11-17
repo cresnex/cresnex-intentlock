@@ -1,6 +1,0 @@
-Running as unit: run-p27468-i27469.service; invocation ID: 46bfe502213f42edbeab8f5dc6781242
-          Finished with result: success
-Main processes terminated with: code=exited, status=0/SUCCESS
-               Service runtime: 45.254s
-             CPU time consumed: 44.895s
-                   Memory peak: 1.9G (swap: 0B)

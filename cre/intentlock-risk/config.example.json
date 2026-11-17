@@ -1,7 +1,0 @@
-{
-  "graphEndpoint": "https://api.studio.thegraph.com/query/<SUBGRAPH_ID>/<SUBGRAPH_SLUG>/<VERSION>",
-  "maxAllowedLag": "REPLACE_WITH_APPROVED_MAX_LAG",
-  "validitySeconds": "REPLACE_WITH_APPROVED_VALIDITY_SECONDS",
-  "receiverAddress": "0x0000000000000000000000000000000000000000",
-  "writeGasLimit": "REPLACE_WITH_APPROVED_GAS_LIMIT"
-}

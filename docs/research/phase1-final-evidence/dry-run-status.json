@@ -1,7 +1,0 @@
-{
-  "command": "bash scripts/phase1-demo.sh",
-  "exitCode": 0,
-  "elapsedSeconds": 4.705,
-  "result": "DEMO READY",
-  "humanPresentationTiming": "estimated; not a timed human rehearsal"
-}

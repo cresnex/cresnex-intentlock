@@ -1,9 +1,0 @@
-{
-  "purpose": "REAL_LOCAL_ANVIL_TIMING_CONFORMANCE_NOT_RESEARCH",
-  "mode": "selected-input-conformance",
-  "started_utc": "2026-10-28T11:41:49.452498+00:00",
-  "request_hash": "7b394404c277057cb579081516f415b9a9575978b6aa1cb98cb1842b4bce672b",
-  "selected_transactions_authorized": 4,
-  "excluded_setup_transactions_expected": 72,
-  "research_pilot_authorized": false
-}

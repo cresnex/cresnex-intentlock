@@ -1,6 +1,0 @@
-  agent/fix-contract-ci
-  agent/open-source-beta-foundation
-  ethonline-2026
-  main
-  paper-experiments-2026
-* research/scope

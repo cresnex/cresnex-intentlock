@@ -1,9 +1,0 @@
-[
-  {
-    "title": "Nonce replay prevention",
-    "sort": "safety",
-    "description": "Nonce replay prevention",
-    "status": "NOT RUN",
-    "scope": "V2, SCOPE v1, SCOPE v1.1; scene restrictions in report"
-  }
-]

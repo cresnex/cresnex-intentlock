@@ -1,9 +1,0 @@
-{
-  "PEC": "MISSING policy-only gas and effectiveGasPrice; receipt transaction gas reported separately. ETH cost unavailable.",
-  "NE": "PARTIAL: measured outer transactions counted; internal policy evaluation counts not recorded.",
-  "PO": "MISSING: no explicit canonical policy condition-set protocol; no Jaccard estimate.",
-  "EL": "OBSERVED: local signed-submit-to-receipt milliseconds, by baseline/failure path; one repetition.",
-  "ARR": "PARTIAL: evidence-qualified pilot rates; UNKNOWN_FAILURE stays unresolved; not a full-corpus estimate.",
-  "LCR": "OBSERVED PILOT ONLY: one legitimate scenario per baseline; not broad legitimate coverage.",
-  "RC": "PARTIAL: two traced postcondition-failure trials; limited state readback. Four pre-call policy rejections do not demonstrate exercised rollback."
-}

@@ -1,9 +1,0 @@
-{
-  "source": "docs/research/scope11-security-conformance-runs/run-001/raw-journal.jsonl",
-  "hash": "0xe933778c19b5212c5fc44cdaeb3514371a280756f2dfbdbd14f5fe509a770c29",
-  "combined_pretty_bytes": 17608877,
-  "guard_limit_bytes": 16000000,
-  "excess_bytes": 1608877,
-  "guard_correctly_failed": true,
-  "interpretation": "Offline serialization check only; does not complete security validation or authorize retries"
-}

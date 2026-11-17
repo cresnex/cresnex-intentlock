@@ -1,7 +1,0 @@
-{
-  "exports": true,
-  "callsHash": true,
-  "policyHash": true,
-  "intentDigest": true,
-  "runner": "Imported extracted local archive entry; NOT npm install/pack/publish"
-}

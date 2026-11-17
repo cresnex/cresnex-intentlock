@@ -1,8 +1,0 @@
-{
-  "status": "CONSUMED_COMPLETE",
-  "freeze_id": "4e79d109186294e027ee992bfb99d1baf9ad89822fc5379d0281a7f2bc2285cd",
-  "run": "docs/research/scope11-replay-conformance-runs/run-001",
-  "actual_setup": 14,
-  "actual_selected": 4,
-  "authorization_for_additional_executions": false
-}

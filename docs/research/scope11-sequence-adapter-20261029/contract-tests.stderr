@@ -1,6 +1,0 @@
-Running as unit: run-p26526-i26527.service
-          Finished with result: success
-Main processes terminated with: code=exited, status=0/SUCCESS
-               Service runtime: 5min 1.746s
-             CPU time consumed: 5min 68ms
-                   Memory peak: 3.2G (swap: 0B)
