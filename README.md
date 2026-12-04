@@ -39,7 +39,14 @@ The SDK and web packages currently track `package-lock.json`, so use `npm ci` fo
 
 ## Continuity Track
 
-This repository contains substantial work predating ETHGlobal Agentic Markets. The existing account, SDK, dashboard, x402 demonstration, CRE integration, subgraph, and research records are the baseline. The proposed Uniswap V3 exact-input policy integration is new work and is not represented as implemented or deployed here. See [CONTINUITY.md](CONTINUITY.md) for the baseline boundary and feature status, and [the feature specification](specs/agentic-markets-uniswap.md) for the intended changes.
+This repository contains substantial work predating ETHGlobal Agentic Markets. The existing account, SDK, dashboard, x402 demonstration, CRE integration, subgraph, and research records are the baseline. The new Uniswap V3 integration validates classic `SwapRouter` calldata (`0x414bf389`) and Base Sepolia `SwapRouter02` calldata (`0x04e45aaf`) against the V2 swap policy, then checks measured token balance deltas inside the isolated execution frame.
+
+- [Selector and tuple validation in `Phase4PolicyValidator`](contracts/src/policies/Phase4PolicyValidator.sol#L378-L442)
+- [Pre-call snapshots and post-call balance-delta enforcement in V2](contracts/src/CresnexIntentLockAccountV2.sol#L305-L324) and [the outcome checks](contracts/src/CresnexIntentLockAccountV2.sol#L819-L842)
+- [Continuity boundary and commit history](CONTINUITY.md)
+- [Uniswap V3 calldata and policy specification](specs/agentic-markets-uniswap.md)
+
+The pre-existing V2 baseline is recorded at `10eb488` and baseline cleanup at `45756ab`. Agentic Markets additions follow those commits; see [`45756ab..1957155`](https://github.com/cresnex/cresnex-intentlock/compare/45756ab...1957155). The local Uniswap router is a test mock, not a Uniswap deployment. No live Base Sepolia swap is claimed.
 
 ## Research status
 
