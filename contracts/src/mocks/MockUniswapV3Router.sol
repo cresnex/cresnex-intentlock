@@ -34,6 +34,16 @@ contract MockUniswapV3Router {
         uint160 sqrtPriceLimitX96;
     }
 
+    struct ExactInputSingleParams02 {
+        address tokenIn;
+        address tokenOut;
+        uint24 fee;
+        address recipient;
+        uint256 amountIn;
+        uint256 amountOutMinimum;
+        uint160 sqrtPriceLimitX96;
+    }
+
     error MockSwapFailure();
 
     Behavior public behavior;
@@ -53,13 +63,24 @@ contract MockUniswapV3Router {
     }
 
     function exactInputSingle(ExactInputSingleParams calldata params) external returns (uint256 amountOut) {
-        uint256 debit = params.amountIn + (behavior == Behavior.ExcessiveInput ? 1 : 0);
-        IERC20(params.tokenIn).safeTransferFrom(msg.sender, address(this), debit);
+        return _swap(params.tokenIn, params.tokenOut, params.recipient, params.amountIn, params.amountOutMinimum);
+    }
+
+    function exactInputSingle(ExactInputSingleParams02 calldata params) external returns (uint256 amountOut) {
+        return _swap(params.tokenIn, params.tokenOut, params.recipient, params.amountIn, params.amountOutMinimum);
+    }
+
+    function _swap(address tokenIn, address tokenOut, address recipient, uint256 amountIn, uint256 amountOutMinimum)
+        private
+        returns (uint256 amountOut)
+    {
+        uint256 debit = amountIn + (behavior == Behavior.ExcessiveInput ? 1 : 0);
+        IERC20(tokenIn).safeTransferFrom(msg.sender, address(this), debit);
         if (behavior == Behavior.RevertAfterInput) revert MockSwapFailure();
 
-        address tokenOut = behavior == Behavior.WrongPath ? wrongOutputToken : params.tokenOut;
-        address receiver = behavior == Behavior.WrongRecipient ? address(this) : params.recipient;
-        uint256 delivered = outputAmount == 0 ? params.amountOutMinimum : outputAmount;
+        tokenOut = behavior == Behavior.WrongPath ? wrongOutputToken : tokenOut;
+        address receiver = behavior == Behavior.WrongRecipient ? address(this) : recipient;
+        uint256 delivered = outputAmount == 0 ? amountOutMinimum : outputAmount;
         if (behavior == Behavior.UnderDeliver && delivered != 0) --delivered;
         if (tokenOut != address(0) && delivered != 0) {
             if (behavior == Behavior.FeeOnTransfer) {

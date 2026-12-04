@@ -29,6 +29,59 @@ contract IntentLockV2UniswapTest is CresnexIntentLockAccountV2Test {
         assertEq(weth.balanceOf(recipient), OUTPUT);
     }
 
+    function testSwapRouter02ExactInputSingleExecutesWithinSignedBounds() public {
+        _seedAllowance(INPUT);
+        IntentTypesV2.Policy memory policy = _uniswapPolicy(INPUT, OUTPUT, recipient);
+        IntentTypesV2.ExecutionCall[] memory calls =
+            _swapRouter02Call(address(usdc), address(weth), recipient, INPUT, OUTPUT);
+        assertEq(uint32(bytes4(calls[0].data)), uint32(0x04e45aaf));
+
+        (bool success,) = _execute(calls, policy, 715);
+
+        assertTrue(success);
+        assertTrue(account.usedNonces(715));
+        assertEq(usdc.balanceOf(address(account)), 1_000_000e6 - INPUT);
+        assertEq(weth.balanceOf(recipient), OUTPUT);
+    }
+
+    function testSwapRouter02RejectsWrongTokensAndRecipient() public {
+        IntentTypesV2.Policy memory policy = _uniswapPolicy(INPUT, OUTPUT, recipient);
+        _assertContainedViolation(
+            _swapRouter02Call(thief, address(weth), recipient, INPUT, OUTPUT),
+            policy,
+            716,
+            ICresnexIntentLockV2.ViolationCode.UnauthorizedCall
+        );
+        _assertContainedViolation(
+            _swapRouter02Call(address(usdc), thief, recipient, INPUT, OUTPUT),
+            policy,
+            717,
+            ICresnexIntentLockV2.ViolationCode.UnauthorizedCall
+        );
+        _assertContainedViolation(
+            _swapRouter02Call(address(usdc), address(weth), thief, INPUT, OUTPUT),
+            policy,
+            718,
+            ICresnexIntentLockV2.ViolationCode.WrongRecipient
+        );
+    }
+
+    function testSwapRouter02EnforcesInputAndOutputBounds() public {
+        IntentTypesV2.Policy memory policy = _uniswapPolicy(INPUT, OUTPUT, recipient);
+        _assertContainedViolation(
+            _swapRouter02Call(address(usdc), address(weth), recipient, INPUT + 1, OUTPUT),
+            policy,
+            719,
+            ICresnexIntentLockV2.ViolationCode.MaxSpendExceeded
+        );
+        _assertContainedViolation(
+            _swapRouter02Call(address(usdc), address(weth), recipient, INPUT, OUTPUT - 1),
+            policy,
+            720,
+            ICresnexIntentLockV2.ViolationCode.MinOutputNotMet
+        );
+    }
+
     function testWrongRouterSelectorAndCalldataLengthArePolicyViolations() public {
         IntentTypesV2.Policy memory policy = _uniswapPolicy(INPUT, OUTPUT, recipient);
         IntentTypesV2.ExecutionCall[] memory calls =
@@ -231,7 +284,27 @@ contract IntentLockV2UniswapTest is CresnexIntentLockAccountV2Test {
                 amountOutMinimum: amountOutMinimum,
                 sqrtPriceLimitX96: 0
             });
-        calls = _one(address(uniswapRouter), 0, abi.encodeCall(uniswapRouter.exactInputSingle, (params)));
+        calls = _one(address(uniswapRouter), 0, abi.encodeWithSelector(bytes4(0x414bf389), params));
+    }
+
+    function _swapRouter02Call(
+        address tokenIn,
+        address tokenOut,
+        address receiver,
+        uint256 amountIn,
+        uint256 amountOutMinimum
+    ) private view returns (IntentTypesV2.ExecutionCall[] memory calls) {
+        MockUniswapV3Router.ExactInputSingleParams02 memory params =
+            MockUniswapV3Router.ExactInputSingleParams02({
+                tokenIn: tokenIn,
+                tokenOut: tokenOut,
+                fee: 3_000,
+                recipient: receiver,
+                amountIn: amountIn,
+                amountOutMinimum: amountOutMinimum,
+                sqrtPriceLimitX96: 0
+            });
+        calls = _one(address(uniswapRouter), 0, abi.encodeWithSelector(bytes4(0x04e45aaf), params));
     }
 
     function _uniswapPolicy(uint256 maxInput, uint256 minOutput, address receiver)

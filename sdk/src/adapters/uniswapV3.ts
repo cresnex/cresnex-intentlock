@@ -3,9 +3,13 @@ import { IntentLockError } from "../errors.js";
 import { PolicyModule, type ExecutionCallV2, type PolicyV2 } from "../types.js";
 
 export const exactInputSingleSelector = "0x414bf389" as const;
+export const swapRouter02ExactInputSingleSelector = "0x04e45aaf" as const;
 
 const routerAbi = parseAbi([
   "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 deadline,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
+]);
+const swapRouter02Abi = parseAbi([
+  "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
 ]);
 
 export type UniswapV3ExactInputSingleInput = Readonly<{
@@ -22,6 +26,7 @@ export type UniswapV3ExactInputSingleInput = Readonly<{
   maxAmountIn: bigint;
   minAmountOut: bigint;
   maxFinalAllowance?: bigint;
+  routerVersion?: "swapRouter" | "swapRouter02";
 }>;
 
 export type UniswapV3ExactInputSingle = Readonly<{ call: ExecutionCallV2; policy: PolicyV2 }>;
@@ -56,10 +61,25 @@ export function createUniswapV3ExactInputSingle(input: UniswapV3ExactInputSingle
     amountOutMinimum: input.amountOutMinimum,
     sqrtPriceLimitX96,
   } as const;
+  const data = input.routerVersion === "swapRouter02"
+    ? encodeFunctionData({
+      abi: swapRouter02Abi,
+      functionName: "exactInputSingle",
+      args: [{
+        tokenIn: input.tokenIn,
+        tokenOut: input.tokenOut,
+        fee: input.fee,
+        recipient: input.recipient,
+        amountIn: input.amountIn,
+        amountOutMinimum: input.amountOutMinimum,
+        sqrtPriceLimitX96,
+      }],
+    })
+    : encodeFunctionData({ abi: routerAbi, functionName: "exactInputSingle", args: [params] });
   const call: ExecutionCallV2 = Object.freeze({
     target: input.router,
     value: 0n,
-    data: encodeFunctionData({ abi: routerAbi, functionName: "exactInputSingle", args: [params] }),
+    data,
     operation: 0,
   });
   const policy: PolicyV2 = Object.freeze({

@@ -63,6 +63,18 @@ test('Uniswap V3 adapter rejects bounds that do not cover calldata', () => {
   assert.throws(() => uniswapSwap({ tokenOut: TOKEN }), code('INVALID_INPUT'));
 });
 
+test('Uniswap V3 adapter encodes SwapRouter02 without an inner deadline', () => {
+  const { call, policy } = uniswapSwap({ routerVersion: 'swapRouter02' });
+  assert.equal(call.data.slice(0, 10), sdk.swapRouter02ExactInputSingleSelector);
+  const [tokenIn, tokenOut, fee, recipient, amountIn, amountOutMinimum, sqrtPriceLimitX96] =
+    decodeAbiParameters(parseAbiParameters('address,address,uint24,address,uint256,uint256,uint160'), `0x${call.data.slice(10)}`);
+  assert.deepEqual([tokenIn, tokenOut, fee, recipient, amountIn, amountOutMinimum, sqrtPriceLimitX96],
+    [TOKEN, TOKEN_OUT, 3000, RECIPIENT, 80n, 40n, 0n]);
+  assert.equal(call.data.length, 2 + 8 + 7 * 64);
+  assert.equal(policy.assets[0].maxSpend, 100n);
+  assert.equal(policy.assets[1].minReceive, 30n);
+});
+
 function event(value, name, values = {}) {
   const digest = sdk.hashIntent(value.manifest);
   const topics = encodeEventTopics({ abi: sdk.intentLockAbi, eventName: name, args: { intentDigest: digest, agent: value.manifest.agent, ...(name === 'IntentViolation' ? {} : { callsHash: value.manifest.callsHash }), ...values } });

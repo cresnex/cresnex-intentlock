@@ -17,7 +17,7 @@ The baseline cleanup commit includes the shared EIP-712 test vectors, related te
 
 ## New Agentic Markets work
 
-The policy-enforced Uniswap V3 `exactInputSingle` implementation is new work, separate from the baseline:
+The policy-enforced Uniswap V3 `exactInputSingle` implementation is new work, separate from the baseline. It validates both classic `SwapRouter` (`0x414bf389`, eight fields) and Base Sepolia `SwapRouter02` (`0x04e45aaf`, seven fields); the latter uses the signed IntentLock V2 `validUntil` as its deadline:
 
 - Contract validator, deterministic mock, and V2 unit tests: `2a7e1e9`.
 - Foundry, SDK, and web CI workflow: `3e75f01`.
@@ -26,7 +26,7 @@ The policy-enforced Uniswap V3 `exactInputSingle` implementation is new work, se
 
 `V2IntentLab` uses the SDK adapter to build a compliant call and the matching signed input/output bounds. Its explicit excessive-input and wrong-recipient scenarios modify only the encoded test call, leaving the signed policy intact so `Phase4PolicyValidator` can reject it and the existing evidence timeline can display the durable `PolicyViolation`.
 
-Base Sepolia WETH and Circle USDC addresses are configured for chain `84532`, with fee tier `3000`. Uniswap's [published Base Sepolia deployment](https://developers.uniswap.org/docs/protocols/v3/deployments/v3-base-deployments) is `SwapRouter02` (`0x94cC0AaC535CCDB3C01d6787D6413C739ae12bc4`); its [current V3 router interface](https://github.com/Uniswap/swap-router-contracts/blob/main/contracts/interfaces/IV3SwapRouter.sol) omits `deadline` and uses a different selector from this feature's eight-field `0x414bf389` call. The dashboard displays that published address for reference but does not use it as the feature router. Set `NEXT_PUBLIC_BASE_SEPOLIA_EXACT_INPUT_SINGLE_ROUTER` only to a verified eight-field-compatible deployment before signing. Local Foundry router and token addresses must be supplied with `NEXT_PUBLIC_LOCAL_UNISWAP_V3_ROUTER`, `NEXT_PUBLIC_LOCAL_WETH_ADDRESS`, and `NEXT_PUBLIC_LOCAL_USDC_ADDRESS`.
+Base Sepolia uses WETH `0x4200000000000000000000000000000000000006`, Circle USDC `0x036CbD53842c5426634e7929541eC2318f3dCF7e`, and fee tier `3000`. Uniswap's [published Base Sepolia deployment](https://developers.uniswap.org/docs/protocols/v3/deployments/v3-base-deployments) is `SwapRouter02` (`0x94cC0AaC535CCDB3C01d6787D6413C739ae12bc4`); the dashboard encodes its seven-field `0x04e45aaf` tuple, and the signed V2 manifest expiry supplies the deadline. Local Foundry router and token addresses must be supplied with `NEXT_PUBLIC_LOCAL_UNISWAP_V3_ROUTER`, `NEXT_PUBLIC_LOCAL_WETH_ADDRESS`, and `NEXT_PUBLIC_LOCAL_USDC_ADDRESS`; the local preset uses classic eight-field `0x414bf389` calldata.
 
 No live Base Sepolia swap transaction is claimed. A transaction hash, block, account, and compatible router must be recorded only after an actual testnet execution. Keep the baseline and feature commits separate; do not squash the project history into a single submission commit.
 

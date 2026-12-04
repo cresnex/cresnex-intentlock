@@ -8,5 +8,9 @@ export { createIntent, serializeIntent, parseSignedIntent } from "./validation.j
 export { signIntent, simulateIntent, executeIntent, getEvidence, getAgentStatus } from "./client.js";
 export type { ExecuteOptions } from "./client.js";
 export { decodeExecutionReceipt } from "./receipt.js";
-export { createUniswapV3ExactInputSingle, exactInputSingleSelector } from "./adapters/uniswapV3.js";
+export {
+  createUniswapV3ExactInputSingle,
+  exactInputSingleSelector,
+  swapRouter02ExactInputSingleSelector,
+} from "./adapters/uniswapV3.js";
 export type { UniswapV3ExactInputSingle, UniswapV3ExactInputSingleInput } from "./adapters/uniswapV3.js";

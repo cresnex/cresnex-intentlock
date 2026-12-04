@@ -16,6 +16,7 @@ contract Phase4PolicyValidator {
     bytes4 private constant TRANSFER_SELECTOR = IERC20.transfer.selector;
     bytes4 private constant APPROVE_SELECTOR = IERC20.approve.selector;
     bytes4 private constant EXACT_INPUT_SINGLE_SELECTOR = 0x414bf389;
+    bytes4 private constant SWAP_ROUTER_02_EXACT_INPUT_SINGLE_SELECTOR = 0x04e45aaf;
     bytes4 private constant LEGACY_SWAP_SELECTOR =
         bytes4(keccak256("swap(address,address,uint256,uint256,address,uint8)"));
     bytes4 private constant DEPOSIT_SELECTOR = bytes4(keccak256("deposit(uint256,address)"));
@@ -383,26 +384,41 @@ contract Phase4PolicyValidator {
         address output,
         address recipient
     ) private view {
-        if (
-            calls.length != 1 || calls[0].target != router || calls[0].value != 0 || calls[0].data.length != 260
-                || _selector(calls[0].data) != EXACT_INPUT_SINGLE_SELECTOR
-        ) {
+        if (calls.length != 1 || calls[0].target != router || calls[0].value != 0) {
             _violate(ICresnexIntentLockV2.ViolationCode.UnauthorizedCall, keccak256(abi.encode(calls.length, router)));
+        }
+        bytes4 selector = _selector(calls[0].data);
+        bool classic = selector == EXACT_INPUT_SINGLE_SELECTOR && calls[0].data.length == 260;
+        bool router02 = selector == SWAP_ROUTER_02_EXACT_INPUT_SINGLE_SELECTOR && calls[0].data.length == 228;
+        if (!classic && !router02) {
+            _violate(
+                ICresnexIntentLockV2.ViolationCode.UnauthorizedCall,
+                keccak256(abi.encode(selector, calls[0].data.length))
+            );
         }
         _validateSwapShape(policy, account, router, input, output, recipient);
 
-        (
-            address tokenIn,
-            address tokenOut,
-            uint24 fee,
-            address actualRecipient,
-            uint256 deadline,
-            uint256 amountIn,
-            uint256 amountOutMinimum,
-            uint160 sqrtPriceLimitX96
-        ) = abi.decode(calls[0].data[4:], (address, address, uint24, address, uint256, uint256, uint256, uint160));
-        fee;
-        sqrtPriceLimitX96;
+        address tokenIn;
+        address tokenOut;
+        address actualRecipient;
+        uint256 deadline;
+        uint256 amountIn;
+        uint256 amountOutMinimum;
+        if (classic) {
+            uint24 fee;
+            uint160 sqrtPriceLimitX96;
+            (tokenIn, tokenOut, fee, actualRecipient, deadline, amountIn, amountOutMinimum, sqrtPriceLimitX96) =
+                abi.decode(calls[0].data[4:], (address, address, uint24, address, uint256, uint256, uint256, uint160));
+            fee;
+            sqrtPriceLimitX96;
+        } else {
+            uint24 fee;
+            uint160 sqrtPriceLimitX96;
+            (tokenIn, tokenOut, fee, actualRecipient, amountIn, amountOutMinimum, sqrtPriceLimitX96) =
+                abi.decode(calls[0].data[4:], (address, address, uint24, address, uint256, uint256, uint160));
+            fee;
+            sqrtPriceLimitX96;
+        }
         if (tokenIn != input || tokenOut != output) {
             _violate(ICresnexIntentLockV2.ViolationCode.UnauthorizedCall, keccak256(abi.encode(tokenIn, tokenOut)));
         }
@@ -411,7 +427,7 @@ contract Phase4PolicyValidator {
                 ICresnexIntentLockV2.ViolationCode.WrongRecipient, keccak256(abi.encode(actualRecipient, recipient))
             );
         }
-        if (deadline < block.timestamp) {
+        if (classic && deadline < block.timestamp) {
             _violate(ICresnexIntentLockV2.ViolationCode.PolicyModuleFailure, keccak256(abi.encode(deadline)));
         }
 

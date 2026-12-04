@@ -10,19 +10,11 @@ import {
 test("Base Sepolia uses the documented Uniswap V3 router and token pair", () => {
   const config = getUniswapV3MarketConfig(BASE_SEPOLIA_CHAIN_ID);
   assert.equal(config?.label, "Base Sepolia testnet");
-  assert.equal(config?.router, undefined);
-  assert.equal(config?.publishedRouter?.toLowerCase(), "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4");
-  assert.match(config?.routerNote ?? "", /different exactInputSingle tuple/);
+  assert.equal(config?.router?.toLowerCase(), "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4");
+  assert.equal(config?.routerVersion, "swapRouter02");
   assert.equal(config?.tokenIn.address?.toLowerCase(), "0x4200000000000000000000000000000000000006");
   assert.equal(config?.tokenOut.address?.toLowerCase(), "0x036cbd53842c5426634e7929541ec2318f3dcf7e");
   assert.equal(config?.defaultFee, UNISWAP_V3_DEFAULT_FEE);
-});
-
-test("Base Sepolia accepts only an explicitly configured eight-field router", () => {
-  const config = getUniswapV3MarketConfig(BASE_SEPOLIA_CHAIN_ID, {
-    baseSepoliaRouter: "0x0000000000000000000000000000000000000004",
-  });
-  assert.equal(config?.router, "0x0000000000000000000000000000000000000004");
 });
 
 test("local Foundry requires explicit router and token addresses", () => {
@@ -40,6 +32,7 @@ test("local Foundry requires explicit router and token addresses", () => {
   assert.equal(configured?.tokenIn.address, "0x0000000000000000000000000000000000000002");
   assert.equal(configured?.tokenOut.address, "0x0000000000000000000000000000000000000003");
   assert.equal(configured?.label, "Local Foundry verification");
+  assert.equal(configured?.routerVersion, "swapRouter");
 });
 
 test("unsupported chains do not fall back to a production router", () => {

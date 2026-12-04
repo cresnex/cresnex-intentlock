@@ -38,6 +38,9 @@ const zero = "0x0000000000000000000000000000000000000000" as Address;
 const uniswapV3Abi = parseAbi([
   "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 deadline,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
 ]);
+const swapRouter02Abi = parseAbi([
+  "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
+]);
 const asAddress = (value: string) => isAddress(value) ? value : zero;
 const asHex = (value: string) => /^0x([0-9a-fA-F]{2})*$/.test(value) ? value as Hex : "0x";
 const asBytes4 = (value: string) => /^0x[0-9a-fA-F]{8}$/.test(value) ? value as Hex : "0x00000000";
@@ -123,6 +126,7 @@ export function V2IntentLab() {
     let generatedCallData = asHex(calldata);
 
     if (module === PolicyModule.Swap && uniswapPreset) {
+      const routerVersion = getUniswapV3MarketConfig(chainId)?.routerVersion ?? "swapRouter";
       const generated = createUniswapV3ExactInputSingle({
         account,
         router: target,
@@ -135,18 +139,20 @@ export function V2IntentLab() {
         amountOutMinimum: number(swapAmountOutMinimum),
         maxAmountIn: max,
         minAmountOut: min,
+        routerVersion,
       });
       assets = [...generated.policy.assets];
       allowances = [...generated.policy.allowances];
       moduleData = generated.policy.moduleData;
       generatedCallData = generated.call.data;
       if (swapScenario !== "compliant") {
-        const decoded = decodeFunctionData({ abi: uniswapV3Abi, data: generatedCallData });
+        const abi = routerVersion === "swapRouter02" ? swapRouter02Abi : uniswapV3Abi;
+        const decoded = decodeFunctionData({ abi, data: generatedCallData });
         const [params] = decoded.args;
         const invalidParams = swapScenario === "excessive-input"
           ? { ...params, amountIn: max + 1n }
           : { ...params, recipient: receiver.toLowerCase() === account.toLowerCase() ? (wallet ?? zero) : account };
-        generatedCallData = encodeFunctionData({ abi: uniswapV3Abi, functionName: "exactInputSingle", args: [invalidParams] });
+        generatedCallData = encodeFunctionData({ abi, functionName: "exactInputSingle", args: [invalidParams] });
       }
     } else if (module === PolicyModule.Transfer) {
       assets = [asset(token, max, receiver, 0n)];
@@ -279,6 +285,16 @@ export function V2IntentLab() {
   async function sign() {
     if (!wallet || !accountV2Address || !isAddress(agent) || draft.error) { setStatus(draft.error ?? "Connect an owner wallet and configure the account"); return; }
     const now = Math.floor(Date.now() / 1000);
+    let validUntil = now + 3600;
+    if (module === PolicyModule.Swap && uniswapPreset
+      && getUniswapV3MarketConfig(chainId)?.routerVersion === "swapRouter02") {
+      const deadline = number(swapDeadline);
+      if (deadline <= BigInt(now) || deadline > (1n << 48n) - 1n) {
+        setStatus("SwapRouter02 deadline must be in the future and fit the signed uint48 validity window.");
+        return;
+      }
+      validUntil = Number(deadline);
+    }
     const manifest = {
       version: 2 as const,
       account: accountV2Address,
@@ -289,7 +305,7 @@ export function V2IntentLab() {
       policyHash: hashPolicyV2(draft.policy),
       nonce,
       validAfter: now,
-      validUntil: now + 3600,
+      validUntil,
       allowBatch: draft.calls.length > 1,
       evidenceMode: 1 as const,
     };
@@ -397,7 +413,7 @@ export function V2IntentLab() {
     setCalldata("0x");
     setStatus(market?.router
       ? `${market.label} Uniswap V3 preset loaded. Verify the router and token addresses before signing.`
-      : `${market?.label ?? "Unsupported network"}: ${market?.routerNote ?? "Select Base Sepolia or local Foundry."}`);
+      : `${market?.label ?? "Unsupported network"}: configure the local router and token addresses.`);
   }
 
   async function importFile(file?: File) {
@@ -427,11 +443,10 @@ export function V2IntentLab() {
       <h2>Build, verify, and simulate v2</h2>
       <p className="muted">Every package binds complete calls and policy bytes. Imported JSON is rejected if either canonical hash differs.</p>
       {!configured && <p className="error-note">Connect a verified V2 deployment before signing or submitting packages. See the deployment setup panel above for the required public configuration.</p>}
-      {marketConfig?.routerNote && <p className="error-note">{marketConfig.routerNote}</p>}
       <div className="policy">
         <span>Market verification network <strong>{marketConfig?.label ?? `Unsupported chain ${chainId}`}</strong></span>
-        <span>Published SwapRouter02 <strong>{marketConfig?.publishedRouter ?? "Not applicable"}</strong></span>
-        <span>Eight-field router for selector 0x414bf389 <strong>{marketConfig?.router ?? "Configure a compatible router"}</strong></span>
+        <span>Router format <strong>{marketConfig?.routerVersion === "swapRouter02" ? "SwapRouter02 · 0x04e45aaf · outer intent deadline" : "SwapRouter · 0x414bf389 · tuple deadline"}</strong></span>
+        <span>Exact call target <strong>{marketConfig?.router ?? "Configure a local router"}</strong></span>
         <span>Token pair <strong>{marketConfig?.tokenIn.address ?? "WETH address required"} → {marketConfig?.tokenOut.address ?? "USDC address required"}</strong></span>
       </div>
       <div className="control-row">
