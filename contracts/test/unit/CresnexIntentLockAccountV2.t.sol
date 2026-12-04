@@ -7,6 +7,7 @@ import {CresnexIntentLockAccountV2} from "../../src/CresnexIntentLockAccountV2.s
 import {IntentTypesV2} from "../../src/IntentTypesV2.sol";
 import {MockERC20} from "../../src/mocks/MockERC20.sol";
 import {MockDexRouter} from "../../src/mocks/MockDexRouter.sol";
+import {MockUniswapV3Router} from "../../src/mocks/MockUniswapV3Router.sol";
 
 contract CresnexIntentLockAccountV2Test is Test {
     uint256 internal constant OWNER_KEY = 0xA11CE;
@@ -18,6 +19,7 @@ contract CresnexIntentLockAccountV2Test is Test {
     MockERC20 internal usdc;
     MockERC20 internal weth;
     MockDexRouter internal router;
+    MockUniswapV3Router internal uniswapRouter;
 
     function setUp() public virtual {
         vm.warp(1_700_000_000);
@@ -26,6 +28,7 @@ contract CresnexIntentLockAccountV2Test is Test {
         usdc = new MockERC20("Mock USDC", "mUSDC", 6);
         weth = new MockERC20("Mock WETH", "mWETH", 18);
         router = new MockDexRouter();
+        uniswapRouter = new MockUniswapV3Router();
         usdc.mint(address(account), 1_000_000e6);
         vm.prank(owner);
         account.registerAgent(agent);

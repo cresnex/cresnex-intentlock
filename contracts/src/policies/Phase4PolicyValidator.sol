@@ -15,6 +15,9 @@ interface IVaultPriceOracle {
 contract Phase4PolicyValidator {
     bytes4 private constant TRANSFER_SELECTOR = IERC20.transfer.selector;
     bytes4 private constant APPROVE_SELECTOR = IERC20.approve.selector;
+    bytes4 private constant EXACT_INPUT_SINGLE_SELECTOR = 0x414bf389;
+    bytes4 private constant LEGACY_SWAP_SELECTOR =
+        bytes4(keccak256("swap(address,address,uint256,uint256,address,uint8)"));
     bytes4 private constant DEPOSIT_SELECTOR = bytes4(keccak256("deposit(uint256,address)"));
     bytes4 private constant WITHDRAW_SELECTOR = bytes4(keccak256("withdraw(uint256,address,address)"));
     bytes4 private constant BUY_721_SELECTOR = bytes4(keccak256("buyERC721(address,uint256,address,uint256,address)"));
@@ -230,14 +233,7 @@ contract Phase4PolicyValidator {
         if (policy.module == IntentTypesV2.PolicyModule.Transfer) {
             _validateTransfer(calls, policy);
         } else if (policy.module == IntentTypesV2.PolicyModule.Swap) {
-            (address router,,,) = abi.decode(policy.moduleData, (address, address, address, address));
-            bool routerCalled;
-            for (uint256 i; i < calls.length; ++i) {
-                if (calls[i].target == router) routerCalled = true;
-            }
-            if (!routerCalled) {
-                _violate(ICresnexIntentLockV2.ViolationCode.UnauthorizedCall, keccak256(policy.moduleData));
-            }
+            _validateSwap(calls, policy, account);
         } else if (policy.module == IntentTypesV2.PolicyModule.Approval) {
             _validateApproval(calls, policy);
         } else if (policy.module == IntentTypesV2.PolicyModule.Batch) {
@@ -332,6 +328,189 @@ contract Phase4PolicyValidator {
         if (amount > maximum) {
             _violate(ICresnexIntentLockV2.ViolationCode.MaxSpendExceeded, keccak256(abi.encode(amount, maximum)));
         }
+    }
+
+    function _validateSwapShape(
+        IntentTypesV2.Policy calldata policy,
+        address account,
+        address router,
+        address input,
+        address output,
+        address recipient
+    ) private pure {
+        if (policy.assets.length != 2 || policy.allowances.length != 1) revert InvalidPolicy();
+        bool hasInput;
+        bool hasOutput;
+        uint256 inputMaximum;
+        for (uint256 i; i < policy.assets.length; ++i) {
+            IntentTypesV2.AssetConstraint calldata asset = policy.assets[i];
+            if (asset.token == input && asset.recipient == account && !hasInput && asset.minReceive == 0) {
+                hasInput = true;
+                inputMaximum = asset.maxSpend;
+            } else if (asset.token == output && asset.recipient == recipient && !hasOutput && asset.maxSpend == 0) {
+                hasOutput = true;
+            } else {
+                revert InvalidPolicy();
+            }
+        }
+        IntentTypesV2.AllowanceConstraint calldata allowance = policy.allowances[0];
+        if (
+            !hasInput || !hasOutput || policy.assets[0].token == policy.assets[1].token || inputMaximum == 0
+                || allowance.token != input || allowance.spender != router || allowance.maxFinalAllowance > inputMaximum
+        ) revert InvalidPolicy();
+    }
+
+    function _validateSwap(
+        IntentTypesV2.ExecutionCall[] calldata calls,
+        IntentTypesV2.Policy calldata policy,
+        address account
+    ) private view {
+        (address router, address input, address output, address recipient) =
+            abi.decode(policy.moduleData, (address, address, address, address));
+        if (calls.length == 2 && calls[1].target == router && _selector(calls[1].data) == LEGACY_SWAP_SELECTOR) {
+            _validateBoundedLegacySwap(calls, policy, account, router, input, output, recipient);
+            return;
+        }
+        _validateUniswapSwap(calls, policy, account, router, input, output, recipient);
+    }
+
+    function _validateUniswapSwap(
+        IntentTypesV2.ExecutionCall[] calldata calls,
+        IntentTypesV2.Policy calldata policy,
+        address account,
+        address router,
+        address input,
+        address output,
+        address recipient
+    ) private view {
+        if (
+            calls.length != 1 || calls[0].target != router || calls[0].value != 0 || calls[0].data.length != 260
+                || _selector(calls[0].data) != EXACT_INPUT_SINGLE_SELECTOR
+        ) {
+            _violate(ICresnexIntentLockV2.ViolationCode.UnauthorizedCall, keccak256(abi.encode(calls.length, router)));
+        }
+        _validateSwapShape(policy, account, router, input, output, recipient);
+
+        (
+            address tokenIn,
+            address tokenOut,
+            uint24 fee,
+            address actualRecipient,
+            uint256 deadline,
+            uint256 amountIn,
+            uint256 amountOutMinimum,
+            uint160 sqrtPriceLimitX96
+        ) = abi.decode(calls[0].data[4:], (address, address, uint24, address, uint256, uint256, uint256, uint160));
+        fee;
+        sqrtPriceLimitX96;
+        if (tokenIn != input || tokenOut != output) {
+            _violate(ICresnexIntentLockV2.ViolationCode.UnauthorizedCall, keccak256(abi.encode(tokenIn, tokenOut)));
+        }
+        if (actualRecipient != recipient) {
+            _violate(
+                ICresnexIntentLockV2.ViolationCode.WrongRecipient, keccak256(abi.encode(actualRecipient, recipient))
+            );
+        }
+        if (deadline < block.timestamp) {
+            _violate(ICresnexIntentLockV2.ViolationCode.PolicyModuleFailure, keccak256(abi.encode(deadline)));
+        }
+
+        (uint256 maxInput, uint256 minOutput) = _swapBounds(policy, account, input, output, recipient);
+        if (amountIn == 0 || amountIn > maxInput) {
+            _violate(ICresnexIntentLockV2.ViolationCode.MaxSpendExceeded, keccak256(abi.encode(amountIn, maxInput)));
+        }
+        if (amountOutMinimum < minOutput) {
+            _violate(
+                ICresnexIntentLockV2.ViolationCode.MinOutputNotMet, keccak256(abi.encode(amountOutMinimum, minOutput))
+            );
+        }
+    }
+
+    function _validateBoundedLegacySwap(
+        IntentTypesV2.ExecutionCall[] calldata calls,
+        IntentTypesV2.Policy calldata policy,
+        address account,
+        address router,
+        address input,
+        address output,
+        address recipient
+    ) private pure {
+        if (
+            calls[0].target != input || calls[0].value != 0 || calls[0].data.length != 68
+                || _selector(calls[0].data) != APPROVE_SELECTOR || calls[1].value != 0 || calls[1].data.length != 196
+        ) {
+            _violate(ICresnexIntentLockV2.ViolationCode.UnauthorizedCall, keccak256(abi.encode(calls.length, router)));
+        }
+        (address spender,) = abi.decode(calls[0].data[4:], (address, uint256));
+        if (spender != router) {
+            _violate(ICresnexIntentLockV2.ViolationCode.UnauthorizedCall, keccak256(abi.encode(spender, router)));
+        }
+        _legacySwapBounds(policy, account, input, output, recipient, router);
+
+        (address tokenIn, address tokenOut,,, address actualRecipient,) =
+            abi.decode(calls[1].data[4:], (address, address, uint256, uint256, address, uint8));
+        if (tokenIn != input || tokenOut != output) {
+            _violate(ICresnexIntentLockV2.ViolationCode.UnauthorizedCall, keccak256(abi.encode(tokenIn, tokenOut)));
+        }
+        if (actualRecipient != recipient) {
+            _violate(
+                ICresnexIntentLockV2.ViolationCode.WrongRecipient, keccak256(abi.encode(actualRecipient, recipient))
+            );
+        }
+    }
+
+    function _legacySwapBounds(
+        IntentTypesV2.Policy calldata policy,
+        address account,
+        address input,
+        address output,
+        address recipient,
+        address router
+    ) private pure returns (uint256 maxInput, uint256 minOutput) {
+        bool hasInput;
+        bool hasOutput;
+        bool hasAllowance;
+        for (uint256 i; i < policy.assets.length; ++i) {
+            IntentTypesV2.AssetConstraint calldata asset = policy.assets[i];
+            if (asset.token == input && asset.recipient == account && asset.minReceive == 0 && !hasInput) {
+                hasInput = true;
+                maxInput = asset.maxSpend;
+            } else if (asset.token == output && asset.recipient == recipient && asset.maxSpend == 0 && !hasOutput) {
+                hasOutput = true;
+                minOutput = asset.minReceive;
+            }
+        }
+        for (uint256 i; i < policy.allowances.length; ++i) {
+            IntentTypesV2.AllowanceConstraint calldata allowance = policy.allowances[i];
+            if (allowance.token == input && allowance.spender == router && allowance.maxFinalAllowance == 0) {
+                hasAllowance = true;
+            }
+        }
+        if (!hasInput || !hasOutput || !hasAllowance || maxInput == 0) revert InvalidPolicy();
+    }
+
+    function _swapBounds(
+        IntentTypesV2.Policy calldata policy,
+        address account,
+        address input,
+        address output,
+        address recipient
+    ) private pure returns (uint256 maxInput, uint256 minOutput) {
+        bool hasInput;
+        bool hasOutput;
+        for (uint256 i; i < policy.assets.length; ++i) {
+            IntentTypesV2.AssetConstraint calldata asset = policy.assets[i];
+            if (asset.token == input && asset.recipient == account && asset.minReceive == 0) {
+                if (hasInput) revert InvalidPolicy();
+                hasInput = true;
+                maxInput = asset.maxSpend;
+            } else if (asset.token == output && asset.recipient == recipient && asset.maxSpend == 0) {
+                if (hasOutput) revert InvalidPolicy();
+                hasOutput = true;
+                minOutput = asset.minReceive;
+            }
+        }
+        if (!hasInput || !hasOutput) revert InvalidPolicy();
     }
 
     function _validateApproval(IntentTypesV2.ExecutionCall[] calldata calls, IntentTypesV2.Policy calldata policy)
@@ -825,7 +1004,9 @@ contract Phase4PolicyValidator {
     }
 
     function _selector(bytes calldata data) private pure returns (bytes4 selector) {
-        if (data.length >= 4) assembly ("memory-safe") { selector := calldataload(data.offset) }
+        if (data.length >= 4) {
+            assembly ("memory-safe") { selector := calldataload(data.offset) }
+        }
     }
 
     function _violate(ICresnexIntentLockV2.ViolationCode code, bytes32 evidence) private pure {

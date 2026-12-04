@@ -82,10 +82,22 @@ contract Eip712HashVectorsTest is Test {
         accountV1.registerAgent(agent);
         IntentTypes.ExecutionCall[] memory noCallsV1 = new IntentTypes.ExecutionCall[](0);
         IntentTypes.IntentManifest memory manifestV1 = IntentTypes.IntentManifest({
-            account: address(accountV1), agent: agent, chainId: block.chainid, callsHash: accountV1.hashCalls(noCallsV1),
-            inputToken: address(1), maxInputAmount: 0, outputToken: address(2), minOutputAmount: 0,
-            recipient: address(3), approvalToken: address(1), approvalSpender: address(4), maxFinalAllowance: 0,
-            nonce: 1, validAfter: 1_000, validUntil: 2_000, allowBatch: false
+            account: address(accountV1),
+            agent: agent,
+            chainId: block.chainid,
+            callsHash: accountV1.hashCalls(noCallsV1),
+            inputToken: address(1),
+            maxInputAmount: 0,
+            outputToken: address(2),
+            minOutputAmount: 0,
+            recipient: address(3),
+            approvalToken: address(1),
+            approvalSpender: address(4),
+            maxFinalAllowance: 0,
+            nonce: 1,
+            validAfter: 1_000,
+            validUntil: 2_000,
+            allowBatch: false
         });
         vm.prank(agent);
         vm.expectRevert(CresnexIntentLockAccount.InvalidCallCount.selector);
@@ -99,9 +111,18 @@ contract Eip712HashVectorsTest is Test {
         policy.assets = new IntentTypesV2.AssetConstraint[](0);
         policy.allowances = new IntentTypesV2.AllowanceConstraint[](0);
         IntentTypesV2.IntentManifest memory manifestV2 = IntentTypesV2.IntentManifest({
-            version: 2, account: address(accountV2), owner: address(this), agent: agent, chainId: block.chainid,
-            callsHash: accountV2.hashCalls(noCallsV2), policyHash: accountV2.hashPolicy(policy), nonce: 2,
-            validAfter: 1_000, validUntil: 2_000, allowBatch: false, evidenceMode: 1
+            version: 2,
+            account: address(accountV2),
+            owner: address(this),
+            agent: agent,
+            chainId: block.chainid,
+            callsHash: accountV2.hashCalls(noCallsV2),
+            policyHash: accountV2.hashPolicy(policy),
+            nonce: 2,
+            validAfter: 1_000,
+            validUntil: 2_000,
+            allowBatch: false,
+            evidenceMode: 1
         });
         vm.prank(agent);
         vm.expectRevert(CresnexIntentLockAccountV2.InvalidCallCount.selector);
@@ -137,7 +158,9 @@ contract Eip712HashVectorsTest is Test {
         );
 
         vm.chainId(VECTOR_CHAIN + 1);
-        _assertDomain(address(accountV2), "2", vm.parseJsonBytes32(vectors, "$.v2.negative.differentChainDomainSeparator"));
+        _assertDomain(
+            address(accountV2), "2", vm.parseJsonBytes32(vectors, "$.v2.negative.differentChainDomainSeparator")
+        );
 
         vm.chainId(VECTOR_CHAIN);
         vm.etch(OTHER_ACCOUNT, address(v2Implementation).code);
@@ -149,13 +172,18 @@ contract Eip712HashVectorsTest is Test {
         CresnexIntentLockAccount account = CresnexIntentLockAccount(payable(VECTOR_ACCOUNT));
         string memory path = string.concat("$.v1.", caseName);
         IntentTypes.ExecutionCall[] memory calls = _v1Calls(string.concat(path, ".calls"));
-        bytes32[] memory callHashes = vm.parseJsonBytes32Array(vectors, string.concat(path, ".expected.callStructHashes"));
+        bytes32[] memory callHashes =
+            vm.parseJsonBytes32Array(vectors, string.concat(path, ".expected.callStructHashes"));
         for (uint256 i; i < calls.length; ++i) assertEq(account.hashExecutionCall(calls[i]), callHashes[i]);
         assertEq(account.hashCalls(calls), vm.parseJsonBytes32(vectors, string.concat(path, ".expected.callsHash")));
         IntentTypes.IntentManifest memory manifest = _v1Manifest(path);
-        assertEq(_v1StructHash(manifest), vm.parseJsonBytes32(vectors, string.concat(path, ".expected.intentStructHash")));
+        assertEq(
+            _v1StructHash(manifest), vm.parseJsonBytes32(vectors, string.concat(path, ".expected.intentStructHash"))
+        );
         assertEq(account.hashIntent(manifest), vm.parseJsonBytes32(vectors, string.concat(path, ".expected.digest")));
-        _assertDomain(address(account), "1", vm.parseJsonBytes32(vectors, string.concat(path, ".expected.domainSeparator")));
+        _assertDomain(
+            address(account), "1", vm.parseJsonBytes32(vectors, string.concat(path, ".expected.domainSeparator"))
+        );
     }
 
     function _checkV2(string memory caseName) private {
@@ -163,15 +191,20 @@ contract Eip712HashVectorsTest is Test {
         CresnexIntentLockAccountV2 account = CresnexIntentLockAccountV2(payable(VECTOR_ACCOUNT));
         string memory path = string.concat("$.v2.", caseName);
         IntentTypesV2.ExecutionCall[] memory calls = _v2Calls(string.concat(path, ".calls"));
-        bytes32[] memory callHashes = vm.parseJsonBytes32Array(vectors, string.concat(path, ".expected.callStructHashes"));
+        bytes32[] memory callHashes =
+            vm.parseJsonBytes32Array(vectors, string.concat(path, ".expected.callStructHashes"));
         for (uint256 i; i < calls.length; ++i) assertEq(account.hashExecutionCall(calls[i]), callHashes[i]);
         assertEq(account.hashCalls(calls), vm.parseJsonBytes32(vectors, string.concat(path, ".expected.callsHash")));
         IntentTypesV2.Policy memory policy = _v2Policy(path);
         assertEq(account.hashPolicy(policy), vm.parseJsonBytes32(vectors, string.concat(path, ".expected.policyHash")));
         IntentTypesV2.IntentManifest memory manifest = _v2Manifest(path);
-        assertEq(_v2StructHash(manifest), vm.parseJsonBytes32(vectors, string.concat(path, ".expected.intentStructHash")));
+        assertEq(
+            _v2StructHash(manifest), vm.parseJsonBytes32(vectors, string.concat(path, ".expected.intentStructHash"))
+        );
         assertEq(account.hashIntent(manifest), vm.parseJsonBytes32(vectors, string.concat(path, ".expected.digest")));
-        _assertDomain(address(account), "2", vm.parseJsonBytes32(vectors, string.concat(path, ".expected.domainSeparator")));
+        _assertDomain(
+            address(account), "2", vm.parseJsonBytes32(vectors, string.concat(path, ".expected.domainSeparator"))
+        );
     }
 
     function _checkV3(string memory caseName) private {
@@ -179,7 +212,8 @@ contract Eip712HashVectorsTest is Test {
         CresnexIntentLockAccountV3 account = CresnexIntentLockAccountV3(payable(VECTOR_ACCOUNT));
         string memory path = string.concat("$.v2.", caseName);
         IntentTypesV2.ExecutionCall[] memory calls = _v2Calls(string.concat(path, ".calls"));
-        bytes32[] memory callHashes = vm.parseJsonBytes32Array(vectors, string.concat(path, ".expected.callStructHashes"));
+        bytes32[] memory callHashes =
+            vm.parseJsonBytes32Array(vectors, string.concat(path, ".expected.callStructHashes"));
         for (uint256 i; i < calls.length; ++i) assertEq(account.hashExecutionCall(calls[i]), callHashes[i]);
         assertEq(account.hashCalls(calls), vm.parseJsonBytes32(vectors, string.concat(path, ".expected.callsHash")));
         IntentTypesV2.Policy memory policy = _v2Policy(path);
@@ -193,39 +227,91 @@ contract Eip712HashVectorsTest is Test {
     }
 
     function _v1Calls(string memory path) private view returns (IntentTypes.ExecutionCall[] memory calls) {
-        bytes memory encoded = vm.parseJsonTypeArray(vectors, path, "(address,uint256,bytes)");
-        calls = abi.decode(encoded, (IntentTypes.ExecutionCall[]));
+        uint256 length = _callCount(path);
+        calls = new IntentTypes.ExecutionCall[](length);
+        for (uint256 i; i < length; ++i) {
+            string memory item = string.concat(path, "[", vm.toString(i), "]");
+            calls[i] = IntentTypes.ExecutionCall(
+                vm.parseJsonAddress(vectors, string.concat(item, ".target")),
+                vm.parseJsonUint(vectors, string.concat(item, ".value")),
+                vm.parseJsonBytes(vectors, string.concat(item, ".data"))
+            );
+        }
     }
 
     function _v2Calls(string memory path) private view returns (IntentTypesV2.ExecutionCall[] memory calls) {
-        bytes memory encoded = vm.parseJsonTypeArray(vectors, path, "(address,uint256,bytes,uint8)");
-        calls = abi.decode(encoded, (IntentTypesV2.ExecutionCall[]));
+        uint256 length = _callCount(path);
+        calls = new IntentTypesV2.ExecutionCall[](length);
+        for (uint256 i; i < length; ++i) {
+            string memory item = string.concat(path, "[", vm.toString(i), "]");
+            calls[i] = IntentTypesV2.ExecutionCall(
+                vm.parseJsonAddress(vectors, string.concat(item, ".target")),
+                vm.parseJsonUint(vectors, string.concat(item, ".value")),
+                vm.parseJsonBytes(vectors, string.concat(item, ".data")),
+                IntentTypesV2.Operation(vm.parseJsonUint(vectors, string.concat(item, ".operation")))
+            );
+        }
+    }
+
+    function _callCount(string memory path) private view returns (uint256 length) {
+        try vm.parseJsonAddress(vectors, string.concat(path, "[0].target")) returns (address) {
+            length = 1;
+        } catch {
+            return 0;
+        }
+        try vm.parseJsonAddress(vectors, string.concat(path, "[1].target")) returns (address) {
+            length = 2;
+        } catch {}
     }
 
     function _v1Manifest(string memory path) private view returns (IntentTypes.IntentManifest memory m) {
-        bytes memory encoded = vm.parseJsonType(
-            vectors,
-            string.concat(path, ".manifest"),
-            "(address,address,uint256,bytes32,address,uint256,address,uint256,address,address,address,uint256,uint256,uint48,uint48,bool)"
+        string memory item = string.concat(path, ".manifest.");
+        m = IntentTypes.IntentManifest(
+            vm.parseJsonAddress(vectors, string.concat(item, "account")),
+            vm.parseJsonAddress(vectors, string.concat(item, "agent")),
+            vm.parseJsonUint(vectors, string.concat(item, "chainId")),
+            vm.parseJsonBytes32(vectors, string.concat(item, "callsHash")),
+            vm.parseJsonAddress(vectors, string.concat(item, "inputToken")),
+            vm.parseJsonUint(vectors, string.concat(item, "maxInputAmount")),
+            vm.parseJsonAddress(vectors, string.concat(item, "outputToken")),
+            vm.parseJsonUint(vectors, string.concat(item, "minOutputAmount")),
+            vm.parseJsonAddress(vectors, string.concat(item, "recipient")),
+            vm.parseJsonAddress(vectors, string.concat(item, "approvalToken")),
+            vm.parseJsonAddress(vectors, string.concat(item, "approvalSpender")),
+            vm.parseJsonUint(vectors, string.concat(item, "maxFinalAllowance")),
+            vm.parseJsonUint(vectors, string.concat(item, "nonce")),
+            uint48(vm.parseJsonUint(vectors, string.concat(item, "validAfter"))),
+            uint48(vm.parseJsonUint(vectors, string.concat(item, "validUntil"))),
+            vm.parseJsonBool(vectors, string.concat(item, "allowBatch"))
         );
-        m = abi.decode(encoded, (IntentTypes.IntentManifest));
     }
 
     function _v2Manifest(string memory path) private view returns (IntentTypesV2.IntentManifest memory m) {
-        bytes memory encoded = vm.parseJsonType(
-            vectors,
-            string.concat(path, ".manifest"),
-            "(uint16,address,address,address,uint256,bytes32,bytes32,uint256,uint48,uint48,bool,uint8)"
+        string memory item = string.concat(path, ".manifest.");
+        m = IntentTypesV2.IntentManifest(
+            uint16(vm.parseJsonUint(vectors, string.concat(item, "version"))),
+            vm.parseJsonAddress(vectors, string.concat(item, "account")),
+            vm.parseJsonAddress(vectors, string.concat(item, "owner")),
+            vm.parseJsonAddress(vectors, string.concat(item, "agent")),
+            vm.parseJsonUint(vectors, string.concat(item, "chainId")),
+            vm.parseJsonBytes32(vectors, string.concat(item, "callsHash")),
+            vm.parseJsonBytes32(vectors, string.concat(item, "policyHash")),
+            vm.parseJsonUint(vectors, string.concat(item, "nonce")),
+            uint48(vm.parseJsonUint(vectors, string.concat(item, "validAfter"))),
+            uint48(vm.parseJsonUint(vectors, string.concat(item, "validUntil"))),
+            vm.parseJsonBool(vectors, string.concat(item, "allowBatch")),
+            uint8(vm.parseJsonUint(vectors, string.concat(item, "evidenceMode")))
         );
-        m = abi.decode(encoded, (IntentTypesV2.IntentManifest));
     }
 
     function _v2Policy(string memory path) private view returns (IntentTypesV2.Policy memory p) {
         p.module = IntentTypesV2.PolicyModule(uint8(vm.parseJsonUint(vectors, string.concat(path, ".policy.module"))));
         p.assets = new IntentTypesV2.AssetConstraint[](0);
         p.allowances = new IntentTypesV2.AllowanceConstraint[](0);
-        p.nativeConstraint.maxSpend = vm.parseJsonUint(vectors, string.concat(path, ".policy.nativeConstraint.maxSpend"));
-        p.nativeConstraint.minFinalBalance = vm.parseJsonUint(vectors, string.concat(path, ".policy.nativeConstraint.minFinalBalance"));
+        p.nativeConstraint.maxSpend =
+            vm.parseJsonUint(vectors, string.concat(path, ".policy.nativeConstraint.maxSpend"));
+        p.nativeConstraint.minFinalBalance =
+            vm.parseJsonUint(vectors, string.concat(path, ".policy.nativeConstraint.minFinalBalance"));
         p.moduleData = vm.parseJsonBytes(vectors, string.concat(path, ".policy.moduleData"));
     }
 
@@ -244,25 +330,59 @@ contract Eip712HashVectorsTest is Test {
     }
 
     function _v1StructHash(IntentTypes.IntentManifest memory m) private pure returns (bytes32) {
-        return keccak256(abi.encode(
-            keccak256("IntentManifest(address account,address agent,uint256 chainId,bytes32 callsHash,address inputToken,uint256 maxInputAmount,address outputToken,uint256 minOutputAmount,address recipient,address approvalToken,address approvalSpender,uint256 maxFinalAllowance,uint256 nonce,uint48 validAfter,uint48 validUntil,bool allowBatch)"),
-            m.account, m.agent, m.chainId, m.callsHash, m.inputToken, m.maxInputAmount, m.outputToken, m.minOutputAmount,
-            m.recipient, m.approvalToken, m.approvalSpender, m.maxFinalAllowance, m.nonce, m.validAfter, m.validUntil, m.allowBatch
-        ));
+        return keccak256(
+            abi.encode(
+                keccak256(
+                    "IntentManifest(address account,address agent,uint256 chainId,bytes32 callsHash,address inputToken,uint256 maxInputAmount,address outputToken,uint256 minOutputAmount,address recipient,address approvalToken,address approvalSpender,uint256 maxFinalAllowance,uint256 nonce,uint48 validAfter,uint48 validUntil,bool allowBatch)"
+                ),
+                m.account,
+                m.agent,
+                m.chainId,
+                m.callsHash,
+                m.inputToken,
+                m.maxInputAmount,
+                m.outputToken,
+                m.minOutputAmount,
+                m.recipient,
+                m.approvalToken,
+                m.approvalSpender,
+                m.maxFinalAllowance,
+                m.nonce,
+                m.validAfter,
+                m.validUntil,
+                m.allowBatch
+            )
+        );
     }
 
     function _v2StructHash(IntentTypesV2.IntentManifest memory m) private pure returns (bytes32) {
-        return keccak256(abi.encode(
-            keccak256("IntentManifest(uint16 version,address account,address owner,address agent,uint256 chainId,bytes32 callsHash,bytes32 policyHash,uint256 nonce,uint48 validAfter,uint48 validUntil,bool allowBatch,uint8 evidenceMode)"),
-            m.version, m.account, m.owner, m.agent, m.chainId, m.callsHash, m.policyHash, m.nonce, m.validAfter,
-            m.validUntil, m.allowBatch, m.evidenceMode
-        ));
+        return keccak256(
+            abi.encode(
+                keccak256(
+                    "IntentManifest(uint16 version,address account,address owner,address agent,uint256 chainId,bytes32 callsHash,bytes32 policyHash,uint256 nonce,uint48 validAfter,uint48 validUntil,bool allowBatch,uint8 evidenceMode)"
+                ),
+                m.version,
+                m.account,
+                m.owner,
+                m.agent,
+                m.chainId,
+                m.callsHash,
+                m.policyHash,
+                m.nonce,
+                m.validAfter,
+                m.validUntil,
+                m.allowBatch,
+                m.evidenceMode
+            )
+        );
     }
 
     function _domainSeparator(string memory version, uint256 chainId, address account) private pure returns (bytes32) {
-        return keccak256(abi.encode(
-            DOMAIN_TYPEHASH, keccak256(bytes("Cresnex IntentLock")), keccak256(bytes(version)), chainId, account
-        ));
+        return keccak256(
+            abi.encode(
+                DOMAIN_TYPEHASH, keccak256(bytes("Cresnex IntentLock")), keccak256(bytes(version)), chainId, account
+            )
+        );
     }
 
     function _typedDigest(bytes32 domain, bytes32 structHash) private pure returns (bytes32) {

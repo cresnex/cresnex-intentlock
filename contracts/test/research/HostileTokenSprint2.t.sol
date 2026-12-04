@@ -118,7 +118,10 @@ contract HostileERC20 {
             if (revertBalanceRead) revert("hostile balanceOf");
             address account = abi.decode(msg.data[4:], (address));
             uint256 value = spoofBalance && account == spoofBalanceAccount ? spoofedBalance : _balances[account];
-            assembly ("memory-safe") { mstore(0, value) return(0, 32) }
+            assembly ("memory-safe") {
+                mstore(0, value)
+                return(0, 32)
+            }
         }
         if (msg.sig == ALLOWANCE) {
             if (revertAllowanceRead) revert("hostile allowance");
@@ -126,18 +129,26 @@ contract HostileERC20 {
             uint256 value = spoofAllowance && account == spoofAllowanceOwner && spender == spoofAllowanceSpender
                 ? spoofedAllowance
                 : _allowances[account][spender];
-            assembly ("memory-safe") { mstore(0, value) return(0, 32) }
+            assembly ("memory-safe") {
+                mstore(0, value)
+                return(0, 32)
+            }
         }
         if (msg.sig == DECIMALS) {
             uint256 value = decimalsValue;
-            assembly ("memory-safe") { mstore(0, value) return(0, 32) }
+            assembly ("memory-safe") {
+                mstore(0, value)
+                return(0, 32)
+            }
         }
         if (msg.sig == TRANSFER) {
             (address to, uint256 amount) = abi.decode(msg.data[4:], (address, uint256));
             if (falseNoEffect) _returnBool(false);
             _move(msg.sender, to, amount);
             _callback();
-            if (noReturn) assembly ("memory-safe") { return(0, 0) }
+            if (noReturn) {
+                assembly ("memory-safe") { return(0, 0) }
+            }
             _returnBool(true);
         }
         if (msg.sig == TRANSFER_FROM) {
@@ -152,13 +163,17 @@ contract HostileERC20 {
             if (falseNoEffect) _returnBool(false);
             _move(from, to, amount);
             _callback();
-            if (noReturn) assembly ("memory-safe") { return(0, 0) }
+            if (noReturn) {
+                assembly ("memory-safe") { return(0, 0) }
+            }
             _returnBool(true);
         }
         if (msg.sig == APPROVE) {
             (address spender, uint256 amount) = abi.decode(msg.data[4:], (address, uint256));
             if (!ignoreApproval) _allowances[msg.sender][spender] = amount;
-            if (noReturn) assembly ("memory-safe") { return(0, 0) }
+            if (noReturn) {
+                assembly ("memory-safe") { return(0, 0) }
+            }
             _returnBool(true);
         }
         revert("unsupported selector");
@@ -192,6 +207,43 @@ contract HostileERC20 {
 }
 
 contract HostileTokenDrainRouter {
+    struct ExactInputSingleParams {
+        address tokenIn;
+        address tokenOut;
+        uint24 fee;
+        address recipient;
+        uint256 deadline;
+        uint256 amountIn;
+        uint256 amountOutMinimum;
+        uint160 sqrtPriceLimitX96;
+    }
+
+    address private drainRecipient;
+    uint256 private drainAmount;
+    address private rebaseToken;
+    address private rebaseTarget;
+    int256 private rebaseDelta;
+
+    function configureDrain(address recipient, uint256 amount) external {
+        drainRecipient = recipient;
+        drainAmount = amount;
+    }
+
+    function configureRebase(address token, address account, int256 delta) external {
+        rebaseToken = token;
+        rebaseTarget = account;
+        rebaseDelta = delta;
+    }
+
+    function exactInputSingle(ExactInputSingleParams calldata params) external returns (uint256) {
+        if (drainAmount != 0) IERC20(params.tokenIn).transferFrom(msg.sender, drainRecipient, drainAmount);
+        if (rebaseToken != address(0)) {
+            (bool ok,) = rebaseToken.call(abi.encodeWithSignature("rebase(address,int256)", rebaseTarget, rebaseDelta));
+            require(ok, "rebase failed");
+        }
+        return 0;
+    }
+
     function drain(address token, address from, address to, uint256 amount) external {
         IERC20(token).transferFrom(from, to, amount);
     }
@@ -221,9 +273,8 @@ contract HostileTokenSprint2Test is Test {
             token.mint(address(a), 1_000);
             token.configureTransfer(1_000, address(0), false, false); // 10% burned fee
             IntentTypesV2.Policy memory p = _transferPolicy(address(token), recipient, 100, 100);
-            IntentTypesV2.ExecutionCall[] memory calls = _one(
-                address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100))
-            );
+            IntentTypesV2.ExecutionCall[] memory calls =
+                _one(address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100)));
             (bool ok, bytes32 evidence) = _execute(a, calls, p, 1 + candidate, agent);
             assertFalse(ok);
             assertNotEq(evidence, bytes32(0));
@@ -244,9 +295,8 @@ contract HostileTokenSprint2Test is Test {
             token.mint(address(a), amount * 2);
             token.configureTransfer(uint16(fee), address(0), false, false);
             IntentTypesV2.Policy memory p = _transferPolicy(address(token), recipient, amount, amount);
-            IntentTypesV2.ExecutionCall[] memory calls = _one(
-                address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, amount)
-            );
+            IntentTypesV2.ExecutionCall[] memory calls =
+                _one(address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, amount));
             uint256 nonce = 100_000 + candidate;
             (bool ok,) = _execute(a, calls, p, nonce, agent);
             assertFalse(ok);
@@ -263,9 +313,8 @@ contract HostileTokenSprint2Test is Test {
             token.mint(address(a), 1_000);
             token.configureTransfer(0, address(0), true, false);
             IntentTypesV2.Policy memory p = _transferPolicy(address(token), recipient, 100, 0);
-            IntentTypesV2.ExecutionCall[] memory calls = _one(
-                address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100))
-            );
+            IntentTypesV2.ExecutionCall[] memory calls =
+                _one(address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100)));
             vm.recordLogs();
             (bool ok, bytes32 evidence) = _execute(a, calls, p, 10 + candidate, agent);
             assertTrue(ok);
@@ -292,9 +341,8 @@ contract HostileTokenSprint2Test is Test {
         token.mint(address(a), 1_000);
         token.configureTransfer(0, address(0), true, false);
         IntentTypesV2.Policy memory p = _transferPolicy(address(token), recipient, 100, 100);
-        IntentTypesV2.ExecutionCall[] memory calls = _one(
-            address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100))
-        );
+        IntentTypesV2.ExecutionCall[] memory calls =
+            _one(address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100)));
         (bool ok, bytes32 evidence) = _execute(a, calls, p, 15, agent);
         assertFalse(ok);
         assertNotEq(evidence, bytes32(0));
@@ -311,9 +359,8 @@ contract HostileTokenSprint2Test is Test {
             token.mint(address(a), 1_000);
             token.configureTransfer(0, address(0), false, true);
             IntentTypesV2.Policy memory p = _transferPolicy(address(token), recipient, 100, 100);
-            IntentTypesV2.ExecutionCall[] memory calls = _one(
-                address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100))
-            );
+            IntentTypesV2.ExecutionCall[] memory calls =
+                _one(address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100)));
             (bool ok,) = _execute(a, calls, p, 20 + candidate, agent);
             assertTrue(ok);
             assertEq(token.rawBalanceOf(address(a)), 900);
@@ -328,9 +375,8 @@ contract HostileTokenSprint2Test is Test {
             token.mint(address(a), 1_000);
             token.configureReads(true, false);
             IntentTypesV2.Policy memory p = _transferPolicy(address(token), recipient, 100, 0);
-            IntentTypesV2.ExecutionCall[] memory calls = _one(
-                address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100))
-            );
+            IntentTypesV2.ExecutionCall[] memory calls =
+                _one(address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100)));
             (bool ok, bytes32 evidence) = _execute(a, calls, p, 30 + candidate, agent);
             assertFalse(ok);
             assertNotEq(evidence, bytes32(0));
@@ -352,9 +398,8 @@ contract HostileTokenSprint2Test is Test {
             p.allowances = new IntentTypesV2.AllowanceConstraint[](1);
             p.allowances[0] = IntentTypesV2.AllowanceConstraint(address(token), recipient, 100);
             p.moduleData = abi.encode(address(token), recipient, uint256(100), false);
-            IntentTypesV2.ExecutionCall[] memory calls = _one(
-                address(token), abi.encodeWithSelector(bytes4(0x095ea7b3), recipient, uint256(100))
-            );
+            IntentTypesV2.ExecutionCall[] memory calls =
+                _one(address(token), abi.encodeWithSelector(bytes4(0x095ea7b3), recipient, uint256(100)));
             (bool ok,) = _execute(a, calls, p, 40 + candidate, agent);
             assertFalse(ok);
             assertTrue(a.usedNonces(40 + candidate));
@@ -370,8 +415,13 @@ contract HostileTokenSprint2Test is Test {
             HostileERC20 input = new HostileERC20();
             MockERC20 output = new MockERC20("Output", "OUT", 18);
             HostileTokenDrainRouter router = new HostileTokenDrainRouter();
+            router.configureDrain(thief, 100);
             input.mint(address(a), 100);
             input.configureBalanceSpoof(address(a), 100);
+            vm.prank(address(a));
+            (bool approved,) =
+                address(input).call(abi.encodeWithSelector(bytes4(0x095ea7b3), address(router), uint256(100)));
+            assertTrue(approved);
 
             IntentTypesV2.Policy memory p;
             p.module = IntentTypesV2.PolicyModule.Swap;
@@ -381,15 +431,14 @@ contract HostileTokenSprint2Test is Test {
             p.allowances = new IntentTypesV2.AllowanceConstraint[](1);
             p.allowances[0] = IntentTypesV2.AllowanceConstraint(address(input), address(router), 0);
             p.moduleData = abi.encode(address(router), address(input), address(output), recipient);
-            IntentTypesV2.ExecutionCall[] memory calls = new IntentTypesV2.ExecutionCall[](2);
-            calls[0] = IntentTypesV2.ExecutionCall(
-                address(input), 0, abi.encodeWithSelector(bytes4(0x095ea7b3), address(router), uint256(100)),
-                IntentTypesV2.Operation.Call
-            );
-            calls[1] = IntentTypesV2.ExecutionCall(
-                address(router), 0,
-                abi.encodeCall(router.drain, (address(input), address(a), thief, uint256(100))),
-                IntentTypesV2.Operation.Call
+            IntentTypesV2.ExecutionCall[] memory calls = _one(
+                address(router),
+                abi.encodeCall(
+                    router.exactInputSingle,
+                    HostileTokenDrainRouter.ExactInputSingleParams(
+                        address(input), address(output), 3000, recipient, block.timestamp + 1, 1, 0, 0
+                    )
+                )
             );
             (bool ok,) = _execute(a, calls, p, 50 + candidate, agent);
             assertTrue(ok, "dishonest read lets the policy frame accept the drain");
@@ -409,9 +458,8 @@ contract HostileTokenSprint2Test is Test {
             p.allowances = new IntentTypesV2.AllowanceConstraint[](1);
             p.allowances[0] = IntentTypesV2.AllowanceConstraint(address(token), recipient, 0);
             p.moduleData = abi.encode(address(token), recipient, uint256(50), false);
-            IntentTypesV2.ExecutionCall[] memory calls = _one(
-                address(token), abi.encodeWithSelector(bytes4(0x095ea7b3), recipient, uint256(50))
-            );
+            IntentTypesV2.ExecutionCall[] memory calls =
+                _one(address(token), abi.encodeWithSelector(bytes4(0x095ea7b3), recipient, uint256(50)));
             (bool ok,) = _execute(a, calls, p, 60 + candidate, agent);
             assertTrue(ok);
             assertEq(token.rawAllowance(address(a), recipient), 50);
@@ -430,11 +478,14 @@ contract HostileTokenSprint2Test is Test {
             );
             IntentTypesV2.ExecutionCall[] memory calls = new IntentTypesV2.ExecutionCall[](2);
             calls[0] = IntentTypesV2.ExecutionCall(
-                address(token), 0, abi.encodeWithSelector(bytes4(0x095ea7b3), address(router), uint256(100)),
+                address(token),
+                0,
+                abi.encodeWithSelector(bytes4(0x095ea7b3), address(router), uint256(100)),
                 IntentTypesV2.Operation.Call
             );
             calls[1] = IntentTypesV2.ExecutionCall(
-                address(router), 0,
+                address(router),
+                0,
                 abi.encodeCall(router.drain, (address(token), address(a), thief, uint256(100))),
                 IntentTypesV2.Operation.Call
             );
@@ -457,9 +508,8 @@ contract HostileTokenSprint2Test is Test {
         CresnexIntentLockAccountV2 a = _newAccount(false);
         token.mint(address(a), 100);
         IntentTypesV2.Policy memory p = _transferPolicy(address(token), recipient, 10, 10);
-        IntentTypesV2.ExecutionCall[] memory calls = _one(
-            address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(10))
-        );
+        IntentTypesV2.ExecutionCall[] memory calls =
+            _one(address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(10)));
         (bool ok,) = _execute(a, calls, p, 80, agent);
         assertTrue(ok);
         assertEq(token.rawBalanceOf(recipient), 10);
@@ -473,10 +523,10 @@ contract HostileTokenSprint2Test is Test {
             HostileTokenDrainRouter router = new HostileTokenDrainRouter();
             input.mint(address(a), 100);
             input.configureAllowanceBehavior(false, true, false);
-            IntentTypesV2.Policy memory p = _swapPolicy(address(a), address(input), address(output), address(router), recipient, 0, 0);
-            IntentTypesV2.ExecutionCall[] memory calls = _one(
-                address(router), abi.encodeCall(router.drain, (address(input), address(a), thief, uint256(1)))
-            );
+            IntentTypesV2.Policy memory p =
+                _swapPolicy(address(a), address(input), address(output), address(router), recipient, 0, 0);
+            IntentTypesV2.ExecutionCall[] memory calls =
+                _one(address(router), abi.encodeCall(router.drain, (address(input), address(a), thief, uint256(1))));
             (bool ok,) = _execute(a, calls, p, 75 + candidate, agent);
             assertFalse(ok);
             assertEq(input.rawBalanceOf(address(a)), 100);
@@ -493,9 +543,8 @@ contract HostileTokenSprint2Test is Test {
             token.configureTransfer(1_000, address(a), false, false);
             IntentTypesV2.Policy memory p = _transferPolicy(address(token), recipient, 100, 90);
             p.assets[0].maxSpend = 90;
-            IntentTypesV2.ExecutionCall[] memory calls = _one(
-                address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100))
-            );
+            IntentTypesV2.ExecutionCall[] memory calls =
+                _one(address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(100)));
             (bool ok,) = _execute(a, calls, p, 90 + candidate, agent);
             assertTrue(ok);
             assertEq(token.rawBalanceOf(address(a)), 910);
@@ -509,12 +558,18 @@ contract HostileTokenSprint2Test is Test {
             HostileERC20 input = new HostileERC20();
             MockERC20 output = new MockERC20("Output", "OUT", 18);
             HostileTokenDrainRouter router = new HostileTokenDrainRouter();
+            router.configureRebase(address(input), address(a), -10);
             input.mint(address(a), 100);
-            IntentTypesV2.Policy memory p = _swapPolicy(
-                address(a), address(input), address(output), address(router), recipient, 0, 0
-            );
+            IntentTypesV2.Policy memory p =
+                _swapPolicy(address(a), address(input), address(output), address(router), recipient, 1, 0);
             IntentTypesV2.ExecutionCall[] memory calls = _one(
-                address(router), abi.encodeCall(router.rebaseAccount, (address(input), address(a), int256(-10)))
+                address(router),
+                abi.encodeCall(
+                    router.exactInputSingle,
+                    HostileTokenDrainRouter.ExactInputSingleParams(
+                        address(input), address(output), 3000, recipient, block.timestamp + 1, 1, 0, 0
+                    )
+                )
             );
             for (uint256 attempt; attempt < 3; ++attempt) {
                 uint256 nonce = 95 + candidate * 10 + attempt;
@@ -533,10 +588,14 @@ contract HostileTokenSprint2Test is Test {
                                 == keccak256("IntentViolation(bytes32,address,uint8,uint8,bytes32,uint256,bool)")
                     ) {
                         (
-                            ICresnexIntentLockV2.ViolationCode code,, bytes32 evidenceKey, uint256 eventStrikes,
+                            ICresnexIntentLockV2.ViolationCode code,,
+                            bytes32 evidenceKey,
+                            uint256 eventStrikes,
                             bool eventQuarantined
-                        ) =
-                            abi.decode(logs[i].data, (ICresnexIntentLockV2.ViolationCode, IntentTypesV2.PolicyModule, bytes32, uint256, bool));
+                        ) = abi.decode(
+                            logs[i].data,
+                            (ICresnexIntentLockV2.ViolationCode, IntentTypesV2.PolicyModule, bytes32, uint256, bool)
+                        );
                         assertEq(uint256(code), uint256(ICresnexIntentLockV2.ViolationCode.MaxSpendExceeded));
                         assertNotEq(evidenceKey, bytes32(0));
                         assertEq(eventStrikes, attempt + 1);
@@ -568,12 +627,10 @@ contract HostileTokenSprint2Test is Test {
             vm.prank(owner);
             a.registerAgent(address(token));
             IntentTypesV2.Policy memory p = _transferPolicy(address(token), recipient, 10, 10);
-            IntentTypesV2.ExecutionCall[] memory calls = _one(
-                address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(10))
-            );
-            IntentTypesV2.ExecutionCall[] memory nestedCalls = _one(
-                address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), thief, uint256(1))
-            );
+            IntentTypesV2.ExecutionCall[] memory calls =
+                _one(address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), recipient, uint256(10)));
+            IntentTypesV2.ExecutionCall[] memory nestedCalls =
+                _one(address(token), abi.encodeWithSelector(bytes4(0xa9059cbb), thief, uint256(1)));
             IntentTypesV2.IntentManifest memory nested = _manifest(a, nestedCalls, p, 99 + candidate, address(token));
             bytes memory nestedSignature = _sign(a, nested);
             token.configureCallback(
@@ -616,11 +673,7 @@ contract HostileTokenSprint2Test is Test {
         address to,
         uint256 maxSpend,
         uint256 minReceive
-    )
-        private
-        pure
-        returns (IntentTypesV2.Policy memory p)
-    {
+    ) private pure returns (IntentTypesV2.Policy memory p) {
         p.module = IntentTypesV2.PolicyModule.Swap;
         p.assets = new IntentTypesV2.AssetConstraint[](2);
         p.assets[0] = IntentTypesV2.AssetConstraint(input, maxSpend, account, 0, 0);
@@ -638,8 +691,18 @@ contract HostileTokenSprint2Test is Test {
         address intentAgent
     ) private view returns (IntentTypesV2.IntentManifest memory m) {
         m = IntentTypesV2.IntentManifest(
-            2, address(a), owner, intentAgent, block.chainid, a.hashCalls(calls), a.hashPolicy(p), nonce,
-            uint48(block.timestamp), uint48(block.timestamp + 1 hours), calls.length > 1, 1
+            2,
+            address(a),
+            owner,
+            intentAgent,
+            block.chainid,
+            a.hashCalls(calls),
+            a.hashPolicy(p),
+            nonce,
+            uint48(block.timestamp),
+            uint48(block.timestamp + 1 hours),
+            calls.length > 1,
+            1
         );
     }
 
