@@ -45,6 +45,7 @@ This repository contains substantial work predating ETHGlobal Agentic Markets. T
 - [Pre-call snapshots and post-call balance-delta enforcement in V2](contracts/src/CresnexIntentLockAccountV2.sol#L305-L324) and [the outcome checks](contracts/src/CresnexIntentLockAccountV2.sol#L819-L842)
 - [Continuity boundary and commit history](CONTINUITY.md)
 - [Uniswap V3 calldata and policy specification](specs/agentic-markets-uniswap.md)
+- [Uniswap integration feedback](FEEDBACK.md)
 
 The pre-existing V2 baseline is recorded at `10eb488` and baseline cleanup at `45756ab`. Agentic Markets additions follow those commits; see [`45756ab..1957155`](https://github.com/cresnex/cresnex-intentlock/compare/45756ab...1957155). The local Uniswap router is a test mock, not a Uniswap deployment. No live Base Sepolia swap is claimed.
 
