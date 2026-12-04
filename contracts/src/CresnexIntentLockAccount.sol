@@ -105,10 +105,12 @@ contract CresnexIntentLockAccount is ICresnexIntentLock, EIP712, Ownable2Step, P
         IERC20(token).safeTransfer(recipient, amount);
     }
 
+    /// @dev [SIVA] Commits to one target, value, and calldata payload.
     function hashExecutionCall(IntentTypes.ExecutionCall calldata call_) public pure returns (bytes32) {
         return keccak256(abi.encode(EXECUTION_CALL_TYPEHASH, call_.target, call_.value, keccak256(call_.data)));
     }
 
+    /// @dev [SIVA] Commits to the length and order of the complete call list.
     function hashCalls(IntentTypes.ExecutionCall[] calldata calls) public pure returns (bytes32) {
         bytes32[] memory hashes = new bytes32[](calls.length);
         for (uint256 i; i < calls.length; ++i) {
@@ -117,6 +119,7 @@ contract CresnexIntentLockAccount is ICresnexIntentLock, EIP712, Ownable2Step, P
         return keccak256(abi.encode(calls.length, hashes));
     }
 
+    /// @dev [SIVA] Hashes every V1 manifest field under this account's EIP-712 domain.
     function hashIntent(IntentTypes.IntentManifest calldata m) public view returns (bytes32) {
         // All manifest members are static ABI types. Splitting the encoding and
         // concatenating the two 32-byte-aligned segments is byte-for-byte
@@ -146,6 +149,8 @@ contract CresnexIntentLockAccount is ICresnexIntentLock, EIP712, Ownable2Step, P
         return _hashTypedDataV4(keccak256(bytes.concat(prefix, suffix)));
     }
 
+    /// @dev [SIVA] Authenticates before mutation; [REPLAY] consumes the nonce before isolated execution;
+    /// [OBER] catches inner rollback in this durable frame; [EBAQ] persists authenticated failure evidence.
     function executeIntent(
         IntentTypes.IntentManifest calldata manifest,
         IntentTypes.ExecutionCall[] calldata calls,
@@ -197,6 +202,7 @@ contract CresnexIntentLockAccount is ICresnexIntentLock, EIP712, Ownable2Step, P
         emit IntentViolation(intentHash, manifest.agent, evidenceHash, selector, state.strikes);
     }
 
+    /// @dev [OBER] The external self-call is the rollback boundary; only the account may enter this frame.
     function executeIsolated(IntentTypes.IntentManifest calldata m, IntentTypes.ExecutionCall[] calldata calls)
         external
         onlySelf
@@ -221,6 +227,8 @@ contract CresnexIntentLockAccount is ICresnexIntentLock, EIP712, Ownable2Step, P
         }
     }
 
+    /// @dev [SIVA] Read-only authentication and policy-shape checks; [REPLAY] verifies nonce freshness.
+    /// Any failure reverts before the caller consumes the nonce or records a strike.
     function _authenticate(
         IntentTypes.IntentManifest calldata m,
         IntentTypes.ExecutionCall[] calldata calls,

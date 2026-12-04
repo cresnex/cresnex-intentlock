@@ -3,7 +3,7 @@ export const cases = [];
 const test = (name, run) => cases.push({ name, run });
 import { readFile } from 'node:fs/promises';
 import { privateKeyToAccount } from 'viem/accounts';
-import { encodeAbiParameters, parseAbiParameters, encodeFunctionData, parseAbi, encodeEventTopics, decodeFunctionData, recoverTypedDataAddress } from 'viem';
+import { encodeAbiParameters, parseAbiParameters, encodeFunctionData, parseAbi, encodeEventTopics, decodeFunctionData, recoverTypedDataAddress, hashTypedData, keccak256, toBytes } from 'viem';
 import * as sdk from '../dist/index.js';
 
 // Public, deterministic dummy keys for offline tests only. No user credentials are read.
@@ -17,6 +17,7 @@ const SPENDER = '0x0000000000000000000000000000000000005555';
 const HASH = `0x${'ab'.repeat(32)}`;
 const INNER = `0x${'cd'.repeat(32)}`;
 const ZERO = `0x${'00'.repeat(32)}`;
+const vectors = JSON.parse(await readFile(new URL('../../shared/test-vectors/eip712-vectors.json', import.meta.url), 'utf8'));
 const chain = { id: 31337, name: 'Offline test', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: { default: { http: ['http://127.0.0.1:0'] } } };
 const transferAbi = parseAbi(['function transfer(address to,uint256 value) returns(bool)']);
 const transferData = encodeFunctionData({ abi: transferAbi, functionName: 'transfer', args: [RECIPIENT, 100n] });
@@ -37,6 +38,59 @@ function event(value, name, values = {}) {
   const data = name === 'IntentViolation' ? encodeAbiParameters(parseAbiParameters('uint8,uint8,bytes32,uint256,bool'), [2, value.policy.module, HASH, 3n, true]) : name === 'ExecutionFailed' ? encodeAbiParameters(parseAbiParameters('bytes32'), [HASH]) : '0x';
   return { address: value.manifest.account, topics, data };
 }
+
+test('shared EIP-712 V2 golden vectors match every canonical SDK stage', () => {
+  const typeStrings = {
+    call: 'ExecutionCall(address target,uint256 value,bytes data,uint8 operation)',
+    intent: 'IntentManifest(uint16 version,address account,address owner,address agent,uint256 chainId,bytes32 callsHash,bytes32 policyHash,uint256 nonce,uint48 validAfter,uint48 validUntil,bool allowBatch,uint8 evidenceMode)',
+    domain: 'EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)',
+  };
+  const domainTypeHash = keccak256(toBytes(typeStrings.domain));
+  const domainHash = (version, chainId, account) => keccak256(encodeAbiParameters(
+    parseAbiParameters('bytes32,bytes32,bytes32,uint256,address'),
+    [domainTypeHash, keccak256(toBytes('Cresnex IntentLock')), keccak256(toBytes(String(version))), BigInt(chainId), account],
+  ));
+  const callHash = (call) => keccak256(encodeAbiParameters(
+    parseAbiParameters('bytes32,address,uint256,bytes32,uint8'),
+    [keccak256(toBytes(typeStrings.call)), call.target, BigInt(call.value), keccak256(call.data), call.operation],
+  ));
+  for (const id of ['single', 'multi', 'boundary']) {
+    const vector = vectors.v2[id];
+    const calls = vector.calls.map((call) => ({ ...call, value: BigInt(call.value) }));
+    const policy = { ...vector.policy, nativeConstraint: { maxSpend: BigInt(vector.policy.nativeConstraint.maxSpend), minFinalBalance: BigInt(vector.policy.nativeConstraint.minFinalBalance) } };
+    const manifest = { ...vector.manifest, chainId: BigInt(vector.manifest.chainId), nonce: BigInt(vector.manifest.nonce), validAfter: Number(vector.manifest.validAfter), validUntil: Number(vector.manifest.validUntil) };
+    assert.deepEqual(calls.map(callHash), vector.expected.callStructHashes, `${id} call struct hashes`);
+    assert.equal(sdk.hashCallsV2(calls), vector.expected.callsHash, `${id} ordered calls hash`);
+    assert.equal(sdk.hashPolicyV2(policy), vector.expected.policyHash, `${id} policy hash`);
+    const structHash = keccak256(encodeAbiParameters(
+      parseAbiParameters('bytes32,uint16,address,address,address,uint256,bytes32,bytes32,uint256,uint48,uint48,bool,uint8'),
+      [keccak256(toBytes(typeStrings.intent)), manifest.version, manifest.account, manifest.owner,
+        manifest.agent, manifest.chainId, manifest.callsHash, manifest.policyHash,
+        manifest.nonce, BigInt(manifest.validAfter), BigInt(manifest.validUntil), manifest.allowBatch,
+        manifest.evidenceMode],
+    ));
+    assert.equal(structHash, vector.expected.intentStructHash, `${id} intent struct hash`);
+    assert.equal(domainHash(2, manifest.chainId, manifest.account), vector.expected.domainSeparator, `${id} domain separator`);
+    assert.equal(sdk.hashIntent(manifest), vector.expected.digest, `${id} final digest`);
+  }
+  assert.equal(sdk.hashCallsV2([]), vectors.v2.negative.emptyCallsHash, 'empty array encoding is defined even though execution rejects zero calls');
+  const reversed = [...vectors.v2.multi.calls].reverse().map((call) => ({ ...call, value: BigInt(call.value) }));
+  assert.equal(sdk.hashCallsV2(reversed), vectors.v2.negative.reorderedCallsHash);
+  assert.notEqual(sdk.hashCallsV2(reversed), vectors.v2.multi.expected.callsHash);
+  const reorderedManifest = { ...vectors.v2.multi.manifest, chainId: BigInt(vectors.v2.multi.manifest.chainId), nonce: BigInt(vectors.v2.multi.manifest.nonce), validAfter: Number(vectors.v2.multi.manifest.validAfter), validUntil: Number(vectors.v2.multi.manifest.validUntil), callsHash: sdk.hashCallsV2(reversed) };
+  assert.equal(sdk.hashIntent(reorderedManifest), vectors.v2.negative.reorderedDigest);
+  const base = vectors.v2.single;
+  const baseManifest = { ...base.manifest, chainId: BigInt(base.manifest.chainId), nonce: BigInt(base.manifest.nonce), validAfter: Number(base.manifest.validAfter), validUntil: Number(base.manifest.validUntil) };
+  assert.equal(domainHash(2, baseManifest.chainId + 1n, baseManifest.account), vectors.v2.negative.differentChainDomainSeparator);
+  assert.equal(domainHash(2, baseManifest.chainId, '0x000000000000000000000000000000000000a009'), vectors.v2.negative.differentAccountDomainSeparator);
+  const baseDigest = sdk.hashIntent(baseManifest);
+  const wrongVersionDigest = hashTypedData({ ...sdk.intentTypedData(baseManifest), domain: { ...sdk.intentTypedData(baseManifest).domain, version: '1' } });
+  assert.equal(wrongVersionDigest, vectors.v2.negative.wrongVersionDigest);
+  assert.notEqual(baseDigest, hashTypedData({ ...sdk.intentTypedData(baseManifest), domain: { ...sdk.intentTypedData(baseManifest).domain, chainId: baseManifest.chainId + 1n } }));
+  assert.notEqual(baseDigest, hashTypedData({ ...sdk.intentTypedData(baseManifest), domain: { ...sdk.intentTypedData(baseManifest).domain, verifyingContract: '0x000000000000000000000000000000000000a009' } }));
+  assert.notEqual(vectors.v1.single.expected.digest, vectors.v2.single.expected.digest, 'V1 and V2 domains and struct schemas remain distinct');
+  assert.deepEqual(vectors.v3.single, vectors.v2.single.expected, 'V3 inherits the V2 EIP-712 schema');
+});
 
 test('createIntent constructs protocol-v2 immutable snapshots', () => {
   const raw = input(); const value = sdk.createIntent(raw); raw.calls[0].data = '0x'; raw.policy.assets[0].maxSpend = 999n;
