@@ -15,6 +15,6 @@ web-install:
 	cd web && npm ci
 sdk-check:
 	cd sdk && npm run typecheck && npm test && npm run test:exports
-web-check:
-	cd web && npm run test:sdk && npm run lint && npm run typecheck && npm run build
+web-check: sdk-check
+	cd web && npm run test:sdk && npm run test:markets && npm run lint && npm run typecheck && npm run build
 check: fmt build test sdk-check web-check

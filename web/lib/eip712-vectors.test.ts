@@ -12,7 +12,7 @@ const domainType = "EIP712Domain(string name,string version,uint256 chainId,addr
 type V1Manifest = {
   account: Address; agent: Address; chainId: bigint; callsHash: Hex; inputToken: Address; maxInputAmount: bigint;
   outputToken: Address; minOutputAmount: bigint; recipient: Address; approvalToken: Address; approvalSpender: Address;
-  maxFinalAllowance: bigint; nonce: bigint; validAfter: bigint; validUntil: bigint; allowBatch: boolean;
+  maxFinalAllowance: bigint; nonce: bigint; validAfter: number; validUntil: number; allowBatch: boolean;
 };
 
 function normalizeManifest(raw: Record<string, unknown>): V1Manifest {
@@ -22,7 +22,7 @@ function normalizeManifest(raw: Record<string, unknown>): V1Manifest {
     outputToken: raw.outputToken as Address, minOutputAmount: BigInt(raw.minOutputAmount as string), recipient: raw.recipient as Address,
     approvalToken: raw.approvalToken as Address, approvalSpender: raw.approvalSpender as Address,
     maxFinalAllowance: BigInt(raw.maxFinalAllowance as string), nonce: BigInt(raw.nonce as string),
-    validAfter: BigInt(raw.validAfter as string), validUntil: BigInt(raw.validUntil as string), allowBatch: raw.allowBatch as boolean,
+    validAfter: Number(raw.validAfter), validUntil: Number(raw.validUntil), allowBatch: raw.allowBatch as boolean,
   };
 }
 
