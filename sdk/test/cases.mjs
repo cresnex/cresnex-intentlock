@@ -3,7 +3,7 @@ export const cases = [];
 const test = (name, run) => cases.push({ name, run });
 import { readFile } from 'node:fs/promises';
 import { privateKeyToAccount } from 'viem/accounts';
-import { encodeAbiParameters, parseAbiParameters, encodeFunctionData, parseAbi, encodeEventTopics, decodeFunctionData, recoverTypedDataAddress, hashTypedData, keccak256, toBytes } from 'viem';
+import { encodeAbiParameters, decodeAbiParameters, parseAbiParameters, encodeFunctionData, parseAbi, encodeEventTopics, decodeFunctionData, recoverTypedDataAddress, hashTypedData, keccak256, toBytes } from 'viem';
 import * as sdk from '../dist/index.js';
 
 // Public, deterministic dummy keys for offline tests only. No user credentials are read.
@@ -14,6 +14,7 @@ const TOKEN = '0x0000000000000000000000000000000000002222';
 const RECIPIENT = '0x0000000000000000000000000000000000003333';
 const AGENT = '0x0000000000000000000000000000000000004444';
 const SPENDER = '0x0000000000000000000000000000000000005555';
+const TOKEN_OUT = '0x0000000000000000000000000000000000006666';
 const HASH = `0x${'ab'.repeat(32)}`;
 const INNER = `0x${'cd'.repeat(32)}`;
 const ZERO = `0x${'00'.repeat(32)}`;
@@ -21,6 +22,11 @@ const vectors = JSON.parse(await readFile(new URL('../../shared/test-vectors/eip
 const chain = { id: 31337, name: 'Offline test', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: { default: { http: ['http://127.0.0.1:0'] } } };
 const transferAbi = parseAbi(['function transfer(address to,uint256 value) returns(bool)']);
 const transferData = encodeFunctionData({ abi: transferAbi, functionName: 'transfer', args: [RECIPIENT, 100n] });
+const uniswapSwap = (overrides = {}) => sdk.createUniswapV3ExactInputSingle({
+  account: ACCOUNT, router: SPENDER, tokenIn: TOKEN, tokenOut: TOKEN_OUT, recipient: RECIPIENT,
+  fee: 3000, deadline: 1700003600n, amountIn: 80n, amountOutMinimum: 40n,
+  maxAmountIn: 100n, minAmountOut: 30n, ...overrides,
+});
 function input(overrides = {}) {
   return { account: ACCOUNT, owner: owner.address, agent: AGENT, chainId: 31337n, nonce: 42n, validAfter: 1700000000, validUntil: 1700003600,
     calls: [{ target: TOKEN, value: 0n, data: transferData, operation: 0 }],
@@ -32,6 +38,31 @@ function wallet(account = owner.address, overrides = {}) {
 async function signed() { return sdk.signIntent(wallet(), sdk.createIntent(input())); }
 function client(overrides = {}) { return { getChainId: async () => 31337, simulateContract: async () => ({ result: [true, ZERO] }), readContract: async () => [true, false, 0n], ...overrides }; }
 const code = (expected) => (e) => e instanceof sdk.IntentLockError && e.code === expected;
+
+test('Uniswap V3 adapter encodes exactInputSingle and binds the V2 swap policy', () => {
+  const { call, policy } = uniswapSwap();
+  assert.equal(call.target, SPENDER);
+  assert.equal(call.data.slice(0, 10), sdk.exactInputSingleSelector);
+  const [tokenIn, tokenOut, fee, recipient, deadline, amountIn, amountOutMinimum, sqrtPriceLimitX96] =
+    decodeAbiParameters(parseAbiParameters('address,address,uint24,address,uint256,uint256,uint256,uint160'), `0x${call.data.slice(10)}`);
+  assert.deepEqual([tokenIn, tokenOut, fee, recipient, deadline, amountIn, amountOutMinimum, sqrtPriceLimitX96],
+    [TOKEN, TOKEN_OUT, 3000, RECIPIENT, 1700003600n, 80n, 40n, 0n]);
+  assert.equal(policy.module, sdk.PolicyModule.Swap);
+  assert.deepEqual(policy.assets, [
+    { token: TOKEN, maxSpend: 100n, recipient: ACCOUNT, minReceive: 0n, minFinalBalance: 0n },
+    { token: TOKEN_OUT, maxSpend: 0n, recipient: RECIPIENT, minReceive: 30n, minFinalBalance: 0n },
+  ]);
+  assert.deepEqual(policy.allowances, [{ token: TOKEN, spender: SPENDER, maxFinalAllowance: 0n }]);
+  assert.deepEqual(decodeAbiParameters(parseAbiParameters('address,address,address,address'), policy.moduleData),
+    [SPENDER, TOKEN, TOKEN_OUT, RECIPIENT]);
+});
+
+test('Uniswap V3 adapter rejects bounds that do not cover calldata', () => {
+  assert.throws(() => uniswapSwap({ maxAmountIn: 79n }), code('INVALID_INPUT'));
+  assert.throws(() => uniswapSwap({ minAmountOut: 41n }), code('INVALID_INPUT'));
+  assert.throws(() => uniswapSwap({ tokenOut: TOKEN }), code('INVALID_INPUT'));
+});
+
 function event(value, name, values = {}) {
   const digest = sdk.hashIntent(value.manifest);
   const topics = encodeEventTopics({ abi: sdk.intentLockAbi, eventName: name, args: { intentDigest: digest, agent: value.manifest.agent, ...(name === 'IntentViolation' ? {} : { callsHash: value.manifest.callsHash }), ...values } });
