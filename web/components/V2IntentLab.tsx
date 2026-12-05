@@ -41,6 +41,10 @@ const uniswapV3Abi = parseAbi([
 const swapRouter02Abi = parseAbi([
   "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
 ]);
+const erc20ReadAbi = parseAbi([
+  "function balanceOf(address account) view returns (uint256)",
+  "function allowance(address owner,address spender) view returns (uint256)",
+]);
 const asAddress = (value: string) => isAddress(value) ? value : zero;
 const asHex = (value: string) => /^0x([0-9a-fA-F]{2})*$/.test(value) ? value as Hex : "0x";
 const asBytes4 = (value: string) => /^0x[0-9a-fA-F]{8}$/.test(value) ? value as Hex : "0x00000000";
@@ -338,6 +342,36 @@ export function V2IntentLab() {
       return;
     }
     try {
+      if (packageValue.policy.module === PolicyModule.Swap && packageValue.calls.length === 1) {
+        const call = packageValue.calls[0];
+        const inputAsset = packageValue.policy.assets.find((asset) => asset.maxSpend > 0n);
+        const isRouter02 = call.data.startsWith("0x04e45aaf");
+        const isClassicRouter = call.data.startsWith("0x414bf389");
+        if (inputAsset && (isRouter02 || isClassicRouter)) {
+          const abi = isRouter02 ? swapRouter02Abi : uniswapV3Abi;
+          const decoded = decodeFunctionData({ abi, data: call.data });
+          const amountIn = decoded.args[0].amountIn;
+          const allowance = packageValue.policy.allowances.find(
+            (item) => item.token.toLowerCase() === inputAsset.token.toLowerCase()
+              && item.spender.toLowerCase() === call.target.toLowerCase(),
+          );
+          const [balance, routerAllowance] = await Promise.all([
+            client.readContract({ address: inputAsset.token, abi: erc20ReadAbi, functionName: "balanceOf", args: [accountV2Address] }),
+            client.readContract({ address: inputAsset.token, abi: erc20ReadAbi, functionName: "allowance", args: [accountV2Address, call.target] }),
+          ]);
+          const blockers: string[] = [];
+          if (balance < amountIn) blockers.push(`V2 account balance is ${balance} base units; swap requires ${amountIn}. Fund the account with the input token.`);
+          if (routerAllowance < amountIn) blockers.push(`SwapRouter allowance is ${routerAllowance} base units; swap requires ${amountIn}. Approve only the exact input amount before swapping.`);
+          if (blockers.length) {
+            setStatus(`Swap preflight blocked: ${blockers.join(" ")}`);
+            return;
+          }
+          if (allowance && allowance.maxFinalAllowance === 0n && routerAllowance !== amountIn) {
+            setStatus("Swap preflight blocked: the signed policy requires router allowance to be zero after execution. Approve exactly amountIn so the swap consumes it fully.");
+            return;
+          }
+        }
+      }
       const [onchainCallsHash, onchainPolicyHash] = await Promise.all([
         client.readContract({
           address: accountV2Address,
@@ -484,7 +518,7 @@ export function V2IntentLab() {
           </select></label>
         </>}
         {module === PolicyModule.Administration && <label>Admin selector<input value={selector} onChange={(event) => { invalidateSignedPackage(); setSelector(event.target.value); }} placeholder="0x…" /></label>}
-        <label className="wide">Complete calldata<input value={calldata} onChange={(event) => { invalidateSignedPackage(); setCalldata(event.target.value); }} /></label>
+        <label className="wide">Complete calldata<input value={module === PolicyModule.Swap && uniswapPreset ? draft.calls[0]?.data ?? "0x" : calldata} readOnly={module === PolicyModule.Swap && uniswapPreset} onChange={(event) => { invalidateSignedPackage(); setCalldata(event.target.value); }} /></label>
         {module === PolicyModule.Batch && <>
           <label>Second target<input value={secondTarget} onChange={(event) => { invalidateSignedPackage(); setSecondTarget(event.target.value); }} /></label>
           <label>Second calldata<input value={secondCalldata} onChange={(event) => { invalidateSignedPackage(); setSecondCalldata(event.target.value); }} /></label>
