@@ -166,6 +166,7 @@ contract CresnexIntentLockAccountV2 is ICresnexIntentLockV2, EIP712, Ownable2Ste
         emit UnsupportedTokenRecovered(token, recipient, amount);
     }
 
+    /// @dev [SIVA] Commits to the target, value, calldata, and operation discriminator.
     function hashExecutionCall(IntentTypesV2.ExecutionCall calldata call_) public pure returns (bytes32) {
         return keccak256(
             abi.encode(
@@ -174,6 +175,7 @@ contract CresnexIntentLockAccountV2 is ICresnexIntentLockV2, EIP712, Ownable2Ste
         );
     }
 
+    /// @dev [SIVA] Commits to the length and order of the complete V2 call list.
     function hashCalls(IntentTypesV2.ExecutionCall[] calldata calls) public pure returns (bytes32) {
         bytes32[] memory hashes = new bytes32[](calls.length);
         for (uint256 i; i < calls.length; ++i) {
@@ -182,6 +184,7 @@ contract CresnexIntentLockAccountV2 is ICresnexIntentLockV2, EIP712, Ownable2Ste
         return keccak256(abi.encode(calls.length, hashes));
     }
 
+    /// @dev [SIVA] Commits to bounded asset/allowance constraints and all module policy data.
     function hashPolicy(IntentTypesV2.Policy calldata policy) public pure returns (bytes32) {
         bytes32[] memory assetHashes = new bytes32[](policy.assets.length);
         for (uint256 i; i < policy.assets.length; ++i) {
@@ -209,6 +212,7 @@ contract CresnexIntentLockAccountV2 is ICresnexIntentLockV2, EIP712, Ownable2Ste
         );
     }
 
+    /// @dev [SIVA] Hashes the V2 manifest under the V2 EIP-712 domain.
     function hashIntent(IntentTypesV2.IntentManifest calldata m) public view returns (bytes32) {
         return _hashTypedDataV4(
             keccak256(
@@ -231,6 +235,8 @@ contract CresnexIntentLockAccountV2 is ICresnexIntentLockV2, EIP712, Ownable2Ste
         );
     }
 
+    /// @dev [SIVA] Authenticates before mutation; [REPLAY] consumes the nonce before the self-call;
+    /// [OBER] catches inner rollback; [EBAQ] persists policy-violation evidence and containment state.
     function executeIntent(
         IntentTypesV2.IntentManifest calldata manifest,
         IntentTypesV2.ExecutionCall[] calldata calls,
@@ -295,6 +301,7 @@ contract CresnexIntentLockAccountV2 is ICresnexIntentLockV2, EIP712, Ownable2Ste
         );
     }
 
+    /// @dev [OBER] Runs policy validation, calls, and measured postconditions in the revertible only-self frame.
     function executeIsolated(IntentTypesV2.ExecutionCall[] calldata calls, IntentTypesV2.Policy calldata policy)
         external
         onlySelf
@@ -317,6 +324,8 @@ contract CresnexIntentLockAccountV2 is ICresnexIntentLockV2, EIP712, Ownable2Ste
         _validateOutcomes(policy, nativeBefore, accountBefore, recipientBefore);
     }
 
+    /// @dev [SIVA] Verifies the owner signature and all signed commitments; [REPLAY] checks nonce freshness.
+    /// Phase 4 validates policy shape here but does not recover the signer or mutate account state.
     function _authenticate(
         IntentTypesV2.IntentManifest calldata m,
         IntentTypesV2.ExecutionCall[] calldata calls,

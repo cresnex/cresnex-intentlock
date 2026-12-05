@@ -1,0 +1,318 @@
+{
+  "metadata": {
+    "description": "Fixed cross-schema EIP-712 golden vectors for the currently implemented IntentLock V1 and V2 schemas; V3 inherits V2.",
+    "generator": "shared/test-vectors/generate_eip712_vectors.py",
+    "command": "python3 shared/test-vectors/generate_eip712_vectors.py",
+    "reference": "Standalone Python 3 implementation using the Keccak-f[1600] permutation and manual ABI/EIP-712 encoding; no repository source, SDK, web code, or external crypto package is imported.",
+    "python": "3.14.10 CPython; standard library only (exact version used for this fixture)"
+  },
+  "chainId": "31337",
+  "account": "0x000000000000000000000000000000000000a001",
+  "v1": {
+    "single": {
+      "calls": [
+        {
+          "target": "0x000000000000000000000000000000000000a101",
+          "value": "7",
+          "data": "0x1234"
+        }
+      ],
+      "manifest": {
+        "account": "0x000000000000000000000000000000000000a001",
+        "agent": "0x000000000000000000000000000000000000a003",
+        "chainId": "31337",
+        "callsHash": "0x99e681fc0217b11616d88cacbf7a40dbdb1570de7554e83a8ad030cc3d4ef01d",
+        "inputToken": "0x000000000000000000000000000000000000a004",
+        "maxInputAmount": "100",
+        "outputToken": "0x000000000000000000000000000000000000a005",
+        "minOutputAmount": "5",
+        "recipient": "0x000000000000000000000000000000000000a006",
+        "approvalToken": "0x000000000000000000000000000000000000a004",
+        "approvalSpender": "0x000000000000000000000000000000000000a007",
+        "maxFinalAllowance": "0",
+        "nonce": "42",
+        "validAfter": "1000",
+        "validUntil": "2000",
+        "allowBatch": false
+      },
+      "expected": {
+        "callStructHashes": [
+          "0x297d80b3916001f1c244a2351db9931db685844a5d6bbda1eceb8c4cbe38aad8"
+        ],
+        "callsHash": "0x99e681fc0217b11616d88cacbf7a40dbdb1570de7554e83a8ad030cc3d4ef01d",
+        "intentStructHash": "0xba5ade45b4c5951d163d73b296bb6d8e94c582f0668dd44408114b625c4aea35",
+        "domainSeparator": "0x3ce1c4ec3788e676e844801346ac3ba838a13b6477d35d8822fa34639a4e40cf",
+        "digest": "0x97ae4ee2c58523d80d8036470f2dd43f83a1c27b2264910ce8f28c1236261a4c"
+      }
+    },
+    "multi": {
+      "calls": [
+        {
+          "target": "0x000000000000000000000000000000000000a101",
+          "value": "7",
+          "data": "0x1234"
+        },
+        {
+          "target": "0x000000000000000000000000000000000000a102",
+          "value": "0",
+          "data": "0xdeadbeef"
+        }
+      ],
+      "manifest": {
+        "account": "0x000000000000000000000000000000000000a001",
+        "agent": "0x000000000000000000000000000000000000a003",
+        "chainId": "31337",
+        "callsHash": "0xe2c15c2e2286aa508b83db73407ae2034c2a5e7f2738e1abcaeadbfa44708809",
+        "inputToken": "0x000000000000000000000000000000000000a004",
+        "maxInputAmount": "100",
+        "outputToken": "0x000000000000000000000000000000000000a005",
+        "minOutputAmount": "5",
+        "recipient": "0x000000000000000000000000000000000000a006",
+        "approvalToken": "0x000000000000000000000000000000000000a004",
+        "approvalSpender": "0x000000000000000000000000000000000000a007",
+        "maxFinalAllowance": "0",
+        "nonce": "42",
+        "validAfter": "1000",
+        "validUntil": "2000",
+        "allowBatch": true
+      },
+      "expected": {
+        "callStructHashes": [
+          "0x297d80b3916001f1c244a2351db9931db685844a5d6bbda1eceb8c4cbe38aad8",
+          "0xd2c1defac6320d244fb05086c2937cdb6f6ee6c239bee4a8b965efe958849cba"
+        ],
+        "callsHash": "0xe2c15c2e2286aa508b83db73407ae2034c2a5e7f2738e1abcaeadbfa44708809",
+        "intentStructHash": "0xb0c68042dfa5d527d15be3760a33b2df39c03ed6a0737ec63224ee0217dbb807",
+        "domainSeparator": "0x3ce1c4ec3788e676e844801346ac3ba838a13b6477d35d8822fa34639a4e40cf",
+        "digest": "0xb0426a1287b3c3853cf38893c5caa01ea7dcf13d290fbe940a2b8143d2d6c508"
+      }
+    },
+    "boundary": {
+      "calls": [
+        {
+          "target": "0x000000000000000000000000000000000000a101",
+          "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "data": "0x1234"
+        }
+      ],
+      "manifest": {
+        "account": "0x000000000000000000000000000000000000a001",
+        "agent": "0x000000000000000000000000000000000000a003",
+        "chainId": "31337",
+        "callsHash": "0x92114c36dfb561358516650ef5e493c8ddd9b99d662754b4b713b328ccac59e3",
+        "inputToken": "0x000000000000000000000000000000000000a004",
+        "maxInputAmount": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "outputToken": "0x000000000000000000000000000000000000a005",
+        "minOutputAmount": "115792089237316195423570985008687907853269984665640564039457584007913129639934",
+        "recipient": "0x000000000000000000000000000000000000a006",
+        "approvalToken": "0x000000000000000000000000000000000000a004",
+        "approvalSpender": "0x000000000000000000000000000000000000a007",
+        "maxFinalAllowance": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "nonce": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "validAfter": "281474976710654",
+        "validUntil": "281474976710655",
+        "allowBatch": false
+      },
+      "expected": {
+        "callStructHashes": [
+          "0x9d44b51b7892432baf4adc822473f8217382297ea051de371b77322038c5f4e9"
+        ],
+        "callsHash": "0x92114c36dfb561358516650ef5e493c8ddd9b99d662754b4b713b328ccac59e3",
+        "intentStructHash": "0xd69fc54a5b7704b346597c700952a8bd1b5168f4db1d9eacf7b22410e753f2b9",
+        "domainSeparator": "0x3ce1c4ec3788e676e844801346ac3ba838a13b6477d35d8822fa34639a4e40cf",
+        "digest": "0xf07d3103e0ffc9988ce95f6b5f3169805c3a400269005ef8d9978f07eec07c9c"
+      }
+    },
+    "negative": {
+      "emptyCallsHash": "0xbc773c7d3e6e60a7ccaa29208f2ef3aa86fe273271dec70f60866a6c8c908762",
+      "reorderedCallsHash": "0x16cf59d74f2b91a12dd831a75e64a20a0a1a00a2c6ad6ca12467aea274e813da",
+      "reorderedDigest": "0x0d57acec09d73913609383a706d541964f3cac78165facc2455b668d763ff24e",
+      "differentChainDomainSeparator": "0x18afb7b740f516bf60a9a8ed1ec2132700a65dfb6df5a6411912869d8b16d37f",
+      "differentAccountDomainSeparator": "0x7b67601b6fe834139a010375222e1bac685c776c7aeb379e6699603eea05f331",
+      "wrongVersionDigest": "0xebd1ddc4e14abe94914b1c43eb2014f703bf1e7a676ca624409bc592ab7e7a88"
+    }
+  },
+  "v2": {
+    "single": {
+      "calls": [
+        {
+          "target": "0x000000000000000000000000000000000000a101",
+          "value": "7",
+          "data": "0x1234",
+          "operation": 0
+        }
+      ],
+      "policy": {
+        "module": 3,
+        "assets": [],
+        "allowances": [],
+        "nativeConstraint": {
+          "maxSpend": "123",
+          "minFinalBalance": "4"
+        },
+        "moduleData": "0x"
+      },
+      "manifest": {
+        "version": 2,
+        "account": "0x000000000000000000000000000000000000a001",
+        "owner": "0x000000000000000000000000000000000000a002",
+        "agent": "0x000000000000000000000000000000000000a003",
+        "chainId": "31337",
+        "callsHash": "0x22f2e5945d94b0485a0f167d4d03ffacfad9cddbfc28c5447c442a3be133d492",
+        "policyHash": "0xa802d4c18c18f69a16293a4c2b1a514e6647b56db22e6160f1ccdaf7736d647f",
+        "nonce": "42",
+        "validAfter": "1000",
+        "validUntil": "2000",
+        "allowBatch": false,
+        "evidenceMode": 1
+      },
+      "expected": {
+        "callStructHashes": [
+          "0x4fd93b41955719ed62fc3d1c3507e2d7bd859128e18b27826c4501fc02289934"
+        ],
+        "callsHash": "0x22f2e5945d94b0485a0f167d4d03ffacfad9cddbfc28c5447c442a3be133d492",
+        "intentStructHash": "0x32392231c198059bfed2ad3f2eff01701b15b356571d79b3d44e96d7bc207362",
+        "domainSeparator": "0x5f48d8d22dd8ca502356c4aa25bed525eee6ad0b249b3f3aec88cbbbedbb833c",
+        "digest": "0x819906e336e7c1c81088aa5cbe0db085a72d5269c51a3366b979509e465f71c5",
+        "policyHash": "0xa802d4c18c18f69a16293a4c2b1a514e6647b56db22e6160f1ccdaf7736d647f"
+      }
+    },
+    "multi": {
+      "calls": [
+        {
+          "target": "0x000000000000000000000000000000000000a101",
+          "value": "7",
+          "data": "0x1234",
+          "operation": 0
+        },
+        {
+          "target": "0x000000000000000000000000000000000000a102",
+          "value": "0",
+          "data": "0xdeadbeef",
+          "operation": 0
+        }
+      ],
+      "policy": {
+        "module": 3,
+        "assets": [],
+        "allowances": [],
+        "nativeConstraint": {
+          "maxSpend": "123",
+          "minFinalBalance": "4"
+        },
+        "moduleData": "0x"
+      },
+      "manifest": {
+        "version": 2,
+        "account": "0x000000000000000000000000000000000000a001",
+        "owner": "0x000000000000000000000000000000000000a002",
+        "agent": "0x000000000000000000000000000000000000a003",
+        "chainId": "31337",
+        "callsHash": "0x86b5d794dfc704cf65c718edba2ef2aee097a87f4e10b2c9e90233ae6251d36d",
+        "policyHash": "0xa802d4c18c18f69a16293a4c2b1a514e6647b56db22e6160f1ccdaf7736d647f",
+        "nonce": "42",
+        "validAfter": "1000",
+        "validUntil": "2000",
+        "allowBatch": true,
+        "evidenceMode": 1
+      },
+      "expected": {
+        "callStructHashes": [
+          "0x4fd93b41955719ed62fc3d1c3507e2d7bd859128e18b27826c4501fc02289934",
+          "0x7f947c2a2fa11cf820db021e99ed0474018d0dd7ad1de18d1e64b5cc7780b0f3"
+        ],
+        "callsHash": "0x86b5d794dfc704cf65c718edba2ef2aee097a87f4e10b2c9e90233ae6251d36d",
+        "intentStructHash": "0x6a0f0a2dd53bdd47bca6d51bec62bdab92e5665018fb1b56f465ed2b7b2c35f5",
+        "domainSeparator": "0x5f48d8d22dd8ca502356c4aa25bed525eee6ad0b249b3f3aec88cbbbedbb833c",
+        "digest": "0xd9d6116d8bc72255727ef289510817af4c23bd8d6e17e1e9a347938cc1e4753f",
+        "policyHash": "0xa802d4c18c18f69a16293a4c2b1a514e6647b56db22e6160f1ccdaf7736d647f"
+      }
+    },
+    "boundary": {
+      "calls": [
+        {
+          "target": "0x000000000000000000000000000000000000a101",
+          "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "data": "0x1234",
+          "operation": 0
+        }
+      ],
+      "policy": {
+        "module": 3,
+        "assets": [],
+        "allowances": [],
+        "nativeConstraint": {
+          "maxSpend": "123",
+          "minFinalBalance": "4"
+        },
+        "moduleData": "0x"
+      },
+      "manifest": {
+        "version": 2,
+        "account": "0x000000000000000000000000000000000000a001",
+        "owner": "0x000000000000000000000000000000000000a002",
+        "agent": "0x000000000000000000000000000000000000a003",
+        "chainId": "31337",
+        "callsHash": "0x80210528f54add842c21f0e6b3021de8c15d72a05ec181ddc0128b2cc798b4e0",
+        "policyHash": "0xa802d4c18c18f69a16293a4c2b1a514e6647b56db22e6160f1ccdaf7736d647f",
+        "nonce": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "validAfter": "281474976710654",
+        "validUntil": "281474976710655",
+        "allowBatch": false,
+        "evidenceMode": 1
+      },
+      "expected": {
+        "callStructHashes": [
+          "0x4326feb7f10ec0c062f3d28e9a2082bbd943419125ba4f0cf4cd44fc155c94e6"
+        ],
+        "callsHash": "0x80210528f54add842c21f0e6b3021de8c15d72a05ec181ddc0128b2cc798b4e0",
+        "intentStructHash": "0xd099c8dfa637d7515897e0b7bb4102304562116b2fb774dfcf52b7c194e39735",
+        "domainSeparator": "0x5f48d8d22dd8ca502356c4aa25bed525eee6ad0b249b3f3aec88cbbbedbb833c",
+        "digest": "0x5ba4d8454edcb99ff806f12bdcc29f62c95e9f0e1099168282f0e491a3c32ff6",
+        "policyHash": "0xa802d4c18c18f69a16293a4c2b1a514e6647b56db22e6160f1ccdaf7736d647f"
+      }
+    },
+    "negative": {
+      "emptyCallsHash": "0xbc773c7d3e6e60a7ccaa29208f2ef3aa86fe273271dec70f60866a6c8c908762",
+      "reorderedCallsHash": "0xb00814a84529d8f9cc5d6f7b5d2e151854b6101c17e4f6485b4d61277021498f",
+      "reorderedDigest": "0x1967c4380f817e45e07582d74a66728342f03c374f3111c821f6dc1e935d5d6e",
+      "differentChainDomainSeparator": "0x3e5e0ba29d96b8d3784ecfbd63117fc0c59a3b4502fcb86617924635c177a379",
+      "differentAccountDomainSeparator": "0xbdc02ea7598a8769ba111eab88c7640585ca0c48605be9e7821e42610cf8f40c",
+      "wrongVersionDigest": "0x8eb3155dc4dd7ba440f0dd13429c23818477c7fb71de1a9db745e54b93a23656"
+    }
+  },
+  "v3": {
+    "inherits": "v2",
+    "single": {
+      "callStructHashes": [
+        "0x4fd93b41955719ed62fc3d1c3507e2d7bd859128e18b27826c4501fc02289934"
+      ],
+      "callsHash": "0x22f2e5945d94b0485a0f167d4d03ffacfad9cddbfc28c5447c442a3be133d492",
+      "intentStructHash": "0x32392231c198059bfed2ad3f2eff01701b15b356571d79b3d44e96d7bc207362",
+      "domainSeparator": "0x5f48d8d22dd8ca502356c4aa25bed525eee6ad0b249b3f3aec88cbbbedbb833c",
+      "digest": "0x819906e336e7c1c81088aa5cbe0db085a72d5269c51a3366b979509e465f71c5",
+      "policyHash": "0xa802d4c18c18f69a16293a4c2b1a514e6647b56db22e6160f1ccdaf7736d647f"
+    },
+    "multi": {
+      "callStructHashes": [
+        "0x4fd93b41955719ed62fc3d1c3507e2d7bd859128e18b27826c4501fc02289934",
+        "0x7f947c2a2fa11cf820db021e99ed0474018d0dd7ad1de18d1e64b5cc7780b0f3"
+      ],
+      "callsHash": "0x86b5d794dfc704cf65c718edba2ef2aee097a87f4e10b2c9e90233ae6251d36d",
+      "intentStructHash": "0x6a0f0a2dd53bdd47bca6d51bec62bdab92e5665018fb1b56f465ed2b7b2c35f5",
+      "domainSeparator": "0x5f48d8d22dd8ca502356c4aa25bed525eee6ad0b249b3f3aec88cbbbedbb833c",
+      "digest": "0xd9d6116d8bc72255727ef289510817af4c23bd8d6e17e1e9a347938cc1e4753f",
+      "policyHash": "0xa802d4c18c18f69a16293a4c2b1a514e6647b56db22e6160f1ccdaf7736d647f"
+    },
+    "boundary": {
+      "callStructHashes": [
+        "0x4326feb7f10ec0c062f3d28e9a2082bbd943419125ba4f0cf4cd44fc155c94e6"
+      ],
+      "callsHash": "0x80210528f54add842c21f0e6b3021de8c15d72a05ec181ddc0128b2cc798b4e0",
+      "intentStructHash": "0xd099c8dfa637d7515897e0b7bb4102304562116b2fb774dfcf52b7c194e39735",
+      "domainSeparator": "0x5f48d8d22dd8ca502356c4aa25bed525eee6ad0b249b3f3aec88cbbbedbb833c",
+      "digest": "0x5ba4d8454edcb99ff806f12bdcc29f62c95e9f0e1099168282f0e491a3c32ff6",
+      "policyHash": "0xa802d4c18c18f69a16293a4c2b1a514e6647b56db22e6160f1ccdaf7736d647f"
+    }
+  }
+}
