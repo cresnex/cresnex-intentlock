@@ -2,9 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  decodeFunctionData,
   encodeAbiParameters,
+  encodeFunctionData,
   isAddress,
   keccak256,
+  parseAbi,
   parseAbiParameters,
   stringToHex,
   type Address,
@@ -28,8 +31,16 @@ import { canUseSignedPackage, signedPackageSnapshot } from "@/lib/v2SignedPackag
 
 import { validateV2Draft } from "@/lib/v2DraftValidation";
 import { parseUint256 } from "@/lib/intentV2";
+import { getUniswapV3MarketConfig } from "@/lib/marketConfig";
+import { createUniswapV3ExactInputSingle } from "../../sdk/dist/adapters/uniswapV3.js";
 
 const zero = "0x0000000000000000000000000000000000000000" as Address;
+const uniswapV3Abi = parseAbi([
+  "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 deadline,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
+]);
+const swapRouter02Abi = parseAbi([
+  "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
+]);
 const asAddress = (value: string) => isAddress(value) ? value : zero;
 const asHex = (value: string) => /^0x([0-9a-fA-F]{2})*$/.test(value) ? value as Hex : "0x";
 const asBytes4 = (value: string) => /^0x[0-9a-fA-F]{8}$/.test(value) ? value as Hex : "0x00000000";
@@ -81,6 +92,12 @@ export function V2IntentLab() {
   const [tokenId, setTokenId] = useState("0");
   const [nftStandard, setNftStandard] = useState<1 | 2>(1);
   const [selector, setSelector] = useState("0x00000000");
+  const [uniswapPreset, setUniswapPreset] = useState(false);
+  const [swapAmountIn, setSwapAmountIn] = useState("500000000000000");
+  const [swapAmountOutMinimum, setSwapAmountOutMinimum] = useState("1000");
+  const [swapFee, setSwapFee] = useState("3000");
+  const [swapDeadline, setSwapDeadline] = useState("");
+  const [swapScenario, setSwapScenario] = useState<"compliant" | "excessive-input" | "wrong-recipient">("compliant");
   const [packageValue, setPackageValue] = useState<SignedIntentPackageV2 | null>(null);
   const [signatureStale, setSignatureStale] = useState(false);
   const [status, setStatus] = useState("");
@@ -106,8 +123,38 @@ export function V2IntentLab() {
     let assets: AssetConstraint[] = [];
     let allowances: PolicyV2["allowances"] = [];
     let moduleData: Hex = "0x";
+    let generatedCallData = asHex(calldata);
 
-    if (module === PolicyModule.Transfer) {
+    if (module === PolicyModule.Swap && uniswapPreset) {
+      const routerVersion = getUniswapV3MarketConfig(chainId)?.routerVersion ?? "swapRouter";
+      const generated = createUniswapV3ExactInputSingle({
+        account,
+        router: target,
+        tokenIn: token,
+        tokenOut: other,
+        recipient: receiver,
+        fee: Number(swapFee),
+        deadline: number(swapDeadline),
+        amountIn: number(swapAmountIn),
+        amountOutMinimum: number(swapAmountOutMinimum),
+        maxAmountIn: max,
+        minAmountOut: min,
+        routerVersion,
+      });
+      assets = [...generated.policy.assets];
+      allowances = [...generated.policy.allowances];
+      moduleData = generated.policy.moduleData;
+      generatedCallData = generated.call.data;
+      if (swapScenario !== "compliant") {
+        const abi = routerVersion === "swapRouter02" ? swapRouter02Abi : uniswapV3Abi;
+        const decoded = decodeFunctionData({ abi, data: generatedCallData });
+        const [params] = decoded.args;
+        const invalidParams = swapScenario === "excessive-input"
+          ? { ...params, amountIn: max + 1n }
+          : { ...params, recipient: receiver.toLowerCase() === account.toLowerCase() ? (wallet ?? zero) : account };
+        generatedCallData = encodeFunctionData({ abi, functionName: "exactInputSingle", args: [invalidParams] });
+      }
+    } else if (module === PolicyModule.Transfer) {
       assets = [asset(token, max, receiver, 0n)];
       moduleData = encodeAbiParameters(
         parseAbiParameters("address,address,uint256,bool,address,bytes4"),
@@ -186,7 +233,7 @@ export function V2IntentLab() {
     const calls = [{
       target,
       value: 0n,
-      data: asHex(calldata),
+      data: generatedCallData,
       operation: 0 as const,
     }];
     if (module === PolicyModule.Batch && isAddress(secondTarget)) {
@@ -204,8 +251,9 @@ export function V2IntentLab() {
       return { calls: [], policy: { module, assets: [], allowances: [], nativeConstraint: { maxSpend: 0n, minFinalBalance: 0n }, moduleData: "0x" as Hex }, error: error instanceof Error ? error.message : "Invalid draft" };
     }
   }, [
-    module, callTarget, primary, secondary, auxiliary, recipient, calldata, secondTarget,
-    secondCalldata, maximum, minimum, tokenId, nftStandard, selector, nonce, chainId, agent,
+    module, uniswapPreset, swapAmountIn, swapAmountOutMinimum, swapFee, swapDeadline, swapScenario,
+    callTarget, primary, secondary, auxiliary, recipient, calldata, secondTarget, secondCalldata,
+    maximum, minimum, tokenId, nftStandard, selector, nonce, chainId, agent, wallet,
   ]);
 
   const invalidateSignedPackage = useCallback(() => {
@@ -237,6 +285,16 @@ export function V2IntentLab() {
   async function sign() {
     if (!wallet || !accountV2Address || !isAddress(agent) || draft.error) { setStatus(draft.error ?? "Connect an owner wallet and configure the account"); return; }
     const now = Math.floor(Date.now() / 1000);
+    let validUntil = now + 3600;
+    if (module === PolicyModule.Swap && uniswapPreset
+      && getUniswapV3MarketConfig(chainId)?.routerVersion === "swapRouter02") {
+      const deadline = number(swapDeadline);
+      if (deadline <= BigInt(now) || deadline > (1n << 48n) - 1n) {
+        setStatus("SwapRouter02 deadline must be in the future and fit the signed uint48 validity window.");
+        return;
+      }
+      validUntil = Number(deadline);
+    }
     const manifest = {
       version: 2 as const,
       account: accountV2Address,
@@ -247,7 +305,7 @@ export function V2IntentLab() {
       policyHash: hashPolicyV2(draft.policy),
       nonce,
       validAfter: now,
-      validUntil: now + 3600,
+      validUntil,
       allowBatch: draft.calls.length > 1,
       evidenceMode: 1 as const,
     };
@@ -336,6 +394,28 @@ export function V2IntentLab() {
     URL.revokeObjectURL(link.href);
   }
 
+  function loadUniswapPreset() {
+    const market = getUniswapV3MarketConfig(chainId);
+    invalidateSignedPackage();
+    setModule(PolicyModule.Swap);
+    setUniswapPreset(true);
+    setCallTarget(market?.router ?? "");
+    setPrimary(market?.tokenIn.address ?? "");
+    setSecondary(market?.tokenOut.address ?? "");
+    setRecipient(wallet ?? "");
+    setMaximum("1000000000000000");
+    setMinimum("1000");
+    setSwapAmountIn("500000000000000");
+    setSwapAmountOutMinimum("1000");
+    setSwapFee(String(market?.defaultFee ?? 3000));
+    setSwapDeadline(String(Math.floor(Date.now() / 1000) + 900));
+    setSwapScenario("compliant");
+    setCalldata("0x");
+    setStatus(market?.router
+      ? `${market.label} Uniswap V3 preset loaded. Verify the router and token addresses before signing.`
+      : `${market?.label ?? "Unsupported network"}: configure the local router and token addresses.`);
+  }
+
   async function importFile(file?: File) {
     if (!file) return;
     try {
@@ -350,6 +430,7 @@ export function V2IntentLab() {
   }
 
   const configured = Boolean(accountV2Address);
+  const marketConfig = getUniswapV3MarketConfig(chainId);
   const canSign = configured && wallet && !draft.error;
   const canExecute = Boolean(
     packageUsable && packageValue && wallet?.toLowerCase() === packageValue.manifest.agent.toLowerCase(),
@@ -362,8 +443,17 @@ export function V2IntentLab() {
       <h2>Build, verify, and simulate v2</h2>
       <p className="muted">Every package binds complete calls and policy bytes. Imported JSON is rejected if either canonical hash differs.</p>
       {!configured && <p className="error-note">Connect a verified V2 deployment before signing or submitting packages. See the deployment setup panel above for the required public configuration.</p>}
+      <div className="policy">
+        <span>Market verification network <strong>{marketConfig?.label ?? `Unsupported chain ${chainId}`}</strong></span>
+        <span>Router format <strong>{marketConfig?.routerVersion === "swapRouter02" ? "SwapRouter02 · 0x04e45aaf · outer intent deadline" : "SwapRouter · 0x414bf389 · tuple deadline"}</strong></span>
+        <span>Exact call target <strong>{marketConfig?.router ?? "Configure a local router"}</strong></span>
+        <span>Token pair <strong>{marketConfig?.tokenIn.address ?? "WETH address required"} → {marketConfig?.tokenOut.address ?? "USDC address required"}</strong></span>
+      </div>
+      <div className="control-row">
+        <button onClick={loadUniswapPreset}>Load Uniswap V3 Exact-Input Swap preset</button>
+      </div>
       <div className="form-grid">
-        <label>Policy module<select value={module} onChange={(event) => { invalidateSignedPackage(); setModule(Number(event.target.value) as PolicyModule); }}>
+        <label>Policy module<select value={module} onChange={(event) => { invalidateSignedPackage(); setUniswapPreset(false); setModule(Number(event.target.value) as PolicyModule); }}>
           {policyModuleNames.map((name, index) => <option key={name} value={index}>{index} · {name}</option>)}
         </select></label>
         <label>Signed agent<input value={agent} onChange={(event) => { invalidateSignedPackage(); setAgent(event.target.value); }} placeholder="0x…" /></label>
@@ -374,6 +464,19 @@ export function V2IntentLab() {
         <label>Recipient / beneficiary<input value={recipient} onChange={(event) => { invalidateSignedPackage(); setRecipient(event.target.value); }} placeholder="0x…" /></label>
         <label>Maximum<input value={maximum} onChange={(event) => { invalidateSignedPackage(); setMaximum(event.target.value); }} inputMode="numeric" /></label>
         <label>Minimum / exact boolean<input value={minimum} onChange={(event) => { invalidateSignedPackage(); setMinimum(event.target.value); }} inputMode="numeric" /></label>
+        {module === PolicyModule.Swap && uniswapPreset && <>
+          <label>Uniswap amountIn (token base units)<input value={swapAmountIn} onChange={(event) => { invalidateSignedPackage(); setSwapAmountIn(event.target.value); }} inputMode="numeric" /></label>
+          <label>Calldata amountOutMinimum (token base units)<input value={swapAmountOutMinimum} onChange={(event) => { invalidateSignedPackage(); setSwapAmountOutMinimum(event.target.value); }} inputMode="numeric" /></label>
+          <label>Fee tier<select value={swapFee} onChange={(event) => { invalidateSignedPackage(); setSwapFee(event.target.value); }}>
+            <option value="500">500 · 0.05%</option><option value="3000">3000 · 0.3%</option><option value="10000">10000 · 1%</option>
+          </select></label>
+          <label>Swap deadline (Unix seconds)<input value={swapDeadline} onChange={(event) => { invalidateSignedPackage(); setSwapDeadline(event.target.value); }} inputMode="numeric" /></label>
+          <label>Verification scenario<select value={swapScenario} onChange={(event) => { invalidateSignedPackage(); setSwapScenario(event.target.value as typeof swapScenario); }}>
+            <option value="compliant">Compliant swap</option>
+            <option value="excessive-input">Out of bounds · amountIn exceeds policy</option>
+            <option value="wrong-recipient">Mismatch · recipient differs from policy</option>
+          </select></label>
+        </>}
         {module === PolicyModule.NftPurchase && <>
           <label>Token ID<input value={tokenId} onChange={(event) => { invalidateSignedPackage(); setTokenId(event.target.value); }} /></label>
           <label>NFT standard<select value={nftStandard} onChange={(event) => { invalidateSignedPackage(); setNftStandard(Number(event.target.value) as 1 | 2); }}>
@@ -392,6 +495,14 @@ export function V2IntentLab() {
         <span>{signedSnapshot ? "Signed policy hash" : "Draft policy hash"} <strong>{(signedSnapshot?.policyHash ?? hashPolicyV2(draft.policy)).slice(0, 12)}…</strong></span>
         <span>{signedSnapshot ? "Signed module" : "Draft module"} <strong>{signedSnapshot?.moduleName ?? policyModuleNames[module]}</strong></span>
       </div>
+      {uniswapPreset && module === PolicyModule.Swap && <div className="policy">
+        <span>{packageValue ? "Signed max input" : "Draft max input"} <strong>{maximum}</strong></span>
+        <span>{packageValue ? "Signed minimum output" : "Draft minimum output"} <strong>{minimum}</strong></span>
+        <span>{packageValue ? "Signed fee tier" : "Draft fee tier"} <strong>{swapFee}</strong></span>
+        <span>{packageValue ? "Signed deadline" : "Draft deadline"} <strong>{swapDeadline}</strong></span>
+        <span>{packageValue ? "Signed recipient" : "Draft recipient"} <strong>{recipient || "Not set"}</strong></span>
+        <span>{packageValue ? "Signed router" : "Draft router"} <strong>{callTarget || "Not set"}</strong></span>
+      </div>}
       <div className="control-row">
         <button onClick={() => { const wasSigned = Boolean(packageValue); invalidateSignedPackage(); setNonce(BigInt(Date.now())); setStatus(wasSigned ? "SIGNATURE STALE — RE-SIGN REQUIRED. Fresh draft nonce created." : "Fresh draft nonce created."); }}>New draft nonce</button>
         <button className="primary" disabled={!canSign || signer.isPending} onClick={sign}>Sign v2 package</button>

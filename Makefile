@@ -1,4 +1,4 @@
-.PHONY: fmt build test gas coverage experiments web-install web-check check
+.PHONY: fmt build test gas coverage experiments web-install sdk-check web-check check
 fmt:
 	cd contracts && forge fmt src test script
 build:
@@ -13,6 +13,8 @@ coverage:
 	cd contracts && forge coverage --ir-minimum
 web-install:
 	cd web && npm ci
-web-check:
-	cd web && npm run test:sdk && npm run lint && npm run typecheck && npm run build
-check: fmt build test web-check
+sdk-check:
+	cd sdk && npm run typecheck && npm test && npm run test:exports
+web-check: sdk-check
+	cd web && npm run test:sdk && npm run test:markets && npm run lint && npm run typecheck && npm run build
+check: fmt build test sdk-check web-check

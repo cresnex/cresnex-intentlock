@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AccountConsole } from "./AccountConsole";
 import { ExecutionSimulator } from "./ExecutionSimulator";
 import { IntentBuilder } from "./IntentBuilder";
@@ -21,7 +21,11 @@ const views: Array<[View, string]> = [["overview","Overview"],["policies","Polic
 
 export function IntentLockApp() {
   const [view, setView] = useState<View>("overview");
-  const select = (next: View) => { setView(next); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  useEffect(() => {
+    const target = window.location.hash.slice(1);
+    if (target === "simulator" || target === "evidence") setView(target);
+  }, []);
+  const select = (next: View) => { setView(next); window.history.replaceState(null, "", `/app#${next}`); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const title = views.find(([key]) => key === view)?.[1] ?? "Developer details";
   return <main className="app-shell">
     <nav className="app-topbar"><Link className="brand" href="/"><Image className="brand-logo" src="/brand/cresnex-intentlock-logo.png" width={36} height={36} priority alt="" /><span>Cresnex <b>IntentLock</b></span></Link><div className="nav-actions"><ThemeToggle /><WalletButton /></div></nav>

@@ -18,6 +18,48 @@ Phase 5 keeps v1 and v2 clients explicitly separate. The v2 TypeScript layer mir
 
 Phase 6 introduces three independent academic baseline contracts. They do not share execution code or storage with IntentLock and are never selected by the production research account. The deployment script creates immutable v1/v2 accounts and clearly labelled mocks, then writes public chain metadata after broadcasting. Local smoke checks compare that manifest with deployed owner, funding, oracle, and bytecode state.
 
+The numbered sections below retain the detailed V1 account description as a historical implementation view. The current repository also contains V2 (including Phases 2–4), the V3 CRE-gated subclass, a V2-only TypeScript SDK, and a V2 event subgraph. The mapping below is the current cross-version guide. V1, V2, and V3 are separate deployed bytecode/ABI surfaces; V3 inherits V2 and keeps the V2 manifest and EIP-712 domain.
+
+## Current repository architecture
+
+| Layer | Current implementation | Boundary |
+| --- | --- | --- |
+| V1 account | `contracts/src/CresnexIntentLockAccount.sol`, `IntentTypes.sol`, `ICresnexIntentLock.sol` | Single input/output/allowance policy tuple, EIP-712 domain version 1, external-self-call containment |
+| V2 account | `contracts/src/CresnexIntentLockAccountV2.sol`, `IntentTypesV2.sol`, `ICresnexIntentLockV2.sol` | Bounded asset and allowance arrays, signed module policy, policy violation codes, successful payment registries, immutable Phase 4 validator |
+| V3 research account | `contracts/src/CresnexIntentLockAccountV3.sol`, `contracts/src/cre/` | Inherits V2 execution and schema; consumes a CRE verdict before V2 execution. It is an additional execution gate, not a new manifest version |
+| Policy validation | `contracts/src/policies/Phase4PolicyValidator.sol` | Immutable, stateless validator deployed by the V2 constructor; validates shapes, exact module calls, and specialized outcomes; does not execute target calls or accept a user-selected validator address |
+| V2 SDK | `sdk/src/` | Typed V2 types, canonical hashing, package validation, signing/submission, and receipt/evidence decoding using its generated V2 ABI |
+| Browser clients | `web/lib/intent.ts`, `intentV2.ts`, `contracts.ts` and V1/V2 components | Separate V1 and V2 schemas/ABIs and flows; V1 legacy builder and V2 lab do not fall back between domains |
+| Event index | `subgraph/` | Indexes V2 `IntentViolation` records and agent history; it does not index V1 events |
+| ABI handoff | `shared/abi/` | Foundry-generated V1 and V2 artifact JSON; SDK maintains a generated V2 ABI in `sdk/src/abi.ts`, while the browser declares viem ABIs in `web/lib/contracts.ts` |
+| Baselines | `contracts/src/baselines/` | Three independent comparison accounts, only used in academic evaluation; not inherited or selected by IntentLock accounts |
+
+V2’s policy hashes commit to the complete asset and allowance arrays, native constraints, module enum, and module data. Phase 3 replay/budget state is checked inside isolated validation and committed by `_recordSuccessfulPolicy` only after the inner self-call succeeds. That arrangement keeps failed target state and failed policy bookkeeping rolled back together, while the outer frame still retains the consumed intent nonce and policy-violation evidence. Ordinary target failures emit `ExecutionFailed` and do not add a strike; authenticated `PolicyViolation` errors add strikes and may quarantine the agent. V1 classifies any isolated-frame revert as a strike, so its EBAQ behavior is intentionally different.
+
+`Phase4PolicyValidator` is a validation helper, not a signature verifier or an authority boundary. The account authenticates the signer and signed commitments. The validator is constructed internally, held as an immutable, and has no mutable storage. Its methods receive the signed policy/calls and the account context; module target addresses are policy data to validate, not addresses used to select a validator or dispatch execution. V2 still performs stateful replay/budget accounting, generic balance and allowance measurements, target calls, and evidence handling itself.
+
+## Four-algorithm architecture mapping
+
+| Algorithm | On-chain implementation | Off-chain mirror | Key verification suites |
+| --- | --- | --- | --- |
+| **SIVA — Signature-Bound Intent & Call Verification** | V1 `hashExecutionCall`, `hashCalls`, `hashIntent`, `_authenticate`; V2 equivalents and `phase4Validator.validateShape`. Account/agent/chain/time/call/policy commitments are checked before nonce consumption. | V1 `web/lib/intent.ts`; V2 `sdk/src/hashes.ts`, `sdk/src/validation.ts`, `web/lib/intentV2.ts`; version-specific ABIs | V1/V2 account unit tests for signature, domain, schema and call binding; SDK Solidity-vector tests; `web/lib/intentV2.test.ts` and security tests |
+| **Replay Protection — single-use nonce and stateful registries** | V1/V2 `usedNonces`; V2 `cancelNonce`, treasury reference and epoch spend mappings, payroll payment/period mappings, subscription cancellation/count/period mappings; V3 CRE verdict key consumption in `CREIntentRiskConsumer` | SDK normalization and submission preserve the signed nonce and V2 tuple; clients do not substitute V1 schema | Account unit tests for nonce reuse/cancellation; `contracts/test/invariant/*`; V2 Phase 4/payment tests; CRE consumer and V3 tests |
+| **OBER — isolated execution and outcome rollback** | V1/V2 `executeIntent` authenticates then marks nonce used and calls `address(this).call`; `executeIsolated` is `onlySelf`; bounded ordinary calls, measured balance/allowance outcomes, and Phase 4 specialized outcome validation revert only the inner frame | SDK simulation is advisory; on-chain checks remain authoritative | V1/V2 unit and fuzz tests; `contracts/test/invariant/*`; Phase 4 and DeFi/payment suites |
+| **EBAQ — evidence, strikes, quarantine, recovery** | V1 outer failure handler stores `ViolationRecord`, increments strikes on any inner revert, and quarantines at threshold. V2 records structured policy violations and strikes only those; target-call failures emit `ExecutionFailed`. Owner controls include reset, unquarantine, and agent removal/revocation | V2 SDK receipt decoder returns distinct executed, policy-violation, execution-failed, or reverted outcomes; web evidence timeline and subgraph consume V2 codes/evidence hashes | V1/V2 unit and invariant tests for rollback/evidence/quarantine; SDK receipt tests; `web/lib/v2SignedPackageState.test.ts`; subgraph mapping is generated from V2 ABI |
+
+The algorithm names are architectural groupings, not four isolated libraries. SIVA and replay checks occur in the account entry flow; OBER spans the outer and inner EVM frames; EBAQ consumes the inner revert result in the durable outer frame. Phase 4’s validator participates in signed-policy validation and OBER postconditions, but it does not perform EIP-712 recovery. Replay protection also includes successful-payment registries that are distinct from the intent nonce.
+
+## Audit observations and known synchronization boundaries
+
+- No `delegatecall` appears in the V1/V2/V3 account execution paths. The isolation boundary is the guarded external self-call plus `onlySelf` on `executeIsolated` in V1 and V2. V3 routes through inherited V2 execution.
+- Nonces are read in `_authenticate` and set immediately after it returns, before the external self-call. Authentication failures therefore revert before nonce mutation or EBAQ updates. An authenticated inner failure returns normally from the outer method, preserving the nonce and applicable evidence.
+- V1, V2, and V3 are not interchangeable schemas. V1 uses the single tuple and EIP-712 version `1`; V2 uses `IntentTypesV2`, policy commitments, and EIP-712 version `2`; V3 inherits that exact V2 domain and manifest. There is no automatic domain fallback in the SDK or V2 frontend path.
+- The Solidity artifacts under `shared/abi/` are generated handoff snapshots. The SDK ABI is generated from the compiled V2 artifact. `web/lib/contracts.ts` is handwritten viem ABI source, so ABI updates require reviewing that file alongside the generated artifacts and frontend consumers.
+- The subgraph source is V2-specific and stores event evidence fields; it is an index, not the contract’s authoritative `ViolationRecord` store. Indexer availability and freshness are therefore external observations.
+- Academic baselines under `contracts/src/baselines/` are independent implementations. SCOPE versions under `contracts/research/` are research candidates and should not be confused with the deployed V2/Phase 4 account.
+
+No storage layout, external selector, policy schema, or ABI was changed as part of this documentation alignment.
+
 ## 1. System context
 
 The system separates authority, submission, execution, and observation:

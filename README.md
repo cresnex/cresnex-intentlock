@@ -1,87 +1,54 @@
 # Cresnex IntentLock
 
-Cresnex IntentLock is an experimental research prototype for executing owner-authorized, policy-constrained smart-account intents. It combines signed intent authorization, policy checks, outcome validation, and evidence-based agent controls. It is not approved for production custody.
+Cresnex IntentLock is a security research prototype for owner-authorized, policy-constrained smart-account execution. It combines signed intent authorization, bounded calls, outcome checks, and evidence-based agent controls. It is not audited, production-ready, or intended to custody real assets.
 
-The intended GitHub destination is the **private** organization repository `cresnex/cresnex-intentlock`. That repository does not yet exist. No remote is configured in this checkout, and no GitHub repository or remote has been created.
+Repository: [github.com/cresnex/cresnex-intentlock](https://github.com/cresnex/cresnex-intentlock) · License: MIT.
 
-## Research mechanisms
+## Repository structure
 
-- **SIVA** — signed-intent validation and authorization, including signer, nonce, domain, and call binding checks.
-- **SCOPE** — policy and spending-constraint evaluation. SCOPE v1.2 is an experimental candidate; its measured gas advantage applies only to the documented matched cold Swap workload with eight asset-constraint entries involving three distinct token contracts, six entries referencing the same filler token. Other workloads may regress.
-- **OBER** — execution-outcome binding and rollback when required postconditions fail.
-- **EBAQ** — evidence-based agent strike and quarantine behavior following policy violations.
+| Path | Purpose |
+| --- | --- |
+| `contracts/` | Solidity accounts, immutable policy validator, mocks, deployment scripts, and Foundry suites |
+| `sdk/` | Internal TypeScript SDK for V2 typed data, package validation, submission, and receipt decoding |
+| `web/` | Next.js V1/V2 dashboard and research demonstrations |
+| `x402-demo/` | Separate Express x402 payment demonstration |
+| `subgraph/` | V2 event indexer for violation evidence and agent history |
+| `cre/` | Chainlink CRE risk workflow and V3 research integration |
+| `shared/` | ABI snapshots, deployment records, and cross-language test vectors |
+| `specs/` | Feature specifications, including the Agentic Markets Uniswap work |
+| `docs/archive/` | Prior reports, evaluation evidence, and research artifacts retained from the baseline |
+| `docs/` | Architecture, security boundaries, schemas, and runbooks |
 
-These names describe the project implementation and research organization. They do not imply formal verification or production assurance. See the reports under [`docs/security/`](docs/security/) and the Phase 1 research package under [`docs/research/`](docs/research/).
+## Current architecture
 
-## Repository map
+`CresnexIntentLockAccount` (V1) and `CresnexIntentLockAccountV2` are separate, non-upgradeable accounts with distinct EIP-712 domains and ABIs. V2 adds bounded asset and allowance arrays, twelve policy modules, ERC-4626-shaped deposit/withdrawal checks, controlled yield-rebalance outcomes, and successful treasury, payroll, and subscription registries. Its immutable `Phase4PolicyValidator` checks policy shape and postconditions; the account authenticates, consumes nonces, executes through an external self-call, and retains policy-violation evidence. V3 is a research subclass that adds a CRE verdict gate while preserving the V2 intent schema.
 
-- `contracts/` — Solidity accounts, validators, libraries, deployment scripts, Foundry tests, and experimental SCOPE candidates.
-- `sdk/` — internal TypeScript SDK release candidate `@cresnex/intentlock@0.0.1-rc.0`.
-- `web/` — Next.js research and demonstration frontend.
-- `scripts/` — local validation and research analysis scripts.
-- `shared/`, `subgraph/`, `cre/`, `x402-demo/` — supporting integration and demonstration projects.
-- `docs/research/`, `docs/security/`, `audit-evidence/`, `phase1-evidence/`, `paper-artifacts/` — reports, research records, and evaluation evidence. Frozen Phase 1 files carry manifests and must not be rewritten by routine demo runs.
+The SDK and browser V2 flow use V2 typed data. The subgraph indexes V2 violations. The x402 demo and CRE workflow are separate integration demonstrations; their live external integrations are not equivalent to a production deployment. See [the architecture](docs/architecture.md), [the EIP-712 schema](docs/eip712-schema.md), and [security limitations](SECURITY.md).
 
-Snapshot inventory and integrity records are [`SNAPSHOT_APPROVED_FILES.txt`](SNAPSHOT_APPROVED_FILES.txt), [`SNAPSHOT_SHA256SUMS.json`](SNAPSHOT_SHA256SUMS.json), [`SNAPSHOT_SOURCE_COMPARISON.json`](SNAPSHOT_SOURCE_COMPARISON.json), and [`SNAPSHOT_REDACTIONS.json`](SNAPSHOT_REDACTIONS.json). The approved file list is explicit; review it before any later staging. The original freeze manifests reference generated SDK outputs and caches intentionally omitted from this source snapshot, so their copied-file verification is partial; see the readiness report.
+## Quickstart
 
-This sanitized source snapshot intentionally contains no Git metadata or commit history. Solidity library sources are vendored at the recorded revisions in [`DEPENDENCIES.md`](DEPENDENCIES.md); the original `.gitmodules` file is not part of this flattened snapshot.
-
-## Prerequisites
-
-Use the toolchain versions declared in each package and the recorded research toolchain. The main Solidity suite uses Foundry with Solidity 0.8.26, optimizer enabled at 200 runs and IR compilation. The SDK requires Node.js 22 or newer and npm. The frontend is a separate Node.js package. Check each package's lockfile before installing dependencies. Local testing should use offline dependencies where available; no wallet secret or production RPC credential is needed for unit or in-process EVM tests.
-
-## Local setup and validation
-
-From this repository root:
+Use Node.js 22 or newer, Foundry, and dependencies already available in each package. From the repository root:
 
 ```bash
-cd contracts
-forge build --offline
-forge test --offline
-cd ../sdk
-npm ci --ignore-scripts --offline
-npm run typecheck
-npm test
-npm run test:exports
-cd ../web
-npm ci --ignore-scripts --offline
-npm run typecheck
-npm run lint
-npm run test:sdk
-npm run build
+forge test --root contracts
+cd sdk && npm ci && npm test && npm run typecheck
+cd ../web && npm ci && npm run test:sdk && npm run lint && npm run typecheck && npm run build
 ```
 
-The clean npm install commands require the exact locked packages to be present in the local npm cache. If they are not, do not silently switch to a public registry; follow the project's approved dependency process. The repository also contains tests and research scripts that use Python and Foundry. Inspect a script before running it because some research or demo scripts write evidence logs.
+The SDK and web packages currently track `package-lock.json`, so use `npm ci` for reproducible installs. `make check` runs formatting, contract build/tests, SDK checks, and frontend checks. Some project scripts write artifacts or logs; inspect the target before running them when preserving a clean tree matters. Local contract tests use mocks and do not require funded wallets or a live RPC endpoint.
 
-## CRE configuration
+## Continuity Track
 
-Deployment-specific CRE endpoint configurations are intentionally omitted. Start from [`cre/intentlock-risk/config.example.json`](cre/intentlock-risk/config.example.json), obtain approved endpoint and receiver settings through the project owner, and create local `config.staging.json` or `config.production.json` files. Those concrete filenames are ignored by Git. Do not commit access-bearing endpoint URLs or credentials.
+This repository contains substantial work predating ETHGlobal Agentic Markets. The existing account, SDK, dashboard, x402 demonstration, CRE integration, subgraph, and research records are the baseline. The new Uniswap V3 integration validates classic `SwapRouter` calldata (`0x414bf389`) and Base Sepolia `SwapRouter02` calldata (`0x04e45aaf`) against the V2 swap policy, then checks measured token balance deltas inside the isolated execution frame.
 
-The previously recorded Phase 1 baseline was 706 Solidity tests passing (two skipped), 43 SDK assertions, 61 frontend checks, and 32 local Anvil scenario groups with 36 actual receipts. Those are historical recorded results; reproduce them with the archived commands and evidence before citing them as a fresh run. Formal verification was **NOT RUN**.
+- [Selector and tuple validation in `Phase4PolicyValidator`](contracts/src/policies/Phase4PolicyValidator.sol#L378-L442)
+- [Pre-call snapshots and post-call balance-delta enforcement in V2](contracts/src/CresnexIntentLockAccountV2.sol#L305-L324) and [the outcome checks](contracts/src/CresnexIntentLockAccountV2.sol#L819-L842)
+- [Continuity boundary and commit history](CONTINUITY.md)
+- [Uniswap V3 calldata and policy specification](specs/agentic-markets-uniswap.md)
+- [Uniswap integration feedback](FEEDBACK.md)
 
-## Phase 1 demonstration
+The pre-existing V2 baseline is recorded at `10eb488` and baseline cleanup at `45756ab`. Agentic Markets additions follow those commits; see [`45756ab..1957155`](https://github.com/cresnex/cresnex-intentlock/compare/45756ab...1957155). The local Uniswap router is a test mock, not a Uniswap deployment. No live Base Sepolia swap is claimed.
 
-The Phase 1 local demo is documented in [`PHASE1-DEMO.md`](PHASE1-DEMO.md) and [`docs/research/phase1-demo-runbook-corrected-v1.md`](docs/research/phase1-demo-runbook-corrected-v1.md). Review its evidence verification instructions before execution. Demo runs rewrite selected logs, so preserve the original sealed snapshot before running it again. Offline demo outcomes and earlier real local Anvil integration receipts are distinct evidence categories.
+## Research status
 
-The measured SCOPE v1.2 comparison is V2: 274,132 gas and SCOPE v1.2: 264,272 gas, a 9,860 gas (3.60%) reduction for the matched workload described above. It is not a general gas guarantee or a matched baseline against another paper.
-
-## Security and limitations
-
-This is an experimental security research prototype, not a production custody system. Production security readiness is **NOT READY**. SCOPE v1.2 is experimental, token semantics and supported-asset assumptions require further validation, and the independent security audit is incomplete. Formal verification is **NOT RUN**. Read [`SECURITY.md`](SECURITY.md), [`docs/security/token-support-policy-v1.md`](docs/security/token-support-policy-v1.md), and [`docs/security/production-security-gap-analysis.md`](docs/security/production-security-gap-analysis.md) before evaluating or extending the system.
-
-No package has been published and no contract deployment is authorized by this repository. Do not put real private keys, seed phrases, API credentials, or funded wallet material in the worktree.
-
-## Preserved research snapshot notes
-
-The pre-handoff README contained this earlier local research summary. It is retained here as historical snapshot information; its counts and archived checks were not rerun as part of repository preparation:
-
-- All work was local; the original repository and earlier research archives were preserved.
-- The previous reading order was `algorithm-improvement-report.md`, `algorithm-security-review.md`, `confirmed-findings.md`, `gas-comparison.csv`, `security-equivalence-matrix.md`, `formal-verification-status.md`, `prior-work-comparison.md`, and `phase1-presentation-results.md`.
-- The experimental implementation is `contracts/research/scope-v1_2/`; controlled measurements and tests are in `contracts/test/evaluation/` and `contracts/test/research/ScopeV12*`.
-- Historical offline EVM run logs remain under `audit-evidence/`. The host-specific runner used at that checkpoint is intentionally omitted from this upload candidate; use the current Foundry commands above for normal local testing.
-- The earlier README identified `audit-evidence/algorithm-matrix-final.log`, `algorithm-matrix-repeat.log`, `deployment-gas-final.log`, and `candidate-after-performance-final.log` as authoritative measurements, with earlier intermediate logs retained for auditability.
-- It recorded 4,723 original files unchanged, the original Git status and HEAD unchanged at that earlier checkpoint, and 2,719 untracked research files. It pointed to `audit-evidence/preservation-check-final.json`, and recorded that ten final check commands returned zero.
-- It also recorded source hashes and compiler template sizes, with account and validator templates within the runtime/initcode size limits checked at that checkpoint.
-- The host-specific report-generation helper is intentionally omitted from this upload candidate. Archived measurement logs and datasets remain; reproducing the report calculations requires a separately reviewed portable analysis script.
-
-These statements describe the earlier frozen research checkpoint. The source development checkout used to prepare this snapshot had a shallow history; this fresh snapshot intentionally carries no Git metadata. [`FINAL_UPLOAD_APPROVAL_REPORT.md`](FINAL_UPLOAD_APPROVAL_REPORT.md) records the current candidate and validation status.
+The contracts are security-critical research code. Formal verification has not been run and the independent security audit is incomplete. Historical test and gas results in archived reports are not fresh verification results. No deployment or package publication is authorized by this repository. Do not place private keys, seed phrases, API credentials, or funded wallet material in the worktree.
