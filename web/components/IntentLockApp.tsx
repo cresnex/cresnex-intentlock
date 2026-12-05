@@ -21,23 +21,32 @@ const views: Array<[View, string]> = [["overview","Overview"],["policies","Polic
 
 export function IntentLockApp() {
   const [view, setView] = useState<View>("overview");
+  const [visitedViews, setVisitedViews] = useState<Set<View>>(() => new Set(["overview"]));
   useEffect(() => {
     const target = window.location.hash.slice(1);
-    if (target === "simulator" || target === "evidence") setView(target);
+    if (target === "simulator" || target === "evidence") {
+      setView(target);
+      setVisitedViews((visited) => new Set(visited).add(target));
+    }
   }, []);
-  const select = (next: View) => { setView(next); window.history.replaceState(null, "", `/app#${next}`); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const select = (next: View) => {
+    setView(next);
+    setVisitedViews((visited) => new Set(visited).add(next));
+    window.history.replaceState(null, "", `/app#${next}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const title = views.find(([key]) => key === view)?.[1] ?? "Developer details";
   return <main className="app-shell">
     <nav className="app-topbar"><Link className="brand" href="/"><Image className="brand-logo" src="/brand/cresnex-intentlock-logo.png" width={36} height={36} priority alt="" /><span>Cresnex <b>IntentLock</b></span></Link><div className="nav-actions"><ThemeToggle /><WalletButton /></div></nav>
     <div className="app-heading"><div><span className="kicker">Base Sepolia security console</span><h1>{title}</h1></div><ProtectionStatus /></div>
     <nav className="workspace-nav" aria-label="Security console">{views.map(([key,label]) => <button className={view === key ? "active" : ""} type="button" key={key} aria-current={view === key ? "page" : undefined} onClick={() => select(key)}>{label}</button>)}<button type="button" className={view === "research" ? "active developer-tab" : "developer-tab"} onClick={() => select("research")}>Developer details</button></nav>
     <div className="workspace">
-      {view === "overview" && <Overview onNavigate={select} />}
-      {view === "policies" && <Policies />}
-      {view === "activity" && <ScreenHeading kicker="Onchain outcomes" title="Security activity" copy="Allowed executions, contained violations, and target failures from the configured V2 deployment."><V2EvidenceTimeline limit={30} title="Activity timeline" /></ScreenHeading>}
-      {view === "evidence" && <Evidence />}
-      {view === "simulator" && <Simulator />}
-      {view === "research" && <Research />}
+      {visitedViews.has("overview") && <div className="workspace-view" hidden={view !== "overview"}><Overview onNavigate={select} /></div>}
+      {visitedViews.has("policies") && <div className="workspace-view" hidden={view !== "policies"}><Policies /></div>}
+      {visitedViews.has("activity") && <div className="workspace-view" hidden={view !== "activity"}><ScreenHeading kicker="Onchain outcomes" title="Security activity" copy="Allowed executions, contained violations, and target failures from the configured V2 deployment."><V2EvidenceTimeline limit={30} title="Activity timeline" /></ScreenHeading></div>}
+      {visitedViews.has("evidence") && <div className="workspace-view" hidden={view !== "evidence"}><Evidence /></div>}
+      {visitedViews.has("simulator") && <div className="workspace-view" hidden={view !== "simulator"}><Simulator /></div>}
+      {visitedViews.has("research") && <div className="workspace-view" hidden={view !== "research"}><Research /></div>}
     </div>
     <nav className="mobile-nav" aria-label="Mobile security console">{views.slice(0,3).map(([key,label]) => <button className={view === key ? "active" : ""} type="button" key={key} onClick={() => select(key)}>{label}</button>)}<details><summary>More</summary><div>{[["evidence","Evidence"],["simulator","Simulator"],["research","Research"]].map(([key,label]) => <button type="button" key={key} onClick={() => select(key as View)}>{label}</button>)}</div></details></nav>
   </main>;
