@@ -27,22 +27,29 @@ type Item = {
 };
 
 const short = (value?: string) => value ? `${value.slice(0, 10)}…${value.slice(-6)}` : "—";
+const EVENT_LOOKBACK_BLOCKS = 50_000n;
+const EVENT_CHUNK_BLOCKS = 5_000n;
 
 export function V2EvidenceTimeline({ limit = 30, title = "V2 security timeline", compact = false, detailed = false }: { limit?: number; title?: string; compact?: boolean; detailed?: boolean }) {
   const client = usePublicClient();
   const [items, setItems] = useState<Item[]>([]);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     if (!client || !accountV2Address) return;
     let active = true;
+    setLoading(true);
+    setError("");
     type Log = { args: Record<string, unknown>; blockNumber: bigint; transactionHash: string; logIndex: number };
     const loadRange = async (fromBlock: bigint, toBlock: bigint, depth = 0): Promise<[Log[], Log[], Log[]]> => {
       try {
-        const executed = await client.getContractEvents({ address: accountV2Address, abi: accountV2Abi, eventName: "IntentExecuted", fromBlock, toBlock });
-        const violated = await client.getContractEvents({ address: accountV2Address, abi: accountV2Abi, eventName: "IntentViolation", fromBlock, toBlock });
-        const failed = await client.getContractEvents({ address: accountV2Address, abi: accountV2Abi, eventName: "ExecutionFailed", fromBlock, toBlock });
+        const [executed, violated, failed] = await Promise.all([
+          client.getContractEvents({ address: accountV2Address, abi: accountV2Abi, eventName: "IntentExecuted", fromBlock, toBlock }),
+          client.getContractEvents({ address: accountV2Address, abi: accountV2Abi, eventName: "IntentViolation", fromBlock, toBlock }),
+          client.getContractEvents({ address: accountV2Address, abi: accountV2Abi, eventName: "ExecutionFailed", fromBlock, toBlock }),
+        ]);
         return [executed, violated, failed] as [Log[], Log[], Log[]];
       } catch (reason) {
         const message = reason instanceof Error ? reason.message : String(reason);
@@ -61,13 +68,16 @@ export function V2EvidenceTimeline({ limit = 30, title = "V2 security timeline",
     };
     const load = async () => {
       const latestBlock = await client.getBlockNumber();
-      const startBlock = deploymentV2Block > 0n ? deploymentV2Block : latestBlock > 20_000n ? latestBlock - 20_000n : 0n;
+      const recentStart = latestBlock > EVENT_LOOKBACK_BLOCKS ? latestBlock - EVENT_LOOKBACK_BLOCKS : 0n;
+      const startBlock = deploymentV2Block > recentStart ? deploymentV2Block : recentStart;
       const executed: Log[] = [];
       const violated: Log[] = [];
       const failed: Log[] = [];
       let toBlock = latestBlock;
       while (toBlock >= startBlock && executed.length + violated.length + failed.length < limit) {
-        const fromBlock = toBlock > startBlock + 4_999n ? toBlock - 4_999n : startBlock;
+        const fromBlock = toBlock > startBlock + EVENT_CHUNK_BLOCKS - 1n
+          ? toBlock - EVENT_CHUNK_BLOCKS + 1n
+          : startBlock;
         const [rangeExecuted, rangeViolated, rangeFailed] = await loadRange(fromBlock, toBlock);
         executed.push(...rangeExecuted);
         violated.push(...rangeViolated);
@@ -127,9 +137,15 @@ export function V2EvidenceTimeline({ limit = 30, title = "V2 security timeline",
         .filter((item, index, all) => all.findIndex((candidate) => candidate.key === item.key) === index);
       setItems(next.slice(0, limit));
       setError("");
+      setLoading(false);
     };
     load().catch((reason: unknown) => {
-      if (active) setError(reason instanceof Error ? reason.message.split("\n")[0] : "Event query failed");
+      if (!active) return;
+      const message = reason instanceof Error ? reason.message.split("\n")[0] : "";
+      setError(/http request failed|fetch failed|network/i.test(message)
+        ? "The RPC could not load recent events. Check the network and refresh."
+        : message || "Event query failed");
+      setLoading(false);
     });
     return () => { active = false; };
   }, [client, limit, refreshKey]);
@@ -141,7 +157,8 @@ export function V2EvidenceTimeline({ limit = 30, title = "V2 security timeline",
       <h2>{title}</h2>
       <button className="text-button" type="button" onClick={() => setRefreshKey((value) => value + 1)}>Refresh evidence</button>
       {!accountV2Address && <div className="empty">Connect a verified V2 deployment to load live evidence. The deployment setup panel lists the required public configuration.</div>}
-      {accountV2Address && items.length === 0 && !error && <div className="empty">No v2 events in the configured scan window.</div>}
+      {accountV2Address && loading && <div className="empty">Loading recent V2 events…</div>}
+      {accountV2Address && !loading && items.length === 0 && !error && <div className="empty">No V2 events in the most recent 50,000 blocks.</div>}
       {error && <p className="error-note">{error}</p>}
       {items.map((item) => <div className="event" key={item.key}>
         <time>Block {item.block.toString()}</time>
