@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/rootmaster/Desktop/intentlock/cresnex-intentlock/scripts/collect_confirmatory_intentlock.py", line 322, in <module>
+    main()
+    ~~~~^^
+  File "/home/rootmaster/Desktop/intentlock/cresnex-intentlock/scripts/collect_confirmatory_intentlock.py", line 285, in main
+    cases = validate_rows(rows, protocol)
+  File "/home/rootmaster/Desktop/intentlock/cresnex-intentlock/scripts/collect_confirmatory_intentlock.py", line 184, in validate_rows
+    raise ValueError("spoofed-read raw balance floor was not breached")
+ValueError: spoofed-read raw balance floor was not breached

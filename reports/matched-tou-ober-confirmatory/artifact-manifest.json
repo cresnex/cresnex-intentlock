@@ -1,0 +1,27 @@
+{
+  "protocol_id": "INTENTLOCK-MATCHED-TOU-OBER-CONFIRMATORY-v2",
+  "artifacts": {
+    "protocol.json": "b86480e4f332a6496fe9940315f161469649cca76e8ba72d01842b94142a32ce",
+    "protocol.sha256": "d4bb8ce228bae26a36190f98d352234a632ba0a3ebd3ad48da0e83d5997fb8ab",
+    "raw-trace.txt": "31e376d94fe7ab7aa1e08722d858c8539254a80be7e76dfedaa2b5bf01be07a7",
+    "failed-compile-preflight.txt": "c2c64e79f4d9a40d77216308823a7643558d3de030f75e120ce3982fc3f1e2dd",
+    "full-regression-incomplete.txt": "15d110ed51f49a76c7703034eaf7e8fc110432bab4ac4f38140c7af6043f811f",
+    "observations.csv": "dac553b8327e6a345c77af07287d440d8c6269717d208f038979a5f3552c2951",
+    "per-case-results.csv": "0d7b69c7005135bdc061097239cb17bff8ac8714f653f918de381b3f0fc21cda",
+    "results.json": "a9526e5e2a69dfe621e111568d871e676b3c2caf26d28f19d2290108c7b6d68c",
+    "comparison.svg": "7c2937176a7eb203a5a4edc62b21c6312515204516a907b8f10ac1e347fe3c4c",
+    "validation-report.md": "f5d0c1c3b1c3391a5bb0592b57e18bedbc3775a1987771f684ae7c19fa6fb7e4",
+    "full-regression-passed.txt": "4448e903fd0f7095a9a066662a4a2442b611ea2cfa4075bb8c6b02441f7bfb00",
+    "tou-semantics-audit.md": "9b13736342dd309098ac58a649d925a3515d980342f4097b2e61ca289a622bdd"
+  },
+  "analysis_script_sha256": "267b85ea365b1b0c862c597a73d65a7dfc3af5e0422b274c1b99a318781c7e8c",
+  "protocol_source_sha256": {
+    "contracts/research/ContractGuardControlFlowAccount.sol": "7c33fb29e7d1bca0c3c5ec499d0f4dcb129b16966ab7b806d7bdb588511b35a3",
+    "contracts/research/MatchedTOUFixture.sol": "ec1cff846c783548dc9f42457e1363a0290e176bdd3078f02a17c019d2417c66",
+    "contracts/src/policies/Phase4PolicyValidator.sol": "7c52aa0e2339ced30a59b7fd44d1df6381448158d398efa1fe4666d132c7c163",
+    "contracts/src/IntentTypesV2.sol": "866321768ed74edbe4eca66ef35a024623fdb6cd4b8524bfb82a147b6887767b",
+    "contracts/src/interfaces/ICresnexIntentLockV2.sol": "03e7f50d0a82cf4e79e5011d5c20816804b285aa724838ff5da7ce028f8290bf",
+    "contracts/test/research/MatchedTOUOBERConfirmatory.t.sol": "e7f8e094526fb655fc4133cf01130e988c9dae7429f2ca4c7d7d4c270e41eb38",
+    "contracts/foundry.toml": "14ca6ce5b8bcd8ee843ad871e77a88809da7b1de7d601b1381d8465d12267e15"
+  }
+}

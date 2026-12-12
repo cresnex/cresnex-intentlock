@@ -1,0 +1,119 @@
+{
+  "protocol_id": "INTENTLOCK-MATCHED-TOU-OBER-CONFIRMATORY-v2",
+  "protocol_sha256": "b86480e4f332a6496fe9940315f161469649cca76e8ba72d01842b94142a32ce",
+  "raw_trace_sha256": "31e376d94fe7ab7aa1e08722d858c8539254a80be7e76dfedaa2b5bf01be07a7",
+  "observations": 36,
+  "distinct_scenarios": 12,
+  "observed_in_scope_violations": 4,
+  "observed_compliant_controls": 6,
+  "invalid_cases": [],
+  "unexpected_findings": [],
+  "metrics": {
+    "baseline": {
+      "policy_violation_prevention": {
+        "numerator": 0,
+        "denominator": 4,
+        "percent": 0.0
+      },
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 6,
+        "percent": 0.0
+      },
+      "compliant_success_rate": {
+        "numerator": 6,
+        "denominator": 6,
+        "percent": 100.0
+      },
+      "actual_rollback_effectiveness": {
+        "numerator": 0,
+        "denominator": null,
+        "percent": null
+      },
+      "precheck_rejections": {
+        "count": 0,
+        "observations": 12
+      }
+    },
+    "adapted_tou": {
+      "policy_violation_prevention": {
+        "numerator": 1,
+        "denominator": 4,
+        "percent": 25.0
+      },
+      "false_positive_rate": {
+        "numerator": 1,
+        "denominator": 6,
+        "percent": 16.6667
+      },
+      "compliant_success_rate": {
+        "numerator": 5,
+        "denominator": 6,
+        "percent": 83.3333
+      },
+      "actual_rollback_effectiveness": {
+        "numerator": 0,
+        "denominator": null,
+        "percent": null
+      },
+      "precheck_rejections": {
+        "count": 0,
+        "observations": 12
+      }
+    },
+    "ober": {
+      "policy_violation_prevention": {
+        "numerator": 4,
+        "denominator": 4,
+        "percent": 100.0
+      },
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 6,
+        "percent": 0.0
+      },
+      "compliant_success_rate": {
+        "numerator": 6,
+        "denominator": 6,
+        "percent": 100.0
+      },
+      "actual_rollback_effectiveness": {
+        "numerator": 4,
+        "denominator": 4,
+        "percent": 100.0
+      },
+      "precheck_rejections": {
+        "count": 0,
+        "observations": 12
+      }
+    }
+  },
+  "out_of_scope_effect": {
+    "baseline": {
+      "prevented": 0,
+      "tested": 1,
+      "percent": 0.0
+    },
+    "adapted_tou": {
+      "prevented": 0,
+      "tested": 1,
+      "percent": 0.0
+    },
+    "ober": {
+      "prevented": 0,
+      "tested": 1,
+      "percent": 0.0
+    }
+  },
+  "prechecks_passed_and_target_reached_for_all_primary_attack_arm_observations": true,
+  "gas": "not measured; no receipt-gas claim",
+  "limitations": [
+    "Adapted TOU is implemented in a research mock ERC-20 _update hook, not the original Trace2Inv binary instrumentation engine/runtime.",
+    "Historical maximum profiles are tiny synthetic training samples, not the Trace2Inv dataset.",
+    "Only one deterministic workload and local mock token are evaluated.",
+    "The profile/limit cases are constructed to test known semantic differences; no population inference is justified.",
+    "A/B/C use separate account addresses and signatures but same account source and constraints; snapshots restore equivalent starting state.",
+    "No transaction receipt gas or deployment/training cost measured.",
+    "An implementation smoke execution occurred before the protocol hash was frozen; its output was not retained with per-case observations."
+  ]
+}

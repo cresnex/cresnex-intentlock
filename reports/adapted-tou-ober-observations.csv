@@ -1,0 +1,9 @@
+scenario,classification,amount,learned_tou_max,owner_signed_ober_max,arm,detected_block,source_before,source_after,recipient_before,recipient_after,harmful_effect_persisted
+matched_compliant,compliant,75000000,100000000,100000000,adapted_tou,false,1000000000,925000000,0,75000000,false
+matched_compliant,compliant,75000000,100000000,100000000,ober,false,1000000000,925000000,0,75000000,false
+matched_violation,financial_violation,101000000,100000000,100000000,adapted_tou,true,1000000000,1000000000,0,0,false
+matched_violation,financial_violation,101000000,100000000,100000000,ober,true,1000000000,1000000000,0,0,false
+owner_limit_above_history,compliant,125000000,100000000,150000000,adapted_tou,true,1000000000,1000000000,0,0,false
+owner_limit_above_history,compliant,125000000,100000000,150000000,ober,false,1000000000,875000000,0,125000000,false
+owner_limit_below_history,financial_violation,90000000,100000000,80000000,adapted_tou,false,1000000000,910000000,0,90000000,true
+owner_limit_below_history,financial_violation,90000000,100000000,80000000,ober,true,1000000000,1000000000,0,0,false

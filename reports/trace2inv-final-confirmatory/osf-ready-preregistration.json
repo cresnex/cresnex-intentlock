@@ -1,0 +1,75 @@
+{
+  "protocol_id": "CRESNEX-TRACE2INV-FINAL-CONFIRMATORY-2026-12-12-v1",
+  "status": "FROZEN BEFORE ANY NEW CONFIRMATORY EXECUTION; no new comparative EVM cases executed because historical eligibility and matching gates failed",
+  "frozen_at_local": "2026-12-12 Asia/Kolkata",
+  "primary_question": "Can actual IntentLock OBER prevent owner-authorized executions that violate owner-signed financial outcome constraints, compared with a runtime adaptation of Trace2Inv TokenOutUpperBound (TOU), under matched account-level authorization and target inputs?",
+  "hypotheses": {
+    "H1": "On historically replayable, threat-model-eligible exploit cases, IntentLock OBER has a higher harmful-effect prevention rate than adapted TOU. Null: no difference.",
+    "H2": "On independently defined in-scope financial-policy violations, OBER prevents violations whose effects pass adapted TOU; estimate with exact case counts, without population inference.",
+    "H3": "Compliant execution success is not lower under OBER than the matched baseline beyond predeclared workload observations."
+  },
+  "eligibility_gate": {
+    "historical_case_requires": [
+      "reproducible incident transaction and pre-exploit state",
+      "attack effect occurs through an IntentLock-controlled account execution",
+      "owner-authorized signed instruction exists and attack violates a declared financial postcondition",
+      "same transaction intent can be evaluated by both arms without changing attack semantics"
+    ],
+    "result": "0/27 incidents qualify on available benchmark data and IntentLock threat model; no historical EBR denominator exists."
+  },
+  "attack_models": [
+    "outflow beyond per-transfer historical TOU bound",
+    "cumulative outflow beyond signed aggregate limit",
+    "boundary values below/equal/above limit",
+    "malicious or nonstandard token balance/transfer behavior",
+    "nested calls and reentrancy-like nested execution",
+    "effects unsupported by OBER financial postconditions"
+  ],
+  "controls": [
+    "compliant amount below/equal limit",
+    "compliant cumulative outflow within signed aggregate limit",
+    "legitimate nested calls",
+    "ordinary target revert",
+    "nonstandard-token behavior where effects remain policy-compliant"
+  ],
+  "arms": {
+    "adapted_tou": "Research-only wrapper preserving the published TOU per-transfer amount > learned maximum semantics; not authors original runtime.",
+    "intentlock_ober": "Actual IntentLock OBER execution path with owner signature and post-execution outcome enforcement."
+  },
+  "matching_requirements": [
+    "same owner and authorization semantics",
+    "same nonce/replay checks",
+    "same signed intent and prechecks",
+    "same asset, exact calldata and target behavior",
+    "same initial balances, allowances and storage",
+    "fresh isolated EVM state per case and arm",
+    "randomized execution order with fixed recorded seed"
+  ],
+  "metrics": {
+    "policy_violation_prevention_rate": "harmful in-scope observations with prohibited effects absent after execution / all in-scope policy violations executed; report pre-execution rejection, post-execution rollback, target revert and harmful persistence separately",
+    "false_positive_rate": "compliant cases rejected or rolled back / all compliant cases",
+    "exploit_blocking_rate": "blocked verified historical exploits / eligible verified historical exploits; undefined if denominator zero",
+    "receipt_gas": "transaction receipt gas, separately from execution/harness gas; deployments/training separated"
+  },
+  "ground_truth": "Independent state-transition specification established before execution; actual token balances, allowances, target state, logs and revert/rollback status decide harmful effect. Never classify from guard verdict alone.",
+  "seeds": {
+    "scenario_generation": "0x545241434532494e5632303236",
+    "order_randomization": "0x20261212"
+  },
+  "exclusion_criteria": [
+    "exclude from historical EBR only if the preregistered eligibility gates fail; retain and list every incident and reason",
+    "do not silently exclude execution failures; classify setup failure, ordinary target failure, precheck rejection, postcondition rollback, or harmful persistence",
+    "no workload tuning after first execution; any correction requires a new versioned protocol"
+  ],
+  "protocol_execution_decision": "No new confirmatory EVM workload is run under this protocol: available historical incidents are inapplicable, and the existing adapted TOU harness does not share OBER owner-signature/replay/precheck semantics. Running it as matched evidence would violate the matching gate. Existing Phase 1\u20134 and prior TOU/OBER results remain separate, unchanged, exploratory/adapted evidence.",
+  "source_commit": "repository working tree was not committed; source hashes recorded in source-manifest.json",
+  "official_benchmark_commit": "90a8f97ac93061516ca77c3c77466b7b630ec83d",
+  "limitations": [
+    "benchmark stores subject metadata and transaction hashes, not full calldata, traces, state snapshots, or fork instructions; replay requires archive RPC and exact block state",
+    "benchmark incidents attack third-party protocols; IntentLock confines a user-controlled account and cannot retroactively secure victim protocol vulnerabilities",
+    "adapted TOU runtime is not the Trace2Inv authors runtime enforcement",
+    "no eligible historical incidents means historical exploit blocking rate is undefined",
+    "no new randomized independent workload executed; prior deterministic mock outcomes are not independent external-validity evidence",
+    "protocol is prepared for OSF submission but not published"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "analysis_type": "post-run independent audit; not part of frozen experiment execution",
+  "protocol_sha256": "40bb28677661b771fae220336524a38d377d6a4c111ad17f889e72c550cabad0",
+  "raw_trace_sha256": "e9785e28a0dbecffbe2d4f652949bdb51bbc8dde3c99ea8ffa9df73a0ccd451e",
+  "audit_script_sha256": "6446cfb315a8e9174941feb8241824f58412ee91c55e07c17b2bf498a14a4f55",
+  "records": 46,
+  "distinct_cases": 23,
+  "outcome_counts": {
+    "undetected_harmful_effect": 12,
+    "post_execution_policy_rollback": 10,
+    "ordinary_target_failure": 4,
+    "accepted_without_harmful_effect": 18,
+    "semantic_target_noop_excluded_from_metrics": 2
+  },
+  "metrics": {
+    "arms": {
+      "ober_disabled": {
+        "in_scope_policy_violations_prevented": 0,
+        "in_scope_policy_violations_tested": 10,
+        "in_scope_policy_violation_prevention_rate": 0.0,
+        "compliant_controls_rejected": 0,
+        "compliant_controls_tested": 9,
+        "false_positive_rate": 0.0,
+        "compliant_successes": 9,
+        "compliant_success_rate": 1.0,
+        "persisted_in_scope_harmful_effects": 10,
+        "post_execution_policy_rollbacks": 0,
+        "pre_execution_rejections": 0,
+        "ordinary_target_failures": 2
+      },
+      "ober_enabled": {
+        "in_scope_policy_violations_prevented": 10,
+        "in_scope_policy_violations_tested": 10,
+        "in_scope_policy_violation_prevention_rate": 1.0,
+        "compliant_controls_rejected": 0,
+        "compliant_controls_tested": 9,
+        "false_positive_rate": 0.0,
+        "compliant_successes": 9,
+        "compliant_success_rate": 1.0,
+        "persisted_in_scope_harmful_effects": 0,
+        "post_execution_policy_rollbacks": 10,
+        "pre_execution_rejections": 0,
+        "ordinary_target_failures": 2
+      }
+    },
+    "out_of_scope": {
+      "ober_disabled": {
+        "valid_harmful_scenarios_prevented": 0,
+        "valid_harmful_scenarios_tested": 1,
+        "undetected_harmful_effects": 1
+      },
+      "ober_enabled": {
+        "valid_harmful_scenarios_prevented": 0,
+        "valid_harmful_scenarios_tested": 1,
+        "undetected_harmful_effects": 1
+      }
+    },
+    "invalid_cases": [
+      "unsupported_spoofed_protected_balance"
+    ],
+    "valid_out_of_scope_cases": [
+      "unsupported_external_balance_rebase"
+    ]
+  },
+  "invalid_scenario_note": "unsupported_spoofed_protected_balance was frozen with address(0) as rebase target; target reverted, so it is excluded from out-of-scope effect rate and disclosed as a failed case.",
+  "observations_csv_sha256": "4cc49e464aa7354f4cba8423b51d251741689e2627491800a353a0c7881a8d89",
+  "audited_results_json_sha256": "bcc5f1fc0edb783b7b3b3f81719ebe230309d40c35608e79f3c9a2e2d2fa1d27"
+}

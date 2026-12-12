@@ -1,0 +1,62 @@
+{
+  "actual_commit": "0226a5958680c26715d424cb95cde3512da6122a",
+  "commit_matches": true,
+  "expected_commit": "0226a5958680c26715d424cb95cde3512da6122a",
+  "git_tree_sha256": "18412d534c0c4964f34c72272eadaa01925199cc085ffb4589b45b6fbff32198",
+  "numbered_test_scripts": 800,
+  "subject_directories": [
+    {
+      "path": "exp2/StatuNetwork/v1",
+      "test_js": 100,
+      "training_js": 2,
+      "truffle_config": true
+    },
+    {
+      "path": "exp2/StatuNetwork/v2",
+      "test_js": 100,
+      "training_js": 3,
+      "truffle_config": true
+    },
+    {
+      "path": "exp2/cryptokitties/v1",
+      "test_js": 101,
+      "training_js": 17,
+      "truffle_config": true
+    },
+    {
+      "path": "exp2/cryptokitties/v2",
+      "test_js": 101,
+      "training_js": 17,
+      "truffle_config": true
+    },
+    {
+      "path": "exp2/cryptokitties/v3",
+      "test_js": 101,
+      "training_js": 17,
+      "truffle_config": true
+    },
+    {
+      "path": "exp2/pool-shark/v1",
+      "test_js": 100,
+      "training_js": 14,
+      "truffle_config": true
+    },
+    {
+      "path": "exp2/pool-shark/v2",
+      "test_js": 100,
+      "training_js": 14,
+      "truffle_config": true
+    },
+    {
+      "path": "exp2/voting-dapp/v1",
+      "test_js": 100,
+      "training_js": 1,
+      "truffle_config": true
+    }
+  ],
+  "syntax_check_requested": true,
+  "syntax_failed": 0,
+  "syntax_failures": [],
+  "syntax_passed": 800,
+  "tracked_file_count": 1613
+}

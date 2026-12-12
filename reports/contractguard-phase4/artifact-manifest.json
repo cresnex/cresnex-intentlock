@@ -1,0 +1,15 @@
+{
+  "anvil_receipt_artifact_sha256": "395676a6bb30bc1e52a3048a3df2c49f723126991f933eccb35b1474ed2eec37",
+  "derived_artifacts_sha256": {
+    "metrics.csv": "9ea522ef12ace956f4278bc37191d3bc453e9e1a42de675e69c4ea06e77c859d",
+    "metrics.svg": "6354c74b5c4e7fc24156405ae30085b5977f1078277f8d26e8fc8c5d588dd651",
+    "observations.csv": "02f699a832d6d41495232712da8256037023a8c64ede55427f33c8fb6e10aced",
+    "observations.json": "e276ad695fc9f7522438cc98aaff2f2d75fe5ea347c537fbd14d7c529a0ca294",
+    "receipt-gas.csv": "0ae187b22fdcdcfd7273eaf811915048bb0c41ab0f1c2b2a20554b04c7435533",
+    "validation-report.md": "5fe7b7e2365741046adc8a168b3b0bd1336b017b908c26ce2b42678628b90161"
+  },
+  "freeze_manifest_sha256": "5251d5f1c8459c02674e54df4f7076c68a0b2eb1a143785c4ee7568fa50ec956",
+  "protocol_id": "intentlock-contractguard-phase4-v1",
+  "raw_forge_sha256": "b96261e177dc16eb6edd197f8db9e2e58cf23c8cf62bcc6736912817049ae32b",
+  "workload_sha256": "580edf79217d8567c624f9d11c39584d061b9e5338f2990ed9df5e0e0b574eba"
+}

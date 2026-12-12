@@ -1,0 +1,60 @@
+{
+  "method": "paired research-only OBER outcome-enforcement ablation",
+  "classification_source": "observed transfer sum compared with signed maximum; test label checked for consistency",
+  "records": 30,
+  "cases": 15,
+  "raw_trace_sha256": "f2e3755d7f5963f50dfe40e1a4ba276082978603cf86c4c3da03713e1108e7f3",
+  "csv_sha256": "6975009ee5a808e69c9f35f5e3bd636473a6b2c2842d139d9c946a8205d1b9cb",
+  "full_regression_log_sha256": "4f50652b222a4cdb894d5660ce34cfff61eb2cfff72ffdb3f97a7e60379db963",
+  "foundry_version": "forge Version: 1.10.1\nCommit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378\nBuild Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)\nBuild Profile: build",
+  "source_sha256": {
+    "test": "35601122655be0721364b04393bdf2176d416aa7d26eff975af945105a181101",
+    "account": "7c33fb29e7d1bca0c3c5ec499d0f4dcb129b16966ab7b806d7bdb588511b35a3",
+    "validator": "7c52aa0e2339ced30a59b7fd44d1df6381448158d398efa1fe4666d132c7c163",
+    "token": "157a7b2f813b18c4020a3e3415600cad7b025ab381deffc3c3ff7bd0277d5d36",
+    "collector": "1864185115c4ad2b644c1a6934d374f227c1c19b9a08a7298fe7f0e1fe3a8f45"
+  },
+  "preserved_phase4_evidence_sha256": {
+    "raw_foundry_trace": "9863c443a79979d7b86f947ec5753df0aeff4e6d25cccc4ae9f711a77a3acbc3",
+    "per_case_observations_csv": "c79e5bf8bd237789c3e7506ae2eed5047c9c0e53eb728415b33b6dfcc83ebbf7"
+  },
+  "classification_counts": {
+    "synthetic_policy_violations": 10,
+    "compliant_controls": 5
+  },
+  "metrics": {
+    "arms": {
+      "ober_disabled": {
+        "policy_violations_blocked": 0,
+        "policy_violations_tested": 10,
+        "policy_violation_prevention_rate": 0.0,
+        "false_positives": 0,
+        "compliant_cases": 5,
+        "false_positive_rate": 0.0,
+        "compliant_successes": 5,
+        "compliant_success_rate": 1.0
+      },
+      "ober_enabled": {
+        "policy_violations_blocked": 10,
+        "policy_violations_tested": 10,
+        "policy_violation_prevention_rate": 1.0,
+        "false_positives": 0,
+        "compliant_cases": 5,
+        "false_positive_rate": 0.0,
+        "compliant_successes": 5,
+        "compliant_success_rate": 1.0
+      }
+    },
+    "ober_specific_prevention": {
+      "blocked_by_ober_after_persisting_without_ober": 10,
+      "matched_policy_violations": 10,
+      "rate": 1.0
+    }
+  },
+  "limitations": [
+    "15 cumulative mock-token cases are reused from the Phase 4 cumulative-outflow workload.",
+    "All 10 attack-stratum rows are synthetic signed-policy violations, not demonstrated exploits against vulnerable targets.",
+    "The training profile is created in test setup before evaluation, but this correction did not independently freeze a preregistered source/protocol manifest before the first exploratory run.",
+    "Foundry trace gas is test-harness gas, not transaction-receipt gas."
+  ]
+}

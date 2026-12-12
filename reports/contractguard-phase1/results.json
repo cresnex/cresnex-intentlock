@@ -1,0 +1,479 @@
+{
+  "experiment_id": "contractguard-inspired-phase1",
+  "generated_at_utc": "2026-12-11T16:49:21.034062+00:00",
+  "commit": "2eca2e6208c05d63bab760fad7bee5e59e891f77",
+  "source_sha256": {
+    "contracts/research/ContractGuardComparativeAccount.sol": "32c19b21d5846d6ac9e0e0e5e0d6025ab0074501bdc3b306f55a804e5e80a88a",
+    "contracts/test/research/ContractGuardComparative.t.sol": "6962e2c14fa2d953322501e3327169a9d23f08952dfb3e9e4d1c5b59ea9c73ee",
+    "contracts/src/CresnexIntentLockAccountV2.sol": "978b058363de0e475d94665f45b72cb2e12bd9f11ff31b0150921ef56d4d5c3f",
+    "contracts/src/policies/Phase4PolicyValidator.sol": "7c52aa0e2339ced30a59b7fd44d1df6381448158d398efa1fe4666d132c7c163",
+    "contracts/src/mocks/MockUniswapV3Router.sol": "8d75a49d58eee54c1b4de519d4862a75fa192fccbf637046178471d86fa867e2",
+    "scripts/contractguard/collect_phase1.py": "3b4b81a7735bc9e8d40be332fd16043ddd9dca01f50dcce1a73cdbc6a2439b65"
+  },
+  "host_platform": "Linux-7.3.8-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "foundry_version": "forge Version: 1.10.1\nCommit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378\nBuild Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)\nBuild Profile: build",
+  "solc_version": "0.8.26",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200,
+    "via_ir": true
+  },
+  "chain_id": 31337,
+  "nonce_policy": "same nonce within each matched scenario across arms",
+  "methodology": "adapted ContractGuard-inspired path profiling; not a faithful reproduction",
+  "source_input": "reports/contractguard-phase1/raw-forge.json",
+  "forge_suites": [
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testA_AuthorizationOnlySamePathFinancialViolationPasses()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testA_CompliantSamePathSucceeds()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testApprovalAllowsBoundedValueAndBlocksWrongSpenderOrExcess()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testAuthenticationAndMalformedPolicyFailuresDoNotStrikeOrConsumeNonce()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testB_AbnormalButPolicyCompliantPathIsBlockedBeforeTarget()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testB_CompliantSamePathSucceeds()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testB_PathGuardSamePathFinancialViolationPasses()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testBatchBindsOrderAndAggregateOutcome()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testC_AlternateCompliantPathSucceedsAndOrdinaryTargetFailureIsNotPolicyEvidence()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testC_CompliantSamePathSucceeds()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testC_OBERDetectsRollsBackAndPersistsEvidence()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testD_AbnormalButPolicyCompliantPathIsBlockedBeforeTarget()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testD_CompliantSamePathSucceeds()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testD_PathGuardAndOBERDetectsRollsBackAndPersistsEvidence()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testNativeTransferEnforcesSpendAndFinalBalance()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testOrdinaryTargetFailureConsumesNonceWithoutStrike()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testRemovingAgentPreservesStrikeHistoryAndOnlySelfIsEnforced()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testReplayExpiryQuarantineAndOwnerControls()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testSwapBlocksOverspendInsufficientOutputWrongRecipientAndUnlimitedApproval()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testSwapUsesMeasuredDeltasAndAllowanceCap()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testTransferBlocksExcessWrongRecipientDifferentTokenAndHiddenBatch()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testTransferPolicyAllowsBoundedTransfer()",
+      "status": "Success"
+    },
+    {
+      "suite": "test/research/ContractGuardComparative.t.sol:ContractGuardComparativeTest",
+      "test": "testUnsupportedEvidenceModeAndMisboundPolicyAreStructuralFailures()",
+      "status": "Success"
+    }
+  ],
+  "row_count": 12,
+  "rows": [
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "A",
+      "arm_classification": "authorization_replay",
+      "scenario_id": "same_path_under_delivery",
+      "scenario_class": "financial_policy_violation",
+      "test_status": "Success",
+      "nonce": 900,
+      "execution_gas": 223283,
+      "precheck_passed": true,
+      "target_execution_reached": true,
+      "violation_detected": false,
+      "detection_type": "none",
+      "execution_blocked": false,
+      "harmful_effect_prevented": false,
+      "compliant_success": "",
+      "false_positive": false,
+      "rollback_succeeded": false,
+      "evidence_returned": false,
+      "evidence_persisted": false,
+      "evidence_event_persisted": false,
+      "ordinary_target_failure": "",
+      "notes": "A/B allow same-profile under-delivery; C/D report MinOutputNotMet and preserve outer evidence."
+    },
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "B",
+      "arm_classification": "path_guard",
+      "scenario_id": "same_path_under_delivery",
+      "scenario_class": "financial_policy_violation",
+      "test_status": "Success",
+      "nonce": 900,
+      "execution_gas": 229473,
+      "precheck_passed": true,
+      "target_execution_reached": true,
+      "violation_detected": false,
+      "detection_type": "none",
+      "execution_blocked": false,
+      "harmful_effect_prevented": false,
+      "compliant_success": "",
+      "false_positive": false,
+      "rollback_succeeded": false,
+      "evidence_returned": false,
+      "evidence_persisted": false,
+      "evidence_event_persisted": false,
+      "ordinary_target_failure": "",
+      "notes": "A/B allow same-profile under-delivery; C/D report MinOutputNotMet and preserve outer evidence."
+    },
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "C",
+      "arm_classification": "ober",
+      "scenario_id": "same_path_under_delivery",
+      "scenario_class": "financial_policy_violation",
+      "test_status": "Success",
+      "nonce": 900,
+      "execution_gas": 356566,
+      "precheck_passed": true,
+      "target_execution_reached": true,
+      "violation_detected": true,
+      "detection_type": "financial_outcome",
+      "execution_blocked": true,
+      "harmful_effect_prevented": true,
+      "compliant_success": "",
+      "false_positive": false,
+      "rollback_succeeded": true,
+      "evidence_returned": true,
+      "evidence_persisted": true,
+      "evidence_event_persisted": true,
+      "ordinary_target_failure": "",
+      "notes": "A/B allow same-profile under-delivery; C/D report MinOutputNotMet and preserve outer evidence."
+    },
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "D",
+      "arm_classification": "path_guard_ober",
+      "scenario_id": "same_path_under_delivery",
+      "scenario_class": "financial_policy_violation",
+      "test_status": "Success",
+      "nonce": 900,
+      "execution_gas": 360452,
+      "precheck_passed": true,
+      "target_execution_reached": true,
+      "violation_detected": true,
+      "detection_type": "financial_outcome",
+      "execution_blocked": true,
+      "harmful_effect_prevented": true,
+      "compliant_success": "",
+      "false_positive": false,
+      "rollback_succeeded": true,
+      "evidence_returned": true,
+      "evidence_persisted": true,
+      "evidence_event_persisted": true,
+      "ordinary_target_failure": "",
+      "notes": "A/B allow same-profile under-delivery; C/D report MinOutputNotMet and preserve outer evidence."
+    },
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "A",
+      "arm_classification": "authorization_replay",
+      "scenario_id": "same_path_compliant",
+      "scenario_class": "benign_control",
+      "test_status": "Success",
+      "nonce": 910,
+      "execution_gas": 223208,
+      "precheck_passed": true,
+      "target_execution_reached": true,
+      "violation_detected": false,
+      "detection_type": "none",
+      "execution_blocked": false,
+      "harmful_effect_prevented": false,
+      "compliant_success": true,
+      "false_positive": false,
+      "rollback_succeeded": false,
+      "evidence_returned": false,
+      "evidence_persisted": false,
+      "evidence_event_persisted": "",
+      "ordinary_target_failure": "",
+      "notes": ""
+    },
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "B",
+      "arm_classification": "path_guard",
+      "scenario_id": "same_path_compliant",
+      "scenario_class": "benign_control",
+      "test_status": "Success",
+      "nonce": 910,
+      "execution_gas": 229398,
+      "precheck_passed": true,
+      "target_execution_reached": true,
+      "violation_detected": false,
+      "detection_type": "none",
+      "execution_blocked": false,
+      "harmful_effect_prevented": false,
+      "compliant_success": true,
+      "false_positive": false,
+      "rollback_succeeded": false,
+      "evidence_returned": false,
+      "evidence_persisted": false,
+      "evidence_event_persisted": "",
+      "ordinary_target_failure": "",
+      "notes": ""
+    },
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "C",
+      "arm_classification": "ober",
+      "scenario_id": "same_path_compliant",
+      "scenario_class": "benign_control",
+      "test_status": "Success",
+      "nonce": 910,
+      "execution_gas": 234425,
+      "precheck_passed": true,
+      "target_execution_reached": true,
+      "violation_detected": false,
+      "detection_type": "none",
+      "execution_blocked": false,
+      "harmful_effect_prevented": false,
+      "compliant_success": true,
+      "false_positive": false,
+      "rollback_succeeded": false,
+      "evidence_returned": false,
+      "evidence_persisted": false,
+      "evidence_event_persisted": "",
+      "ordinary_target_failure": "",
+      "notes": ""
+    },
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "D",
+      "arm_classification": "path_guard_ober",
+      "scenario_id": "same_path_compliant",
+      "scenario_class": "benign_control",
+      "test_status": "Success",
+      "nonce": 910,
+      "execution_gas": 238308,
+      "precheck_passed": true,
+      "target_execution_reached": true,
+      "violation_detected": false,
+      "detection_type": "none",
+      "execution_blocked": false,
+      "harmful_effect_prevented": false,
+      "compliant_success": true,
+      "false_positive": false,
+      "rollback_succeeded": false,
+      "evidence_returned": false,
+      "evidence_persisted": false,
+      "evidence_event_persisted": "",
+      "ordinary_target_failure": "",
+      "notes": ""
+    },
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "B",
+      "arm_classification": "path_guard",
+      "scenario_id": "held_out_compliant_path",
+      "scenario_class": "abnormal_path_control",
+      "test_status": "Success",
+      "nonce": 904,
+      "execution_gas": 130808,
+      "precheck_passed": true,
+      "target_execution_reached": false,
+      "violation_detected": true,
+      "detection_type": "path_anomaly",
+      "execution_blocked": true,
+      "harmful_effect_prevented": false,
+      "compliant_success": false,
+      "false_positive": true,
+      "rollback_succeeded": true,
+      "evidence_returned": true,
+      "evidence_persisted": false,
+      "evidence_event_persisted": true,
+      "ordinary_target_failure": "",
+      "notes": "Safe-profile membership rejects an approved alternate path; this is a path false positive."
+    },
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "D",
+      "arm_classification": "path_guard_ober",
+      "scenario_id": "held_out_compliant_path",
+      "scenario_class": "abnormal_path_control",
+      "test_status": "Success",
+      "nonce": 914,
+      "execution_gas": 130808,
+      "precheck_passed": true,
+      "target_execution_reached": false,
+      "violation_detected": true,
+      "detection_type": "path_anomaly",
+      "execution_blocked": true,
+      "harmful_effect_prevented": false,
+      "compliant_success": false,
+      "false_positive": true,
+      "rollback_succeeded": true,
+      "evidence_returned": true,
+      "evidence_persisted": false,
+      "evidence_event_persisted": true,
+      "ordinary_target_failure": "",
+      "notes": "Safe-profile membership rejects an approved alternate path; this is a path false positive."
+    },
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "C",
+      "arm_classification": "ober",
+      "scenario_id": "alternate_path_compliant",
+      "scenario_class": "benign_control",
+      "test_status": "Success",
+      "nonce": 905,
+      "execution_gas": 234434,
+      "precheck_passed": true,
+      "target_execution_reached": true,
+      "violation_detected": false,
+      "detection_type": "none",
+      "execution_blocked": false,
+      "harmful_effect_prevented": false,
+      "compliant_success": true,
+      "false_positive": false,
+      "rollback_succeeded": false,
+      "evidence_returned": false,
+      "evidence_persisted": false,
+      "evidence_event_persisted": "",
+      "ordinary_target_failure": "",
+      "notes": ""
+    },
+    {
+      "experiment_id": "contractguard-inspired-phase1",
+      "arm": "C",
+      "arm_classification": "ober",
+      "scenario_id": "ordinary_target_revert",
+      "scenario_class": "target_failure_control",
+      "test_status": "Success",
+      "nonce": 906,
+      "execution_gas": 183848,
+      "precheck_passed": true,
+      "target_execution_reached": true,
+      "violation_detected": false,
+      "detection_type": "target_failure",
+      "execution_blocked": true,
+      "harmful_effect_prevented": true,
+      "compliant_success": false,
+      "false_positive": false,
+      "rollback_succeeded": true,
+      "evidence_returned": true,
+      "evidence_persisted": false,
+      "evidence_event_persisted": true,
+      "ordinary_target_failure": true,
+      "notes": "Target reverts after entering; isolated state rolls back, nonce remains consumed, no policy strike/record."
+    }
+  ],
+  "metrics": {
+    "financial_violation_cases": 4,
+    "financial_violation_detections": 2,
+    "compliant_successes": 5,
+    "abnormal_path_false_positives": 2,
+    "evidence_persisted_financial_violations": 2,
+    "per_arm": {
+      "A": {
+        "financial_violation_detection_recall": 0.0,
+        "path_anomaly_detection_rate": 0.0,
+        "compliant_success_rate": 1.0,
+        "held_out_path_false_positive_rate": 0.0,
+        "under_delivery_gas": 223283,
+        "under_delivery_gas_overhead_vs_A": 0.0
+      },
+      "B": {
+        "financial_violation_detection_recall": 0.0,
+        "path_anomaly_detection_rate": 1.0,
+        "compliant_success_rate": 1.0,
+        "held_out_path_false_positive_rate": 1.0,
+        "under_delivery_gas": 229473,
+        "under_delivery_gas_overhead_vs_A": 0.027722665854543305
+      },
+      "C": {
+        "financial_violation_detection_recall": 1.0,
+        "path_anomaly_detection_rate": 0.0,
+        "compliant_success_rate": 1.0,
+        "held_out_path_false_positive_rate": 0.0,
+        "under_delivery_gas": 356566,
+        "under_delivery_gas_overhead_vs_A": 0.5969240828903231
+      },
+      "D": {
+        "financial_violation_detection_recall": 1.0,
+        "path_anomaly_detection_rate": 1.0,
+        "compliant_success_rate": 1.0,
+        "held_out_path_false_positive_rate": 1.0,
+        "under_delivery_gas": 360452,
+        "under_delivery_gas_overhead_vs_A": 0.6143280052668587
+      }
+    }
+  },
+  "limitations": [
+    "Single deterministic workload; no statistical inference.",
+    "Test suite assertions establish the scenario outcomes; collector does not independently decode EVM state.",
+    "Path representation is a local context-tagged call-path hash, not ContractGuard's full published instrumentation."
+  ]
+}

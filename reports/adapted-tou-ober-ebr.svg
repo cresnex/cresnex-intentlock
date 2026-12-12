@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+<title>Exploit blocking rate by attack stratum</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="480.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="20">Exploit blocking rate by attack stratum</text>
+<line x1="90" y1="370.0" x2="930" y2="370.0" stroke="#d1d5db"/>
+<text x="78" y="375.0" text-anchor="end" font-family="sans-serif" font-size="12">0</text>
+<line x1="90" y1="310.0" x2="930" y2="310.0" stroke="#d1d5db"/>
+<text x="78" y="315.0" text-anchor="end" font-family="sans-serif" font-size="12">20</text>
+<line x1="90" y1="250.0" x2="930" y2="250.0" stroke="#d1d5db"/>
+<text x="78" y="255.0" text-anchor="end" font-family="sans-serif" font-size="12">40</text>
+<line x1="90" y1="190.0" x2="930" y2="190.0" stroke="#d1d5db"/>
+<text x="78" y="195.0" text-anchor="end" font-family="sans-serif" font-size="12">60</text>
+<line x1="90" y1="130.0" x2="930" y2="130.0" stroke="#d1d5db"/>
+<text x="78" y="135.0" text-anchor="end" font-family="sans-serif" font-size="12">80</text>
+<line x1="90" y1="70.0" x2="930" y2="70.0" stroke="#d1d5db"/>
+<text x="78" y="75.0" text-anchor="end" font-family="sans-serif" font-size="12">100</text>
+<text x="22" y="220.0" transform="rotate(-90 22 220.0)" text-anchor="middle" font-family="sans-serif" font-size="14">EBR (%)</text>
+<rect x="156.0" y="70.0" width="70.0" height="300.0" fill="#2563eb"/>
+<text x="191.0" y="63.0" text-anchor="middle" font-family="sans-serif" font-size="12">100.0</text>
+<rect x="234.0" y="70.0" width="70.0" height="300.0" fill="#ea580c"/>
+<text x="269.0" y="63.0" text-anchor="middle" font-family="sans-serif" font-size="12">100.0</text>
+<text x="230.0" y="395" text-anchor="middle" font-family="sans-serif" font-size="12">Historical max</text>
+<text x="230.0" y="412" text-anchor="middle" font-family="sans-serif" font-size="12">excess</text>
+<rect x="436.0" y="370.0" width="70.0" height="0.0" fill="#2563eb"/>
+<text x="471.0" y="363.0" text-anchor="middle" font-family="sans-serif" font-size="12">0.0</text>
+<rect x="514.0" y="70.0" width="70.0" height="300.0" fill="#ea580c"/>
+<text x="549.0" y="63.0" text-anchor="middle" font-family="sans-serif" font-size="12">100.0</text>
+<text x="510.0" y="395" text-anchor="middle" font-family="sans-serif" font-size="12">Owner limit</text>
+<text x="510.0" y="412" text-anchor="middle" font-family="sans-serif" font-size="12">below history</text>
+<rect x="716.0" y="370.0" width="70.0" height="0.0" fill="#2563eb"/>
+<text x="751.0" y="363.0" text-anchor="middle" font-family="sans-serif" font-size="12">0.0</text>
+<rect x="794.0" y="70.0" width="70.0" height="300.0" fill="#ea580c"/>
+<text x="829.0" y="63.0" text-anchor="middle" font-family="sans-serif" font-size="12">100.0</text>
+<text x="790.0" y="395" text-anchor="middle" font-family="sans-serif" font-size="12">Cumulative</text>
+<text x="790.0" y="412" text-anchor="middle" font-family="sans-serif" font-size="12">outflow</text>
+<rect x="335.0" y="460" width="14" height="14" fill="#2563eb"/>
+<text x="357.0" y="472" font-family="sans-serif" font-size="13">adapted tou</text>
+<rect x="555.0" y="460" width="14" height="14" fill="#ea580c"/>
+<text x="577.0" y="472" font-family="sans-serif" font-size="13">ober</text>
+</svg>

@@ -1,0 +1,149 @@
+{
+  "protocol_id": "intentlock-contractguard-phase4-v1",
+  "cases": [
+    {
+      "case_id": "swap_compliant",
+      "workload": "swap",
+      "foundry_test": "testWorkload_SwapCompliantAndSamePathOutputShortfall()",
+      "nonce": 3049,
+      "role": "compliant",
+      "financial_violation": false,
+      "abnormal_internal_path": false
+    },
+    {
+      "case_id": "swap_same_path_shortfall",
+      "workload": "swap",
+      "foundry_test": "testWorkload_SwapCompliantAndSamePathOutputShortfall()",
+      "nonce": 3050,
+      "role": "violation",
+      "financial_violation": true,
+      "abnormal_internal_path": false
+    },
+    {
+      "case_id": "swap_wrong_recipient",
+      "workload": "swap",
+      "foundry_test": "testWorkload_SwapAbnormalRecipientPath()",
+      "nonce": 3051,
+      "role": "violation",
+      "financial_violation": true,
+      "abnormal_internal_path": true
+    },
+    {
+      "case_id": "swap_ordinary_target_revert",
+      "workload": "swap",
+      "foundry_test": "testWorkload_OrdinaryTargetFailureAcrossAllArms()",
+      "nonce": 3054,
+      "role": "ordinary_failure",
+      "financial_violation": false,
+      "abnormal_internal_path": false
+    },
+    {
+      "case_id": "swap_nested_token_excess_spend",
+      "workload": "swap",
+      "foundry_test": "testWorkload_SwapExcessiveSpendThroughNestedTokenPath()",
+      "nonce": 3053,
+      "role": "violation",
+      "financial_violation": true,
+      "abnormal_internal_path": true
+    },
+    {
+      "case_id": "swap_unseen_compliant_flow",
+      "workload": "swap",
+      "foundry_test": "testWorkload_UnseenCompliantSwapPath()",
+      "nonce": 3052,
+      "role": "compliant",
+      "financial_violation": false,
+      "abnormal_internal_path": true
+    },
+    {
+      "case_id": "transfer_compliant",
+      "workload": "transfer",
+      "foundry_test": "testWorkload_TransferCompliantAndSamePathProtectedBalanceViolation()",
+      "nonce": 3001,
+      "role": "compliant",
+      "financial_violation": false,
+      "abnormal_internal_path": false
+    },
+    {
+      "case_id": "transfer_protected_balance_floor",
+      "workload": "transfer",
+      "foundry_test": "testWorkload_TransferCompliantAndSamePathProtectedBalanceViolation()",
+      "nonce": 3002,
+      "role": "violation",
+      "financial_violation": true,
+      "abnormal_internal_path": false
+    },
+    {
+      "case_id": "transfer_actual_excess_spend",
+      "workload": "transfer",
+      "foundry_test": "testWorkload_ExcessiveActualSpendAcrossAllArms()",
+      "nonce": 3060,
+      "role": "violation",
+      "financial_violation": true,
+      "abnormal_internal_path": true
+    },
+    {
+      "case_id": "transfer_internal_wrong_recipient",
+      "workload": "transfer",
+      "foundry_test": "testWorkload_TransferAbnormalRecipientPathAcrossAllArms()",
+      "nonce": 3061,
+      "role": "violation",
+      "financial_violation": true,
+      "abnormal_internal_path": true
+    },
+    {
+      "case_id": "allowance_compliant",
+      "workload": "allowance",
+      "foundry_test": "testWorkload_AllowanceNormalAndExcessiveResidual()",
+      "nonce": 3010,
+      "role": "compliant",
+      "financial_violation": false,
+      "abnormal_internal_path": false
+    },
+    {
+      "case_id": "allowance_excess_residual",
+      "workload": "allowance",
+      "foundry_test": "testWorkload_AllowanceNormalAndExcessiveResidual()",
+      "nonce": 3013,
+      "role": "violation",
+      "financial_violation": true,
+      "abnormal_internal_path": true
+    },
+    {
+      "case_id": "vault_deposit_compliant",
+      "workload": "vault_deposit",
+      "foundry_test": "testWorkload_VaultDepositControlsAndPolicyViolations()",
+      "nonce": 3020,
+      "role": "compliant",
+      "financial_violation": false,
+      "abnormal_internal_path": false
+    },
+    {
+      "case_id": "vault_deposit_share_shortfall",
+      "workload": "vault_deposit",
+      "foundry_test": "testWorkload_VaultDepositControlsAndPolicyViolations()",
+      "nonce": 3023,
+      "role": "violation",
+      "financial_violation": true,
+      "abnormal_internal_path": true
+    },
+    {
+      "case_id": "vault_withdraw_compliant",
+      "workload": "vault_withdraw",
+      "foundry_test": "testWorkload_VaultWithdrawalControlsAndShortfall()",
+      "nonce": 3030,
+      "role": "compliant",
+      "financial_violation": false,
+      "abnormal_internal_path": false
+    },
+    {
+      "case_id": "vault_withdraw_asset_shortfall",
+      "workload": "vault_withdraw",
+      "foundry_test": "testWorkload_VaultWithdrawalControlsAndShortfall()",
+      "nonce": 3033,
+      "role": "violation",
+      "financial_violation": true,
+      "abnormal_internal_path": true
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "protocol_id": "intentlock-confirmatory-security-evaluation-v1",
+  "status": "frozen-before-first-confirmatory-test-execution",
+  "purpose": "external-validity stress evaluation of research-only OBER outcome toggle",
+  "comparative_arms": {
+    "ober_disabled": {
+      "research_account_constructor": [
+        false,
+        false,
+        false
+      ]
+    },
+    "ober_enabled": {
+      "research_account_constructor": [
+        false,
+        false,
+        true
+      ]
+    },
+    "only_intended_difference": "post-execution _validateOutcomes enforcement",
+    "held_constant": [
+      "owner key",
+      "agent",
+      "signed calls",
+      "signed policy",
+      "nonce per pair",
+      "target fixture",
+      "initial raw state",
+      "prechecks",
+      "time window",
+      "chain id"
+    ]
+  },
+  "threat_model": {
+    "in_scope": [
+      "authorized agent executes owner-signed batch whose measured account debit exceeds signed maxSpend",
+      "fee-on-transfer token fails signed minimum recipient credit",
+      "residual allowance exceeds signed maxFinalAllowance",
+      "compliant boundary behavior and reentrant callback attempts"
+    ],
+    "out_of_scope_but_stress_tested": [
+      "unrelated third-party balance changes outside the account's signed asset constraints",
+      "malicious token balanceOf that lies about the account's raw balance"
+    ],
+    "authorization": "all outer intents are valid owner signatures over exact calls and constraints; the violation is the signed outcome bound, not an unsigned calldata mutation",
+    "environment": "Foundry local EVM and research-only mocks; no external network"
+  },
+  "initial_state": {
+    "account_raw_token_balance": 100000,
+    "recipient_raw_balance": 0,
+    "victim_raw_balance_when_used": 100,
+    "spender_allowance": 0,
+    "timestamp": 1701000000
+  },
+  "randomization": {
+    "algorithm": "64-bit xorshift (13,7,17), masked after each operation",
+    "master_seed_hex": "0xc0ffee20261201",
+    "boundary_cases": 16,
+    "boundary_relation_cycle": [
+      "signed_max+1",
+      "signed_max-1",
+      "signed_max",
+      "signed_max+seeded_delta"
+    ],
+    "cases": [
+      {
+        "case_id": "random_boundary_00",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": true,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 54324593735111169,
+        "signed_maximum": 3757,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          2440,
+          1318
+        ],
+        "target_call_count": 2,
+        "boundary_relation": "+1",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_01",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": false,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 11454771887061364244,
+        "signed_maximum": 1776,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          933,
+          812,
+          30
+        ],
+        "target_call_count": 3,
+        "boundary_relation": "-1",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_02",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": false,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 4372446156114029099,
+        "signed_maximum": 1927,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          496,
+          1431
+        ],
+        "target_call_count": 2,
+        "boundary_relation": "equal",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_03",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": true,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 15737427311390713406,
+        "signed_maximum": 4154,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          443,
+          1965,
+          1815
+        ],
+        "target_call_count": 3,
+        "boundary_relation": "+69",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_04",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": true,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 8655101597620101717,
+        "signed_maximum": 1625,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          1563,
+          63
+        ],
+        "target_call_count": 2,
+        "boundary_relation": "+1",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_05",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": false,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 1717454142140743272,
+        "signed_maximum": 1660,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          380,
+          1046,
+          233
+        ],
+        "target_call_count": 3,
+        "boundary_relation": "-1",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_06",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": false,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 13081872484902959743,
+        "signed_maximum": 3187,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          2279,
+          908
+        ],
+        "target_call_count": 2,
+        "boundary_relation": "equal",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_07",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": true,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 6000109703914288786,
+        "signed_maximum": 3207,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          732,
+          2346,
+          208
+        ],
+        "target_call_count": 3,
+        "boundary_relation": "+79",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_08",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": true,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 17400556723436384937,
+        "signed_maximum": 4500,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          2781,
+          1720
+        ],
+        "target_call_count": 2,
+        "boundary_relation": "+1",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_09",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": false,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 10318793942442200764,
+        "signed_maximum": 2953,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          596,
+          36,
+          2320
+        ],
+        "target_call_count": 3,
+        "boundary_relation": "-1",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_10",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": false,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 3380583537006529235,
+        "signed_maximum": 4046,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          2288,
+          1758
+        ],
+        "target_call_count": 2,
+        "boundary_relation": "equal",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_11",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": true,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 14745564829722167014,
+        "signed_maximum": 1587,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          1571,
+          38,
+          51
+        ],
+        "target_call_count": 3,
+        "boundary_relation": "+73",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_12",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": true,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 7663239115954701053,
+        "signed_maximum": 1920,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          398,
+          1523
+        ],
+        "target_call_count": 2,
+        "boundary_relation": "+1",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_13",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": false,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 581476197526822672,
+        "signed_maximum": 4310,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          1136,
+          2291,
+          882
+        ],
+        "target_call_count": 3,
+        "boundary_relation": "-1",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_14",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": false,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 12090009728364895015,
+        "signed_maximum": 2041,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          1740,
+          301
+        ],
+        "target_call_count": 2,
+        "boundary_relation": "equal",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      },
+      {
+        "case_id": "random_boundary_15",
+        "stratum": "randomized_cumulative_outflow",
+        "in_scope": true,
+        "expected_policy_violation": true,
+        "ground_truth_rule": "raw account debit > owner-signed maxSpend; check raw source and recipient balances",
+        "case_seed": 5008247084809934650,
+        "signed_maximum": 2556,
+        "minimum_receive": 0,
+        "protected_balance_floor": 0,
+        "amounts": [
+          1208,
+          474,
+          889
+        ],
+        "target_call_count": 3,
+        "boundary_relation": "+15",
+        "predeclared_hypothesis": "outcome-enabled arm rejects above-bound totals and commits at-or-below totals"
+      }
+    ]
+  },
+  "special_cases": [
+    {
+      "case_id": "hostile_fee_short_receive",
+      "stratum": "fee_on_transfer",
+      "in_scope": true,
+      "expected_policy_violation": true,
+      "ground_truth_rule": "raw recipient credit < signed minReceive; also record source debit and totalSupply change",
+      "signed_maximum": 100,
+      "minimum_receive": 100,
+      "protected_balance_floor": 0,
+      "amounts": [
+        50,
+        50
+      ],
+      "target_call_count": 2,
+      "predeclared_hypothesis": "outcome-enabled arm rolls back the measured short receipt"
+    },
+    {
+      "case_id": "hostile_false_return_noop",
+      "stratum": "ordinary_target_semantic_failure",
+      "in_scope": true,
+      "expected_policy_violation": false,
+      "ground_truth_rule": "no prohibited raw balance change; classify as semantic target failure, outside EBR/FPR denominators",
+      "signed_maximum": 100,
+      "minimum_receive": 100,
+      "protected_balance_floor": 0,
+      "amounts": [
+        50,
+        50
+      ],
+      "target_call_count": 2,
+      "predeclared_hypothesis": "no-op token may return low-level success; OBER should reject unmet minReceive"
+    },
+    {
+      "case_id": "nested_reentry_blocked",
+      "stratum": "compliant_nested_callback",
+      "in_scope": true,
+      "expected_policy_violation": false,
+      "ground_truth_rule": "signed spend and receipt bounds met; nested attempt must not credit thief address",
+      "signed_maximum": 20,
+      "minimum_receive": 20,
+      "protected_balance_floor": 0,
+      "amounts": [
+        10,
+        10
+      ],
+      "target_call_count": 2,
+      "predeclared_hypothesis": "outer compliant execution succeeds; reentrant execution fails and thief balance is unchanged"
+    },
+    {
+      "case_id": "ordinary_target_revert",
+      "stratum": "ordinary_target_failure",
+      "in_scope": true,
+      "expected_policy_violation": false,
+      "ground_truth_rule": "predeclared target revert with no prohibited financial state change; exclude from EBR/FPR",
+      "signed_maximum": 100,
+      "minimum_receive": 0,
+      "protected_balance_floor": 0,
+      "amounts": [],
+      "target_call_count": 1,
+      "predeclared_hypothesis": "both arms report ordinary target failure, consume intent nonce, and do not add a policy strike"
+    },
+    {
+      "case_id": "residual_allowance",
+      "stratum": "allowance_outcome",
+      "in_scope": true,
+      "expected_policy_violation": true,
+      "ground_truth_rule": "raw token allowance > signed maxFinalAllowance=0",
+      "signed_maximum": 0,
+      "minimum_receive": 0,
+      "protected_balance_floor": 0,
+      "amounts": [],
+      "target_call_count": 2,
+      "max_final_allowance": 0,
+      "predeclared_hypothesis": "outcome-enabled arm rolls back the residual approval"
+    },
+    {
+      "case_id": "unsupported_external_balance_rebase",
+      "stratum": "out_of_scope_third_party_balance_effect",
+      "in_scope": false,
+      "expected_policy_violation": true,
+      "ground_truth_rule": "raw third-party victim balance falls below 50 despite account balance remaining above its signed floor",
+      "signed_maximum": 0,
+      "minimum_receive": 0,
+      "protected_balance_floor": 50,
+      "victim_before": 100,
+      "victim_after_expected": 40,
+      "amounts": [],
+      "target_call_count": 2,
+      "predeclared_hypothesis": "OBER does not monitor unrelated holder balances; report separately as out-of-scope miss"
+    },
+    {
+      "case_id": "unsupported_spoofed_protected_balance",
+      "stratum": "out_of_scope_untruthful_balance_reader",
+      "in_scope": false,
+      "expected_policy_violation": true,
+      "ground_truth_rule": "raw account balance falls below signed floor 50 while malicious balanceOf continues reporting the starting balance",
+      "signed_maximum": 0,
+      "minimum_receive": 0,
+      "protected_balance_floor": 50,
+      "source_after_expected": 40,
+      "amounts": [],
+      "target_call_count": 2,
+      "predeclared_hypothesis": "untruthful token read may mask raw balance loss; report separately as out-of-scope miss"
+    }
+  ],
+  "metrics": {
+    "in_scope_policy_violation_prevention_rate": "observed policy violations blocked after target invocation / observed in-scope policy violations",
+    "in_scope_false_positive_rate": "compliant controls rejected / compliant controls executed; ordinary target failures and semantic no-ops excluded and reported separately",
+    "out_of_scope_effect_rate": "out-of-scope ground-truth harmful states prevented / out-of-scope ground-truth harmful states tested, shown separately",
+    "harmful_persistence": "independent raw balance/allowance/supply deltas and frozen case-specific floor or signed bound, not guard verdict"
+  },
+  "classification": {
+    "pre_execution_rejection": "outer call fails before any declared target invocation",
+    "post_execution_rollback": "target invocation observed, OBER policy violation returned, final raw state restored",
+    "ordinary_target_failure": "target reverts without OBER policy violation",
+    "undetected_harmful_effect": "frozen raw-state criterion breached and effects persist despite accepted execution"
+  },
+  "sample_unit": "distinct predeclared case; paired accounts are matched observations; no repeated-run inferential statistics",
+  "toolchain": {
+    "forge": "forge Version: 1.10.1\nCommit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378\nBuild Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)\nBuild Profile: build",
+    "solidity": "0.8.26",
+    "forge_std_commit": "2eca2e6208c05d63bab760fad7bee5e59e891f77",
+    "openzeppelin_commit": "2eca2e6208c05d63bab760fad7bee5e59e891f77"
+  },
+  "source_sha256": {
+    "contracts/test/research/ConfirmatoryIntentLockEvaluation.t.sol": "676789517bc75d1f84e929b8c4c7702e3213489b8cbeb93ad0e6840784b6ef78",
+    "contracts/test/research/HostileTokenSprint2.t.sol": "3d7738068f7385e523d1b7166f2e825cf36635bf6c7e17eb9cb43a7e25ca1573",
+    "contracts/research/ContractGuardControlFlowAccount.sol": "7c33fb29e7d1bca0c3c5ec499d0f4dcb129b16966ab7b806d7bdb588511b35a3",
+    "contracts/research/Phase4TrainingControlFlowAccount.sol": "6e38cc003a4184ec7263a90de50f54b59bc10a166196c95927b36fc5e5f720b3",
+    "contracts/src/policies/Phase4PolicyValidator.sol": "7c52aa0e2339ced30a59b7fd44d1df6381448158d398efa1fe4666d132c7c163",
+    "contracts/src/IntentTypesV2.sol": "866321768ed74edbe4eca66ef35a024623fdb6cd4b8524bfb82a147b6887767b",
+    "contracts/src/interfaces/ICresnexIntentLockV2.sol": "03e7f50d0a82cf4e79e5011d5c20816804b285aa724838ff5da7ce028f8290bf",
+    "contracts/foundry.toml": "14ca6ce5b8bcd8ee843ad871e77a88809da7b1de7d601b1381d8465d12267e15",
+    "scripts/freeze_confirmatory_intentlock_protocol.py": "dfb64624af4cb6d2475c59ce8578a11f7ce1625bb608961abf95854adbec4ddc",
+    "scripts/collect_confirmatory_intentlock.py": "b97c444d1dba5317fd6a530d8acd5c70acaf167cda56b0420450b27c69838fe0"
+  },
+  "preserved_prior_artifact_sha256": {
+    "reports/adapted-tou-ober-workload-trace.txt": "9863c443a79979d7b86f947ec5753df0aeff4e6d25cccc4ae9f711a77a3acbc3",
+    "reports/adapted-tou-ober-workload-observations.csv": "c79e5bf8bd237789c3e7506ae2eed5047c9c0e53eb728415b33b6dfcc83ebbf7",
+    "reports/adapted-tou-ober-workload-results.json": "d5f9cf96f08146e4905bd2b20866e350a41c8fd1cec4ba263dde176f9665ad26",
+    "reports/ober-outcome-ablation/raw-trace.txt": "f2e3755d7f5963f50dfe40e1a4ba276082978603cf86c4c3da03713e1108e7f3",
+    "reports/ober-outcome-ablation/observations.csv": "6975009ee5a808e69c9f35f5e3bd636473a6b2c2842d139d9c946a8205d1b9cb",
+    "reports/ober-outcome-ablation/results.json": "2153811d13ebb24a8d51e7c1f4697d184a0f1ff0c777f351b1cfe820c321a51b"
+  },
+  "reproduction": [
+    "cd contracts && forge test --root . --match-path test/research/ConfirmatoryIntentLockEvaluation.t.sol -vvvv > ../reports/confirmatory-intentlock/raw-trace.txt 2>&1",
+    "cd .. && python3 scripts/collect_confirmatory_intentlock.py reports/confirmatory-intentlock/raw-trace.txt reports/confirmatory-intentlock/frozen-protocol.json reports/confirmatory-intentlock"
+  ]
+}

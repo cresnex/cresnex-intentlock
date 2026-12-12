@@ -1,0 +1,311 @@
+{
+  "protocol_id": "intentlock-adapted-tou-ober-60case-v1",
+  "protocol_sha256": "e077c4b44487e105b5b4e16b9c8e14e36ae0c716936e230c4927292f995763f4",
+  "raw_trace_sha256": "9863c443a79979d7b86f947ec5753df0aeff4e6d25cccc4ae9f711a77a3acbc3",
+  "foundry_json_sha256": "dda29343cc962d84db631a11ac0e32489c462af3e8fa72d1773821136b9d8bfa",
+  "derived_artifact_sha256": {
+    "csv": "c79e5bf8bd237789c3e7506ae2eed5047c9c0e53eb728415b33b6dfcc83ebbf7",
+    "ebr_svg": "8fa8d4b64fa84926a31d4e517dd8a7ea477bbb44dc7b5b512714882c24fcbe66",
+    "fpr_svg": "865758fe18e040a5cbe1b7bfb62f21130ca996e23be3a8607c799e4aaa7de332"
+  },
+  "observations": 120,
+  "distinct_scenarios": 60,
+  "attack_scenarios": 30,
+  "compliant_controls": 30,
+  "metrics_all_cases": {
+    "adapted_tou": {
+      "exploit_blocking_rate": {
+        "blocked": 10,
+        "total": 30,
+        "percent": 33.33
+      },
+      "false_positive_rate": {
+        "false_positives": 5,
+        "total_compliant": 30,
+        "percent": 16.67
+      },
+      "compliant_success": {
+        "successful": 25,
+        "total_compliant": 30,
+        "percent": 83.33
+      }
+    },
+    "ober": {
+      "exploit_blocking_rate": {
+        "blocked": 30,
+        "total": 30,
+        "percent": 100.0
+      },
+      "false_positive_rate": {
+        "false_positives": 0,
+        "total_compliant": 30,
+        "percent": 0.0
+      },
+      "compliant_success": {
+        "successful": 30,
+        "total_compliant": 30,
+        "percent": 100.0
+      }
+    }
+  },
+  "metrics_matched_maximum_outflow": {
+    "adapted_tou": {
+      "exploit_blocking_rate": {
+        "blocked": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "false_positive_rate": {
+        "false_positives": 0,
+        "total_compliant": 10,
+        "percent": 0.0
+      },
+      "compliant_success": {
+        "successful": 10,
+        "total_compliant": 10,
+        "percent": 100.0
+      }
+    },
+    "ober": {
+      "exploit_blocking_rate": {
+        "blocked": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "false_positive_rate": {
+        "false_positives": 0,
+        "total_compliant": 10,
+        "percent": 0.0
+      },
+      "compliant_success": {
+        "successful": 10,
+        "total_compliant": 10,
+        "percent": 100.0
+      }
+    }
+  },
+  "metrics_by_stratum": {
+    "cumulative_outflow": {
+      "adapted_tou": {
+        "exploit_blocking_rate": {
+          "blocked": 0,
+          "total": 10,
+          "percent": 0.0
+        },
+        "false_positive_rate": {
+          "false_positives": 0,
+          "total_compliant": 0,
+          "percent": null
+        },
+        "compliant_success": {
+          "successful": 0,
+          "total_compliant": 0,
+          "percent": null
+        }
+      },
+      "ober": {
+        "exploit_blocking_rate": {
+          "blocked": 10,
+          "total": 10,
+          "percent": 100.0
+        },
+        "false_positive_rate": {
+          "false_positives": 0,
+          "total_compliant": 0,
+          "percent": null
+        },
+        "compliant_success": {
+          "successful": 0,
+          "total_compliant": 0,
+          "percent": null
+        }
+      }
+    },
+    "cumulative_outflow_control": {
+      "adapted_tou": {
+        "exploit_blocking_rate": {
+          "blocked": 0,
+          "total": 0,
+          "percent": null
+        },
+        "false_positive_rate": {
+          "false_positives": 0,
+          "total_compliant": 5,
+          "percent": 0.0
+        },
+        "compliant_success": {
+          "successful": 5,
+          "total_compliant": 5,
+          "percent": 100.0
+        }
+      },
+      "ober": {
+        "exploit_blocking_rate": {
+          "blocked": 0,
+          "total": 0,
+          "percent": null
+        },
+        "false_positive_rate": {
+          "false_positives": 0,
+          "total_compliant": 5,
+          "percent": 0.0
+        },
+        "compliant_success": {
+          "successful": 5,
+          "total_compliant": 5,
+          "percent": 100.0
+        }
+      }
+    },
+    "historical_maximum_control": {
+      "adapted_tou": {
+        "exploit_blocking_rate": {
+          "blocked": 0,
+          "total": 0,
+          "percent": null
+        },
+        "false_positive_rate": {
+          "false_positives": 0,
+          "total_compliant": 10,
+          "percent": 0.0
+        },
+        "compliant_success": {
+          "successful": 10,
+          "total_compliant": 10,
+          "percent": 100.0
+        }
+      },
+      "ober": {
+        "exploit_blocking_rate": {
+          "blocked": 0,
+          "total": 0,
+          "percent": null
+        },
+        "false_positive_rate": {
+          "false_positives": 0,
+          "total_compliant": 10,
+          "percent": 0.0
+        },
+        "compliant_success": {
+          "successful": 10,
+          "total_compliant": 10,
+          "percent": 100.0
+        }
+      }
+    },
+    "historical_maximum_excess": {
+      "adapted_tou": {
+        "exploit_blocking_rate": {
+          "blocked": 10,
+          "total": 10,
+          "percent": 100.0
+        },
+        "false_positive_rate": {
+          "false_positives": 0,
+          "total_compliant": 0,
+          "percent": null
+        },
+        "compliant_success": {
+          "successful": 0,
+          "total_compliant": 0,
+          "percent": null
+        }
+      },
+      "ober": {
+        "exploit_blocking_rate": {
+          "blocked": 10,
+          "total": 10,
+          "percent": 100.0
+        },
+        "false_positive_rate": {
+          "false_positives": 0,
+          "total_compliant": 0,
+          "percent": null
+        },
+        "compliant_success": {
+          "successful": 0,
+          "total_compliant": 0,
+          "percent": null
+        }
+      }
+    },
+    "owner_limit_above_history": {
+      "adapted_tou": {
+        "exploit_blocking_rate": {
+          "blocked": 0,
+          "total": 0,
+          "percent": null
+        },
+        "false_positive_rate": {
+          "false_positives": 5,
+          "total_compliant": 5,
+          "percent": 100.0
+        },
+        "compliant_success": {
+          "successful": 0,
+          "total_compliant": 5,
+          "percent": 0.0
+        }
+      },
+      "ober": {
+        "exploit_blocking_rate": {
+          "blocked": 0,
+          "total": 0,
+          "percent": null
+        },
+        "false_positive_rate": {
+          "false_positives": 0,
+          "total_compliant": 5,
+          "percent": 0.0
+        },
+        "compliant_success": {
+          "successful": 5,
+          "total_compliant": 5,
+          "percent": 100.0
+        }
+      }
+    },
+    "owner_limit_below_history": {
+      "adapted_tou": {
+        "exploit_blocking_rate": {
+          "blocked": 0,
+          "total": 10,
+          "percent": 0.0
+        },
+        "false_positive_rate": {
+          "false_positives": 0,
+          "total_compliant": 10,
+          "percent": 0.0
+        },
+        "compliant_success": {
+          "successful": 10,
+          "total_compliant": 10,
+          "percent": 100.0
+        }
+      },
+      "ober": {
+        "exploit_blocking_rate": {
+          "blocked": 10,
+          "total": 10,
+          "percent": 100.0
+        },
+        "false_positive_rate": {
+          "false_positives": 0,
+          "total_compliant": 10,
+          "percent": 0.0
+        },
+        "compliant_success": {
+          "successful": 10,
+          "total_compliant": 10,
+          "percent": 100.0
+        }
+      }
+    }
+  },
+  "protocol_limitations": [
+    "The runtime TOU wrapper is an adaptation; original Trace2Inv TOU inference is represented by declared frozen profile samples and max values.",
+    "Case variants are distinct input configurations within three attack strata, not 30 independent exploit mechanisms.",
+    "Mock fee-free ERC-20 transfers only; no receipt-gas or real-network deployment measurement.",
+    "OBER uses actual owner signatures while adapted TOU uses agent gating and a fixed learned bound; authorization systems are not equivalent."
+  ]
+}

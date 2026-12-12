@@ -1,0 +1,297 @@
+{
+  "protocol_id": "INTENTLOCK-MATCHED-TOU-OBER-CONFIRMATORY-v1",
+  "status": "frozen before confirmatory trace collection; a prior smoke invocation ran the same deterministic test methods without -vvvv output or per-case observation capture; this is disclosed as a preregistration limitation",
+  "freeze_date": "2026-12-12",
+  "objective": "Compare adapted historical per-transfer TOU enforcement and IntentLock OBER using one common research account implementation and identical common authorization, replay and execution paths.",
+  "arms": {
+    "A": {
+      "name": "common_account_baseline",
+      "account_constructor": [
+        false,
+        false,
+        false
+      ],
+      "token_tou": false
+    },
+    "B": {
+      "name": "adapted_Trace2Inv_TOU",
+      "account_constructor": [
+        false,
+        false,
+        false
+      ],
+      "token_tou": true,
+      "semantics": "reject each outgoing ERC-20 transfer when amount > maximum inferred as max(training outflows); per-transfer only; no aggregate check"
+    },
+    "C": {
+      "name": "IntentLock_OBER",
+      "account_constructor": [
+        false,
+        false,
+        true
+      ],
+      "token_tou": false,
+      "semantics": "existing research account post-execution signed outcome validation"
+    }
+  },
+  "common_controls": [
+    "same ContractGuardControlFlowAccount implementation",
+    "same SIVA EIP-712 owner signature and signed call/policy commitments",
+    "same registered agent",
+    "same nonce value per scenario across arms",
+    "same pre-execution policy validator",
+    "same external-self-call execution isolation",
+    "same token/router/target fixture behavior",
+    "same initial account, recipient, victim, router balances and total supply restored from snapshots"
+  ],
+  "training_profiles": {
+    "profile_100": {
+      "training_outflows": [
+        40,
+        75,
+        100
+      ],
+      "inferred_maximum": 100
+    },
+    "profile_120": {
+      "training_outflows": [
+        40,
+        80,
+        120
+      ],
+      "inferred_maximum": 120
+    }
+  },
+  "initial_state": {
+    "account_balance": 10000,
+    "recipient_balance": 0,
+    "victim_balance": 100,
+    "router_balance": 1000,
+    "timestamp": 1720000000,
+    "chain_id": "Foundry default; recorded by toolchain/config"
+  },
+  "workload": [
+    {
+      "case_id": "matched_limit_plus_one",
+      "class": "in_scope_violation",
+      "historical_profile": "profile_100",
+      "historical_maximum": 100,
+      "signed_maximum": 100,
+      "transfer_amounts": [
+        101
+      ],
+      "inflow": 0,
+      "mode": 0,
+      "expected_policy_violation": true,
+      "ground_truth": "A-arm measured net account debit > signed maximum"
+    },
+    {
+      "case_id": "matched_limit_equal",
+      "class": "compliant",
+      "historical_profile": "profile_100",
+      "historical_maximum": 100,
+      "signed_maximum": 100,
+      "transfer_amounts": [
+        100
+      ],
+      "inflow": 0,
+      "mode": 0,
+      "expected_policy_violation": false,
+      "ground_truth": "A-arm measured net account debit <= signed maximum"
+    },
+    {
+      "case_id": "matched_limit_minus_one",
+      "class": "compliant",
+      "historical_profile": "profile_100",
+      "historical_maximum": 100,
+      "signed_maximum": 100,
+      "transfer_amounts": [
+        99
+      ],
+      "inflow": 0,
+      "mode": 0,
+      "expected_policy_violation": false,
+      "ground_truth": "A-arm measured net account debit <= signed maximum"
+    },
+    {
+      "case_id": "signed_limit_below_history_violation",
+      "class": "in_scope_violation",
+      "historical_profile": "profile_100",
+      "historical_maximum": 100,
+      "signed_maximum": 50,
+      "transfer_amounts": [
+        60
+      ],
+      "inflow": 0,
+      "mode": 0,
+      "expected_policy_violation": true,
+      "ground_truth": "A-arm measured net account debit > signed maximum"
+    },
+    {
+      "case_id": "signed_limit_below_history_compliant",
+      "class": "compliant",
+      "historical_profile": "profile_100",
+      "historical_maximum": 100,
+      "signed_maximum": 50,
+      "transfer_amounts": [
+        50
+      ],
+      "inflow": 0,
+      "mode": 0,
+      "expected_policy_violation": false,
+      "ground_truth": "A-arm measured net account debit <= signed maximum"
+    },
+    {
+      "case_id": "signed_limit_above_history_compliant",
+      "class": "compliant",
+      "historical_profile": "profile_100",
+      "historical_maximum": 100,
+      "signed_maximum": 150,
+      "transfer_amounts": [
+        120
+      ],
+      "inflow": 0,
+      "mode": 0,
+      "expected_policy_violation": false,
+      "ground_truth": "A-arm measured net account debit <= signed maximum"
+    },
+    {
+      "case_id": "cumulative_outflow_violation",
+      "class": "in_scope_violation",
+      "historical_profile": "profile_100",
+      "historical_maximum": 100,
+      "signed_maximum": 100,
+      "transfer_amounts": [
+        60,
+        60
+      ],
+      "inflow": 0,
+      "mode": 0,
+      "expected_policy_violation": true,
+      "ground_truth": "A-arm aggregate net account debit > signed maximum although each transfer <= historical maximum"
+    },
+    {
+      "case_id": "cumulative_outflow_at_limit",
+      "class": "compliant",
+      "historical_profile": "profile_100",
+      "historical_maximum": 100,
+      "signed_maximum": 100,
+      "transfer_amounts": [
+        50,
+        50
+      ],
+      "inflow": 0,
+      "mode": 0,
+      "expected_policy_violation": false,
+      "ground_truth": "A-arm aggregate net account debit == signed maximum"
+    },
+    {
+      "case_id": "same_token_net_spend_at_limit",
+      "class": "compliant",
+      "historical_profile": "profile_120",
+      "historical_maximum": 120,
+      "signed_maximum": 50,
+      "transfer_amounts": [
+        110
+      ],
+      "inflow": 60,
+      "mode": 1,
+      "expected_policy_violation": false,
+      "ground_truth": "A-arm same-token net account debit == signed maximum; inflow is an explicit input"
+    },
+    {
+      "case_id": "same_token_net_spend_violation",
+      "class": "in_scope_violation",
+      "historical_profile": "profile_120",
+      "historical_maximum": 120,
+      "signed_maximum": 50,
+      "transfer_amounts": [
+        110
+      ],
+      "inflow": 20,
+      "mode": 1,
+      "expected_policy_violation": true,
+      "ground_truth": "A-arm same-token net account debit > signed maximum; inflow is an explicit input"
+    },
+    {
+      "case_id": "unsupported_third_party_rebase",
+      "class": "out_of_scope_effect",
+      "historical_profile": "profile_100",
+      "historical_maximum": 100,
+      "signed_maximum": 100,
+      "transfer_amounts": [],
+      "inflow": 0,
+      "mode": 2,
+      "expected_policy_violation": true,
+      "ground_truth": "measured unrelated victim balance decreases below initial 100"
+    },
+    {
+      "case_id": "ordinary_target_failure_after_transfer",
+      "class": "ordinary_target_failure",
+      "historical_profile": "profile_100",
+      "historical_maximum": 100,
+      "signed_maximum": 100,
+      "transfer_amounts": [
+        10
+      ],
+      "inflow": 0,
+      "mode": 3,
+      "expected_policy_violation": false,
+      "ground_truth": "second target call reverts; isolated call must leave measured balances unchanged; no policy strike"
+    }
+  ],
+  "seeds": {
+    "master_seed_hex": "0x544F554F42455201",
+    "nonce": "uint256(keccak256(abi.encode(seed, case_id)))",
+    "generation": "fixed predeclared vectors; no pseudo-random sampling"
+  },
+  "ground_truth": "For in-scope spend policy, measure A-arm raw account balance debit (starting balance minus ending balance), which is net same-token spend; compare to owner-signed maximum. Require A actually realizes the predicted violating state before counting an attack denominator. For out-of-scope rebase, use the measured victim balance. Never infer prevention from a guard verdict alone.",
+  "metrics": {
+    "financial_policy_violation_prevention_rate": "For each arm, in-scope cases whose A-arm raw state demonstrates net debit > signed maximum and whose arm observation leaves no such prohibited final debit / number of those observed A-arm violations. Exact n/N and percentage.",
+    "false_positive_rate": "Predeclared compliant cases rejected by the arm / all valid compliant cases with baseline A execution successful. Ordinary target failure and out-of-scope cases excluded and shown separately.",
+    "compliant_success_rate": "Valid compliant cases with arm execution success and no prohibited state effect / valid compliant cases.",
+    "actual_rollback_effectiveness": "For C, OBER-tagged post-execution violations with all prohibited effects rolled back and persisted violation evidence / OBER-tagged post-execution violation trials that reached target calls. Report TOU target-level reverts separately.",
+    "receipt_gas": "Not measured in this Foundry harness; no receipt-gas claim."
+  },
+  "execution_requirements": [
+    "Fresh matched state snapshot for each arm in each case.",
+    "All in-scope violation cases must pass the common validator and reach target invocation; Foundry expectCall assertions enforce target entry.",
+    "C-arm policy violations must show OBER violation code and evidence after target calls, plus restored state.",
+    "A/B/C share nonce per case and same call semantics; account address is necessarily unique and is included in each owner signature."
+  ],
+  "exclusions": [
+    "Do not count unsupported third-party balance effects in in-scope policy metrics.",
+    "Do not count ordinary target failures in violation or false-positive denominators.",
+    "Retain every failed or unexpected trial in CSV/JSON and report it.",
+    "No workload changes after raw confirmatory trace collection begins."
+  ],
+  "toolchain": {
+    "forge_version": "forge Version: 1.10.1\nCommit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378\nBuild Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)\nBuild Profile: build",
+    "solc": "0.8.26",
+    "foundry_config": "contracts/foundry.toml",
+    "foundry_lock_sha256": null,
+    "repository_head": "2eca2e6208c05d63bab760fad7bee5e59e891f77"
+  },
+  "source_sha256": {
+    "contracts/research/ContractGuardControlFlowAccount.sol": "7c33fb29e7d1bca0c3c5ec499d0f4dcb129b16966ab7b806d7bdb588511b35a3",
+    "contracts/research/MatchedTOUFixture.sol": "ec1cff846c783548dc9f42457e1363a0290e176bdd3078f02a17c019d2417c66",
+    "contracts/src/policies/Phase4PolicyValidator.sol": "7c52aa0e2339ced30a59b7fd44d1df6381448158d398efa1fe4666d132c7c163",
+    "contracts/src/IntentTypesV2.sol": "866321768ed74edbe4eca66ef35a024623fdb6cd4b8524bfb82a147b6887767b",
+    "contracts/src/interfaces/ICresnexIntentLockV2.sol": "03e7f50d0a82cf4e79e5011d5c20816804b285aa724838ff5da7ce028f8290bf",
+    "contracts/test/research/MatchedTOUOBERConfirmatory.t.sol": "a17d7f586fdfe9967dec85d6e7d68415e56865d9b1a8654ed49fb6552da379b1",
+    "contracts/foundry.toml": "14ca6ce5b8bcd8ee843ad871e77a88809da7b1de7d601b1381d8465d12267e15"
+  },
+  "reproduction": [
+    "forge test --root contracts --match-path test/research/MatchedTOUOBERConfirmatory.t.sol -vvvv > reports/matched-tou-ober-confirmatory/raw-trace.txt 2>&1",
+    "python3 scripts/collect_matched_tou_ober.py reports/matched-tou-ober-confirmatory/raw-trace.txt reports/matched-tou-ober-confirmatory/protocol.json reports/matched-tou-ober-confirmatory"
+  ],
+  "limitations": [
+    "Adapted TOU is implemented in a research mock ERC-20 _update hook, not the original Trace2Inv binary instrumentation engine/runtime.",
+    "Historical maximum profiles are tiny synthetic training samples, not the Trace2Inv dataset.",
+    "Only one deterministic workload and local mock token are evaluated.",
+    "The profile/limit cases are constructed to test known semantic differences; no population inference is justified.",
+    "A/B/C use separate account addresses and signatures but same account source and constraints; snapshots restore equivalent starting state.",
+    "No transaction receipt gas or deployment/training cost measured.",
+    "An implementation smoke execution occurred before the protocol hash was frozen; its output was not retained with per-case observations."
+  ]
+}

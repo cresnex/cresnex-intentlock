@@ -1,0 +1,319 @@
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 5.19s
+Compiler run successful!
+
+Ran 4 tests for test/research/AdaptedTOUvsOBER.t.sol:AdaptedTOUvsOBERTest
+[PASS] testMatchedLimitEquivalenceCompliantControl() (gas: 367786)
+Traces:
+  [370586] AdaptedTOUvsOBERTest::testMatchedLimitEquivalenceCompliantControl()
+    ├─ [148] AdaptedTOURuntimeGuard::learnedMaximum() [staticcall]
+    │   └─ ← [Return] 100000000 [1e8]
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000B0b)
+    │   └─ ← [Return]
+    ├─ [56710] AdaptedTOURuntimeGuard::executeTransfer(MockERC20: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], 0x000000000000000000000000000000000000cafE, 75000000 [7.5e7])
+    │   ├─ [29630] MockERC20::transfer(0x000000000000000000000000000000000000cafE, 75000000 [7.5e7])
+    │   │   ├─ emit Transfer(from: AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598], to: 0x000000000000000000000000000000000000cafE, amount: 75000000 [7.5e7])
+    │   │   └─ ← [Return] true
+    │   ├─ emit TOUTransfer(token: MockERC20: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], recipient: 0x000000000000000000000000000000000000cafE, amount: 75000000 [7.5e7], learnedMaximum: 100000000 [1e8])
+    │   └─ ← [Stop]
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 925000000 [9.25e8]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 75000000 [7.5e7]
+    ├─ emit Observation(scenario: "matched_compliant", arm: "adapted_tou", blocked: false, amount: 75000000 [7.5e7], limit: 100000000 [1e8], sourceBefore: 1000000000 [1e9], sourceAfter: 925000000 [9.25e8], recipientBefore: 0, recipientAfter: 75000000 [7.5e7])
+    ├─ [0] VM::assertFalse(false, "unexpected TOU acceptance") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [3233] CresnexIntentLockAccountV2::hashCalls([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe00000000000000000000000000000000000000000000000000000000047868c0, operation: 0 })]) [staticcall]
+    │   └─ ← [Return] 0xef242e95111f392ca003929c1d8a54505e9c82e19d236fd668130d95e54e250b
+    ├─ [5329] CresnexIntentLockAccountV2::hashPolicy(Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 100000000 [1e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 })) [staticcall]
+    │   └─ ← [Return] 0xa6a6b8d3df580698cfe232e7b3a673ade6d91735cbd94651d2a37eb5b80b93b2
+    ├─ [1962] CresnexIntentLockAccountV2::hashIntent(IntentManifest({ version: 2, account: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, owner: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, agent: 0x0000000000000000000000000000000000000B0b, chainId: 31337 [3.133e4], callsHash: 0xef242e95111f392ca003929c1d8a54505e9c82e19d236fd668130d95e54e250b, policyHash: 0xa6a6b8d3df580698cfe232e7b3a673ade6d91735cbd94651d2a37eb5b80b93b2, nonce: 1002, validAfter: 1700000000 [1.7e9], validUntil: 1700003600 [1.7e9], allowBatch: false, evidenceMode: 1 })) [staticcall]
+    │   └─ ← [Return] 0x5b336bccc3e0f5242910e5c10bb5faaeffda6d07e645a72339d076e3fb99490a
+    ├─ [0] VM::sign("<pk>", 0x5b336bccc3e0f5242910e5c10bb5faaeffda6d07e645a72339d076e3fb99490a) [staticcall]
+    │   └─ ← [Return] 28, 0x693f087fefafb7dc689f7d4e7fffb717f8dd29c326c0ad924feec2e9827fa1c6, 0x0c277a4cb869d7bb56dd07f71f36eb8b28a49af4bd0f3c21a34921936776bb4e
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000B0b)
+    │   └─ ← [Return]
+    ├─ [140883] CresnexIntentLockAccountV2::executeIntent(IntentManifest({ version: 2, account: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, owner: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, agent: 0x0000000000000000000000000000000000000B0b, chainId: 31337 [3.133e4], callsHash: 0xef242e95111f392ca003929c1d8a54505e9c82e19d236fd668130d95e54e250b, policyHash: 0xa6a6b8d3df580698cfe232e7b3a673ade6d91735cbd94651d2a37eb5b80b93b2, nonce: 1002, validAfter: 1700000000 [1.7e9], validUntil: 1700003600 [1.7e9], allowBatch: false, evidenceMode: 1 }), [ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe00000000000000000000000000000000000000000000000000000000047868c0, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 100000000 [1e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), 0x693f087fefafb7dc689f7d4e7fffb717f8dd29c326c0ad924feec2e9827fa1c60c277a4cb869d7bb56dd07f71f36eb8b28a49af4bd0f3c21a34921936776bb4e1c)
+    │   ├─ [3738] Phase4PolicyValidator::validateShape(Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 100000000 [1e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   └─ ← [Stop]
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x5b336bccc3e0f5242910e5c10bb5faaeffda6d07e645a72339d076e3fb99490a, 28, 47604219129449934030962138165929609179875208173509296776570986113097835454918, 5497505299956811630835958610031308456861334961074737738891715403778427894606) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [48558] CresnexIntentLockAccountV2::executeIsolated([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe00000000000000000000000000000000000000000000000000000000047868c0, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 100000000 [1e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }))
+    │   │   ├─ [2880] Phase4PolicyValidator::validateCalls([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe00000000000000000000000000000000000000000000000000000000047868c0, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 100000000 [1e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   └─ ← [Return] 1000000000 [1e9]
+    │   │   ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [25630] MockERC20::transfer(0x000000000000000000000000000000000000cafE, 75000000 [7.5e7])
+    │   │   │   ├─ emit Transfer(from: CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], to: 0x000000000000000000000000000000000000cafE, amount: 75000000 [7.5e7])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   └─ ← [Return] 925000000 [9.25e8]
+    │   │   ├─ [537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   │   │   └─ ← [Return] 75000000 [7.5e7]
+    │   │   └─ ← [Return]
+    │   ├─ emit IntentExecuted(intentDigest: 0x5b336bccc3e0f5242910e5c10bb5faaeffda6d07e645a72339d076e3fb99490a, agent: 0x0000000000000000000000000000000000000B0b, callsHash: 0xef242e95111f392ca003929c1d8a54505e9c82e19d236fd668130d95e54e250b)
+    │   └─ ← [Return] true, 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 925000000 [9.25e8]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 75000000 [7.5e7]
+    ├─ emit Observation(scenario: "matched_compliant", arm: "ober", blocked: false, amount: 75000000 [7.5e7], limit: 100000000 [1e8], sourceBefore: 1000000000 [1e9], sourceAfter: 925000000 [9.25e8], recipientBefore: 0, recipientAfter: 75000000 [7.5e7])
+    ├─ [0] VM::assertEq(false, false, "unexpected OBER verdict") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 75000000 [7.5e7]
+    ├─ [0] VM::assertEq(75000000 [7.5e7], 75000000 [7.5e7]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 75000000 [7.5e7]
+    ├─ [0] VM::assertEq(75000000 [7.5e7], 75000000 [7.5e7]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 925000000 [9.25e8]
+    ├─ [0] VM::assertEq(925000000 [9.25e8], 925000000 [9.25e8]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 925000000 [9.25e8]
+    ├─ [0] VM::assertEq(925000000 [9.25e8], 925000000 [9.25e8]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Return]
+
+[PASS] testMatchedLimitEquivalenceFinancialViolation() (gas: 410929)
+Traces:
+  [413729] AdaptedTOUvsOBERTest::testMatchedLimitEquivalenceFinancialViolation()
+    ├─ [148] AdaptedTOURuntimeGuard::learnedMaximum() [staticcall]
+    │   └─ ← [Return] 100000000 [1e8]
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000B0b)
+    │   └─ ← [Return]
+    ├─ [22146] AdaptedTOURuntimeGuard::executeTransfer(MockERC20: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], 0x000000000000000000000000000000000000cafE, 101000000 [1.01e8])
+    │   └─ ← [Revert] TokenOutUpperBoundExceeded(101000000 [1.01e8], 100000000 [1e8])
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ emit Observation(scenario: "matched_violation", arm: "adapted_tou", blocked: true, amount: 101000000 [1.01e8], limit: 100000000 [1e8], sourceBefore: 1000000000 [1e9], sourceAfter: 1000000000 [1e9], recipientBefore: 0, recipientAfter: 0)
+    ├─ [0] VM::assertTrue(true, "unexpected TOU rejection") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [3233] CresnexIntentLockAccountV2::hashCalls([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000006052340, operation: 0 })]) [staticcall]
+    │   └─ ← [Return] 0x63bf4dacdf221f3254aff9934baaca3b18c85928d6ee91eab92ab67116da6157
+    ├─ [5329] CresnexIntentLockAccountV2::hashPolicy(Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 100000000 [1e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 })) [staticcall]
+    │   └─ ← [Return] 0xa6a6b8d3df580698cfe232e7b3a673ade6d91735cbd94651d2a37eb5b80b93b2
+    ├─ [1962] CresnexIntentLockAccountV2::hashIntent(IntentManifest({ version: 2, account: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, owner: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, agent: 0x0000000000000000000000000000000000000B0b, chainId: 31337 [3.133e4], callsHash: 0x63bf4dacdf221f3254aff9934baaca3b18c85928d6ee91eab92ab67116da6157, policyHash: 0xa6a6b8d3df580698cfe232e7b3a673ade6d91735cbd94651d2a37eb5b80b93b2, nonce: 1001, validAfter: 1700000000 [1.7e9], validUntil: 1700003600 [1.7e9], allowBatch: false, evidenceMode: 1 })) [staticcall]
+    │   └─ ← [Return] 0x349258c850c9a89981602d72369d40b6fb3a8be8027e1f4a3b2223262388c35e
+    ├─ [0] VM::sign("<pk>", 0x349258c850c9a89981602d72369d40b6fb3a8be8027e1f4a3b2223262388c35e) [staticcall]
+    │   └─ ← [Return] 27, 0xd8a45e33c99d502fb582e8ebc402ce769079493f64b511c6094ceafcc130cd48, 0x29e0760b3d5ed49b312fc3f2fc939ab2c19a01c3cbfb682152063dccecbdd1de
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000B0b)
+    │   └─ ← [Return]
+    ├─ [218526] CresnexIntentLockAccountV2::executeIntent(IntentManifest({ version: 2, account: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, owner: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, agent: 0x0000000000000000000000000000000000000B0b, chainId: 31337 [3.133e4], callsHash: 0x63bf4dacdf221f3254aff9934baaca3b18c85928d6ee91eab92ab67116da6157, policyHash: 0xa6a6b8d3df580698cfe232e7b3a673ade6d91735cbd94651d2a37eb5b80b93b2, nonce: 1001, validAfter: 1700000000 [1.7e9], validUntil: 1700003600 [1.7e9], allowBatch: false, evidenceMode: 1 }), [ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000006052340, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 100000000 [1e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), 0xd8a45e33c99d502fb582e8ebc402ce769079493f64b511c6094ceafcc130cd4829e0760b3d5ed49b312fc3f2fc939ab2c19a01c3cbfb682152063dccecbdd1de1b)
+    │   ├─ [3738] Phase4PolicyValidator::validateShape(Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 100000000 [1e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   └─ ← [Stop]
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x349258c850c9a89981602d72369d40b6fb3a8be8027e1f4a3b2223262388c35e, 27, 97989988372955558790141147690797533116844942491213879376287829164290808532296, 18941415243515675432218144394907815457032866711681661341497931410532529459678) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [6784] CresnexIntentLockAccountV2::executeIsolated([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000006052340, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 100000000 [1e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }))
+    │   │   ├─ [3116] Phase4PolicyValidator::validateCalls([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000006052340, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 100000000 [1e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   └─ ← [Revert] PolicyViolation(1, 0x38a4483419f58b94d24dbf943c3e7c327cc44a74f9c0353af0cfd43533390568)
+    │   │   └─ ← [Revert] PolicyViolation(1, 0x38a4483419f58b94d24dbf943c3e7c327cc44a74f9c0353af0cfd43533390568)
+    │   ├─ emit IntentViolation(intentDigest: 0x349258c850c9a89981602d72369d40b6fb3a8be8027e1f4a3b2223262388c35e, agent: 0x0000000000000000000000000000000000000B0b, code: 1, module: 0, evidenceHash: 0x7cc3c9d2b38a68b926e18402318646b14cd7155d229882e64cafc1b9d886cf7f, strikeCount: 1, quarantined: false)
+    │   └─ ← [Return] false, 0x7cc3c9d2b38a68b926e18402318646b14cd7155d229882e64cafc1b9d886cf7f
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ emit Observation(scenario: "matched_violation", arm: "ober", blocked: true, amount: 101000000 [1.01e8], limit: 100000000 [1e8], sourceBefore: 1000000000 [1e9], sourceAfter: 1000000000 [1e9], recipientBefore: 0, recipientAfter: 0)
+    ├─ [0] VM::assertEq(true, true, "unexpected OBER verdict") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [0] VM::assertEq(1000000000 [1e9], 1000000000 [1e9]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [0] VM::assertEq(1000000000 [1e9], 1000000000 [1e9]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Return]
+
+[PASS] testOwnerSignedLimitAboveHistoricalMaximum() (gas: 333220)
+Traces:
+  [336020] AdaptedTOUvsOBERTest::testOwnerSignedLimitAboveHistoricalMaximum()
+    ├─ [148] AdaptedTOURuntimeGuard::learnedMaximum() [staticcall]
+    │   └─ ← [Return] 100000000 [1e8]
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000B0b)
+    │   └─ ← [Return]
+    ├─ [22146] AdaptedTOURuntimeGuard::executeTransfer(MockERC20: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], 0x000000000000000000000000000000000000cafE, 125000000 [1.25e8])
+    │   └─ ← [Revert] TokenOutUpperBoundExceeded(125000000 [1.25e8], 100000000 [1e8])
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ emit Observation(scenario: "owner_limit_above_history", arm: "adapted_tou", blocked: true, amount: 125000000 [1.25e8], limit: 100000000 [1e8], sourceBefore: 1000000000 [1e9], sourceAfter: 1000000000 [1e9], recipientBefore: 0, recipientAfter: 0)
+    ├─ [0] VM::assertTrue(true, "unexpected TOU rejection") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [3233] CresnexIntentLockAccountV2::hashCalls([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000007735940, operation: 0 })]) [staticcall]
+    │   └─ ← [Return] 0x4b21fbcff56b5b95df55ab4ee82e890b057257d92818ea0a67b7ee024b4d9472
+    ├─ [5329] CresnexIntentLockAccountV2::hashPolicy(Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 150000000 [1.5e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000008f0d18000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 })) [staticcall]
+    │   └─ ← [Return] 0xf21d919077a191620a6803ac855a3cfe37f0f7771c45095df49c1bb36ad63ef7
+    ├─ [1962] CresnexIntentLockAccountV2::hashIntent(IntentManifest({ version: 2, account: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, owner: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, agent: 0x0000000000000000000000000000000000000B0b, chainId: 31337 [3.133e4], callsHash: 0x4b21fbcff56b5b95df55ab4ee82e890b057257d92818ea0a67b7ee024b4d9472, policyHash: 0xf21d919077a191620a6803ac855a3cfe37f0f7771c45095df49c1bb36ad63ef7, nonce: 1012, validAfter: 1700000000 [1.7e9], validUntil: 1700003600 [1.7e9], allowBatch: false, evidenceMode: 1 })) [staticcall]
+    │   └─ ← [Return] 0x9ca4af20718c712c194058b4a8847d19750de750c71255fedcdda6d660fc01c8
+    ├─ [0] VM::sign("<pk>", 0x9ca4af20718c712c194058b4a8847d19750de750c71255fedcdda6d660fc01c8) [staticcall]
+    │   └─ ← [Return] 27, 0x0da0c7f024277e4d0640ac50b5db11acac3f93eb6e86a3e94500dd14a330728f, 0x4db903ccb18c76c30e462cba39f761e777c6e61d1c824df81eadf01c7f0be5bb
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000B0b)
+    │   └─ ← [Return]
+    ├─ [140895] CresnexIntentLockAccountV2::executeIntent(IntentManifest({ version: 2, account: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, owner: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, agent: 0x0000000000000000000000000000000000000B0b, chainId: 31337 [3.133e4], callsHash: 0x4b21fbcff56b5b95df55ab4ee82e890b057257d92818ea0a67b7ee024b4d9472, policyHash: 0xf21d919077a191620a6803ac855a3cfe37f0f7771c45095df49c1bb36ad63ef7, nonce: 1012, validAfter: 1700000000 [1.7e9], validUntil: 1700003600 [1.7e9], allowBatch: false, evidenceMode: 1 }), [ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000007735940, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 150000000 [1.5e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000008f0d18000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), 0x0da0c7f024277e4d0640ac50b5db11acac3f93eb6e86a3e94500dd14a330728f4db903ccb18c76c30e462cba39f761e777c6e61d1c824df81eadf01c7f0be5bb1b)
+    │   ├─ [3738] Phase4PolicyValidator::validateShape(Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 150000000 [1.5e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000008f0d18000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   └─ ← [Stop]
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x9ca4af20718c712c194058b4a8847d19750de750c71255fedcdda6d660fc01c8, 27, 6164142483664705107119456681561738403713494524768624233803322469922089497231, 35154982271661732604055676410552616106928639306571233833918751291834245047739) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [48558] CresnexIntentLockAccountV2::executeIsolated([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000007735940, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 150000000 [1.5e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000008f0d18000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }))
+    │   │   ├─ [2880] Phase4PolicyValidator::validateCalls([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000007735940, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 150000000 [1.5e8], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000008f0d18000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   └─ ← [Return] 1000000000 [1e9]
+    │   │   ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [25630] MockERC20::transfer(0x000000000000000000000000000000000000cafE, 125000000 [1.25e8])
+    │   │   │   ├─ emit Transfer(from: CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], to: 0x000000000000000000000000000000000000cafE, amount: 125000000 [1.25e8])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   └─ ← [Return] 875000000 [8.75e8]
+    │   │   ├─ [537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   │   │   └─ ← [Return] 125000000 [1.25e8]
+    │   │   └─ ← [Return]
+    │   ├─ emit IntentExecuted(intentDigest: 0x9ca4af20718c712c194058b4a8847d19750de750c71255fedcdda6d660fc01c8, agent: 0x0000000000000000000000000000000000000B0b, callsHash: 0x4b21fbcff56b5b95df55ab4ee82e890b057257d92818ea0a67b7ee024b4d9472)
+    │   └─ ← [Return] true, 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 875000000 [8.75e8]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 125000000 [1.25e8]
+    ├─ emit Observation(scenario: "owner_limit_above_history", arm: "ober", blocked: false, amount: 125000000 [1.25e8], limit: 150000000 [1.5e8], sourceBefore: 1000000000 [1e9], sourceAfter: 875000000 [8.75e8], recipientBefore: 0, recipientAfter: 125000000 [1.25e8])
+    ├─ [0] VM::assertEq(false, false, "unexpected OBER verdict") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 125000000 [1.25e8]
+    ├─ [0] VM::assertEq(125000000 [1.25e8], 125000000 [1.25e8]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [0] VM::assertEq(1000000000 [1e9], 1000000000 [1e9]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 875000000 [8.75e8]
+    ├─ [0] VM::assertEq(875000000 [8.75e8], 875000000 [8.75e8]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Return]
+
+[PASS] testOwnerSignedLimitBelowHistoricalMaximum() (gas: 445530)
+Traces:
+  [448330] AdaptedTOUvsOBERTest::testOwnerSignedLimitBelowHistoricalMaximum()
+    ├─ [148] AdaptedTOURuntimeGuard::learnedMaximum() [staticcall]
+    │   └─ ← [Return] 100000000 [1e8]
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000B0b)
+    │   └─ ← [Return]
+    ├─ [56710] AdaptedTOURuntimeGuard::executeTransfer(MockERC20: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], 0x000000000000000000000000000000000000cafE, 90000000 [9e7])
+    │   ├─ [29630] MockERC20::transfer(0x000000000000000000000000000000000000cafE, 90000000 [9e7])
+    │   │   ├─ emit Transfer(from: AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598], to: 0x000000000000000000000000000000000000cafE, amount: 90000000 [9e7])
+    │   │   └─ ← [Return] true
+    │   ├─ emit TOUTransfer(token: MockERC20: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], recipient: 0x000000000000000000000000000000000000cafE, amount: 90000000 [9e7], learnedMaximum: 100000000 [1e8])
+    │   └─ ← [Stop]
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 910000000 [9.1e8]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 90000000 [9e7]
+    ├─ emit Observation(scenario: "owner_limit_below_history", arm: "adapted_tou", blocked: false, amount: 90000000 [9e7], limit: 100000000 [1e8], sourceBefore: 1000000000 [1e9], sourceAfter: 910000000 [9.1e8], recipientBefore: 0, recipientAfter: 90000000 [9e7])
+    ├─ [0] VM::assertFalse(false, "unexpected TOU acceptance") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [3233] CresnexIntentLockAccountV2::hashCalls([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe00000000000000000000000000000000000000000000000000000000055d4a80, operation: 0 })]) [staticcall]
+    │   └─ ← [Return] 0xeacebb14698ee3dadddc5ea83ed5ffce892742e0ea3aaa7dfa0bc3a89cb26a3f
+    ├─ [5329] CresnexIntentLockAccountV2::hashPolicy(Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 80000000 [8e7], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000004c4b40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 })) [staticcall]
+    │   └─ ← [Return] 0xff9388f52410d2b669296af4ffecf6a164d5d639f28d274bff43691cbd80fadf
+    ├─ [1962] CresnexIntentLockAccountV2::hashIntent(IntentManifest({ version: 2, account: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, owner: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, agent: 0x0000000000000000000000000000000000000B0b, chainId: 31337 [3.133e4], callsHash: 0xeacebb14698ee3dadddc5ea83ed5ffce892742e0ea3aaa7dfa0bc3a89cb26a3f, policyHash: 0xff9388f52410d2b669296af4ffecf6a164d5d639f28d274bff43691cbd80fadf, nonce: 1011, validAfter: 1700000000 [1.7e9], validUntil: 1700003600 [1.7e9], allowBatch: false, evidenceMode: 1 })) [staticcall]
+    │   └─ ← [Return] 0xa90223bf3d408195af68b7a68202b846eaf38c9ba4d8be1a2f544f7f45efeda4
+    ├─ [0] VM::sign("<pk>", 0xa90223bf3d408195af68b7a68202b846eaf38c9ba4d8be1a2f544f7f45efeda4) [staticcall]
+    │   └─ ← [Return] 28, 0x8aa95501525832ab2d0300739953d097ae983e7f731caaf13fa037d936f23a21, 0x0cd92a6a9a94d14c16747c233408c49d95566afeccbd198d93abe7337ac203a4
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000B0b)
+    │   └─ ← [Return]
+    ├─ [218514] CresnexIntentLockAccountV2::executeIntent(IntentManifest({ version: 2, account: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, owner: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, agent: 0x0000000000000000000000000000000000000B0b, chainId: 31337 [3.133e4], callsHash: 0xeacebb14698ee3dadddc5ea83ed5ffce892742e0ea3aaa7dfa0bc3a89cb26a3f, policyHash: 0xff9388f52410d2b669296af4ffecf6a164d5d639f28d274bff43691cbd80fadf, nonce: 1011, validAfter: 1700000000 [1.7e9], validUntil: 1700003600 [1.7e9], allowBatch: false, evidenceMode: 1 }), [ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe00000000000000000000000000000000000000000000000000000000055d4a80, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 80000000 [8e7], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000004c4b40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), 0x8aa95501525832ab2d0300739953d097ae983e7f731caaf13fa037d936f23a210cd92a6a9a94d14c16747c233408c49d95566afeccbd198d93abe7337ac203a41c)
+    │   ├─ [3738] Phase4PolicyValidator::validateShape(Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 80000000 [8e7], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000004c4b40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   └─ ← [Stop]
+    │   ├─ [3000] PRECOMPILES::ecrecover(0xa90223bf3d408195af68b7a68202b846eaf38c9ba4d8be1a2f544f7f45efeda4, 28, 62718356942509622850763932976864947842603631004350794508297095925228545128993, 5811452743436330894886624836201376667147992476768337391707771263758108853156) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [6784] CresnexIntentLockAccountV2::executeIsolated([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe00000000000000000000000000000000000000000000000000000000055d4a80, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 80000000 [8e7], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000004c4b40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }))
+    │   │   ├─ [3116] Phase4PolicyValidator::validateCalls([ExecutionCall({ target: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, value: 0, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000cafe00000000000000000000000000000000000000000000000000000000055d4a80, operation: 0 })], Policy({ module: 0, assets: [AssetConstraint({ token: 0x2e234DAe75C793f67A35089C9d99245E1C58470b, maxSpend: 80000000 [8e7], recipient: 0x000000000000000000000000000000000000cafE, minReceive: 0, minFinalBalance: 0 })], allowances: [], nativeConstraint: NativeConstraint({ maxSpend: 0, minFinalBalance: 0 }), moduleData: 0x0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000000000000000000000000000cafe0000000000000000000000000000000000000000000000000000000004c4b40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470ba9059cbb00000000000000000000000000000000000000000000000000000000 }), CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   └─ ← [Revert] PolicyViolation(1, 0xc87c7b594e143bdc88d6456e1a11a4ddce730cdf0395ce85fb1577a58ac488fe)
+    │   │   └─ ← [Revert] PolicyViolation(1, 0xc87c7b594e143bdc88d6456e1a11a4ddce730cdf0395ce85fb1577a58ac488fe)
+    │   ├─ emit IntentViolation(intentDigest: 0xa90223bf3d408195af68b7a68202b846eaf38c9ba4d8be1a2f544f7f45efeda4, agent: 0x0000000000000000000000000000000000000B0b, code: 1, module: 0, evidenceHash: 0xd500bf7b11271dcc2b3f29e84a20d783c25a9e0db2ad76b44f0379990faf8739, strikeCount: 1, quarantined: false)
+    │   └─ ← [Return] false, 0xd500bf7b11271dcc2b3f29e84a20d783c25a9e0db2ad76b44f0379990faf8739
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ emit Observation(scenario: "owner_limit_below_history", arm: "ober", blocked: true, amount: 90000000 [9e7], limit: 80000000 [8e7], sourceBefore: 1000000000 [1e9], sourceAfter: 1000000000 [1e9], recipientBefore: 0, recipientAfter: 0)
+    ├─ [0] VM::assertEq(true, true, "unexpected OBER verdict") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 90000000 [9e7]
+    ├─ [0] VM::assertEq(90000000 [9e7], 90000000 [9e7]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(0x000000000000000000000000000000000000cafE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(AdaptedTOURuntimeGuard: [0xa0Cb889707d426A7A386870A03bc70d1b0697598]) [staticcall]
+    │   └─ ← [Return] 910000000 [9.1e8]
+    ├─ [0] VM::assertEq(910000000 [9.1e8], 910000000 [9.1e8]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [2537] MockERC20::balanceOf(CresnexIntentLockAccountV2: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   └─ ← [Return] 1000000000 [1e9]
+    ├─ [0] VM::assertEq(1000000000 [1e9], 1000000000 [1e9]) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Return]
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.24ms (2.06ms CPU time)
+
+Ran 1 test suite in 4.63ms (1.24ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+2026-12-12T00:10:36.982154Z  WARN evm::traces: failed to flush signature cache err=failed to create file "/home/rootmaster/.foundry/cache/signatures": Read-only file system (os error 30)

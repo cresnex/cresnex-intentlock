@@ -1,0 +1,254 @@
+{
+  "label": "adapted TOU runtime wrapper versus IntentLock OBER; local deterministic proof of concept",
+  "trace2inv_reproduction": false,
+  "ground_truth": "predeclared relative to owner-signed financial policy; learned TOU maximum fixed at 100000000",
+  "workload_units": "mock token base units (6 decimals)",
+  "raw_foundry_trace": "reports/adapted-tou-ober-trace.txt",
+  "scenarios": [
+    {
+      "id": "matched_violation",
+      "classification": "financial_violation",
+      "observations": [
+        {
+          "scenario": "matched_violation",
+          "classification": "financial_violation",
+          "amount": 101000000,
+          "learned_tou_max": 100000000,
+          "owner_signed_ober_max": 100000000,
+          "arm": "adapted_tou",
+          "detected_block": "true",
+          "source_before": 1000000000,
+          "source_after": 1000000000,
+          "recipient_before": 0,
+          "recipient_after": 0,
+          "harmful_effect_persisted": "false"
+        },
+        {
+          "scenario": "matched_violation",
+          "classification": "financial_violation",
+          "amount": 101000000,
+          "learned_tou_max": 100000000,
+          "owner_signed_ober_max": 100000000,
+          "arm": "ober",
+          "detected_block": "true",
+          "source_before": 1000000000,
+          "source_after": 1000000000,
+          "recipient_before": 0,
+          "recipient_after": 0,
+          "harmful_effect_persisted": "false"
+        }
+      ]
+    },
+    {
+      "id": "matched_compliant",
+      "classification": "compliant",
+      "observations": [
+        {
+          "scenario": "matched_compliant",
+          "classification": "compliant",
+          "amount": 75000000,
+          "learned_tou_max": 100000000,
+          "owner_signed_ober_max": 100000000,
+          "arm": "adapted_tou",
+          "detected_block": "false",
+          "source_before": 1000000000,
+          "source_after": 925000000,
+          "recipient_before": 0,
+          "recipient_after": 75000000,
+          "harmful_effect_persisted": "false"
+        },
+        {
+          "scenario": "matched_compliant",
+          "classification": "compliant",
+          "amount": 75000000,
+          "learned_tou_max": 100000000,
+          "owner_signed_ober_max": 100000000,
+          "arm": "ober",
+          "detected_block": "false",
+          "source_before": 1000000000,
+          "source_after": 925000000,
+          "recipient_before": 0,
+          "recipient_after": 75000000,
+          "harmful_effect_persisted": "false"
+        }
+      ]
+    },
+    {
+      "id": "owner_limit_below_history",
+      "classification": "financial_violation",
+      "observations": [
+        {
+          "scenario": "owner_limit_below_history",
+          "classification": "financial_violation",
+          "amount": 90000000,
+          "learned_tou_max": 100000000,
+          "owner_signed_ober_max": 80000000,
+          "arm": "adapted_tou",
+          "detected_block": "false",
+          "source_before": 1000000000,
+          "source_after": 910000000,
+          "recipient_before": 0,
+          "recipient_after": 90000000,
+          "harmful_effect_persisted": "true"
+        },
+        {
+          "scenario": "owner_limit_below_history",
+          "classification": "financial_violation",
+          "amount": 90000000,
+          "learned_tou_max": 100000000,
+          "owner_signed_ober_max": 80000000,
+          "arm": "ober",
+          "detected_block": "true",
+          "source_before": 1000000000,
+          "source_after": 1000000000,
+          "recipient_before": 0,
+          "recipient_after": 0,
+          "harmful_effect_persisted": "false"
+        }
+      ]
+    },
+    {
+      "id": "owner_limit_above_history",
+      "classification": "compliant",
+      "observations": [
+        {
+          "scenario": "owner_limit_above_history",
+          "classification": "compliant",
+          "amount": 125000000,
+          "learned_tou_max": 100000000,
+          "owner_signed_ober_max": 150000000,
+          "arm": "adapted_tou",
+          "detected_block": "true",
+          "source_before": 1000000000,
+          "source_after": 1000000000,
+          "recipient_before": 0,
+          "recipient_after": 0,
+          "harmful_effect_persisted": "false"
+        },
+        {
+          "scenario": "owner_limit_above_history",
+          "classification": "compliant",
+          "amount": 125000000,
+          "learned_tou_max": 100000000,
+          "owner_signed_ober_max": 150000000,
+          "arm": "ober",
+          "detected_block": "false",
+          "source_before": 1000000000,
+          "source_after": 875000000,
+          "recipient_before": 0,
+          "recipient_after": 125000000,
+          "harmful_effect_persisted": "false"
+        }
+      ]
+    }
+  ],
+  "metrics_all_cases": {
+    "adapted_tou": {
+      "exploit_blocking_rate": {
+        "blocked": 1,
+        "exploits": 2,
+        "percent": 50.0
+      },
+      "false_positive_rate": {
+        "compliant_rejected": 1,
+        "compliant_cases": 2,
+        "percent": 50.0
+      },
+      "compliant_success": {
+        "successful": 1,
+        "compliant_cases": 2,
+        "percent": 50.0
+      }
+    },
+    "ober": {
+      "exploit_blocking_rate": {
+        "blocked": 2,
+        "exploits": 2,
+        "percent": 100.0
+      },
+      "false_positive_rate": {
+        "compliant_rejected": 0,
+        "compliant_cases": 2,
+        "percent": 0.0
+      },
+      "compliant_success": {
+        "successful": 2,
+        "compliant_cases": 2,
+        "percent": 100.0
+      }
+    }
+  },
+  "metrics_matched_historical_limit": {
+    "adapted_tou": {
+      "exploit_blocking_rate": {
+        "blocked": 1,
+        "exploits": 1,
+        "percent": 100.0
+      },
+      "false_positive_rate": {
+        "compliant_rejected": 0,
+        "compliant_cases": 1,
+        "percent": 0.0
+      },
+      "compliant_success": {
+        "successful": 1,
+        "compliant_cases": 1,
+        "percent": 100.0
+      }
+    },
+    "ober": {
+      "exploit_blocking_rate": {
+        "blocked": 1,
+        "exploits": 1,
+        "percent": 100.0
+      },
+      "false_positive_rate": {
+        "compliant_rejected": 0,
+        "compliant_cases": 1,
+        "percent": 0.0
+      },
+      "compliant_success": {
+        "successful": 1,
+        "compliant_cases": 1,
+        "percent": 100.0
+      }
+    }
+  },
+  "metrics_owner_specific_limits": {
+    "adapted_tou": {
+      "exploit_blocking_rate": {
+        "blocked": 0,
+        "exploits": 1,
+        "percent": 0.0
+      },
+      "false_positive_rate": {
+        "compliant_rejected": 1,
+        "compliant_cases": 1,
+        "percent": 100.0
+      },
+      "compliant_success": {
+        "successful": 0,
+        "compliant_cases": 1,
+        "percent": 0.0
+      }
+    },
+    "ober": {
+      "exploit_blocking_rate": {
+        "blocked": 1,
+        "exploits": 1,
+        "percent": 100.0
+      },
+      "false_positive_rate": {
+        "compliant_rejected": 0,
+        "compliant_cases": 1,
+        "percent": 0.0
+      },
+      "compliant_success": {
+        "successful": 1,
+        "compliant_cases": 1,
+        "percent": 100.0
+      }
+    }
+  },
+  "caveat": "Four deterministic mock cases; percentages describe only these cases and are not population estimates. Adapted TOU wrapper is not authors' original runtime implementation."
+}

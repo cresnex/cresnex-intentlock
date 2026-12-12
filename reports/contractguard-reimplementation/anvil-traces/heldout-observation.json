@@ -1,0 +1,30 @@
+{
+  "anomaly": true,
+  "enforced": false,
+  "limitation": "offline trace analysis; no injected on-chain revert or rollback",
+  "observed": true,
+  "profile_sha256": "18bd6cff25093af0a9a331b2edc235633c9d1ebf566cbabe910775d69bdb1a48",
+  "segments": [
+    {
+      "context": [],
+      "depth": 1,
+      "path_id": "bb05a4c4f45f260a72b37395512d545d6e46ec545a0428738d741b83e5611d92",
+      "pcs": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10,
+        12,
+        13
+      ]
+    }
+  ],
+  "trace_sha256": "9de6a912487744276ae9eea198218c5ffcd91f8aa1ed4eff3ebc22329cfeeb49",
+  "trace_steps": 9,
+  "unknown_path_ids": [
+    "bb05a4c4f45f260a72b37395512d545d6e46ec545a0428738d741b83e5611d92"
+  ]
+}

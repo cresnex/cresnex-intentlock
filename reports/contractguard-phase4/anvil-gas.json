@@ -1,0 +1,800 @@
+{
+  "experiment_id": "intentlock-contractguard-phase4-anvil-gas",
+  "network": "ephemeral local Anvil, chainId 31337",
+  "deployment_scope": "mock assets, research-only accounts, ephemeral process; no public network",
+  "execution_measurement": "mined transaction receipt gasUsed; deployment, funding, training, and profile setup reported separately",
+  "accounts": {
+    "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "agent": "0x1563915e194D8CfBA1943570603F7606A3115508"
+  },
+  "trials": [
+    {
+      "case_id": "swap_compliant",
+      "arm": "E",
+      "execution_status": "success",
+      "returned_success": true,
+      "receipt_gas_used": "224806",
+      "transaction_hash": "0x9515aae7e04c38574411557e733f93bacda5bc27bbcefd97ab6f0a32edf8d852",
+      "starting_state": {
+        "account_input": "300000000",
+        "recipient_output": "0",
+        "allowance": "100000000",
+        "nonce_used": false
+      },
+      "account_input_after": "200000000",
+      "recipient_output_after": "2000000000000000000",
+      "allowance_after": "0",
+      "nonce_used": true,
+      "strikes_after": "0",
+      "event_topics": [
+        "0xce225782647e8b9b9ca0ab517ff23480d344df387c7543aaeedc1d8e91275f6a"
+      ],
+      "evidence_hash": null,
+      "violation_record_digest": null,
+      "setup_transactions": [
+        {
+          "label": "deploy_input_token",
+          "hash": "0xe3a5e4ceb768b8051e253e10684ca8ef6cafb2cfa75fd616f79c9d4bd2359385",
+          "gasUsed": "694140",
+          "blockNumber": "1"
+        },
+        {
+          "label": "deploy_output_token",
+          "hash": "0xa5344f1359e54ad8d53aa43e28f02984af69cde2c9932ee6c5cf0e83bf02b86d",
+          "gasUsed": "516980",
+          "blockNumber": "2"
+        },
+        {
+          "label": "deploy_router",
+          "hash": "0x70787f13f9ce340008cdf36b8d8b15aba9d511dcaceeb0254b4f603adc81996d",
+          "gasUsed": "352175",
+          "blockNumber": "3"
+        },
+        {
+          "label": "deploy_research_account",
+          "hash": "0xb2b5f8e4ad1eedb955590a201741f6c304525dc26398abee91b84f253d00a84b",
+          "gasUsed": "7786892",
+          "blockNumber": "4"
+        },
+        {
+          "label": "register_agent",
+          "hash": "0xe5e7c421b9bc871e6fc2739ab3c125f3f7cf37fe82f034901fe270f8b0d6e045",
+          "gasUsed": "47334",
+          "blockNumber": "5"
+        },
+        {
+          "label": "set_router_training_output",
+          "hash": "0xd3f21333601f41e9c45696c88c265d1ae3e74afa4ef62fdeda5b99d6af939c4d",
+          "gasUsed": "43517",
+          "blockNumber": "6"
+        },
+        {
+          "label": "set_router_training_behavior",
+          "hash": "0x1739a3dab0fe4544873efb32a63a147672b8b965972521d841fc5424aa264e75",
+          "gasUsed": "23704",
+          "blockNumber": "7"
+        },
+        {
+          "label": "mint_input",
+          "hash": "0x919c071c2c109f2dae3b4df9635e93f1bd44b080ca9f2e798c25187725bcbb7b",
+          "gasUsed": "113312",
+          "blockNumber": "8"
+        },
+        {
+          "label": "training_approve",
+          "hash": "0xc184bf65d89e291080a6a02d198b758a37596a0127effdd94c9954d69b161992",
+          "gasUsed": "65685",
+          "blockNumber": "9"
+        },
+        {
+          "label": "benign_training_swap",
+          "hash": "0xf9c57d55dd63c39596c192840611df7ca00b09c6f6d78fceaffcdf541564c1a4",
+          "gasUsed": "153751",
+          "blockNumber": "10"
+        },
+        {
+          "label": "burn_training_output",
+          "hash": "0x74e349ae65e0e75a4516db51d309d48333bc8162d826741e9ac1534bd8130ffb",
+          "gasUsed": "27041",
+          "blockNumber": "11"
+        },
+        {
+          "label": "restore_input_balance",
+          "hash": "0x7deebbf954caa6e086e9cb4819228da65b38382d67c9d5ae9253bb4489227d9f",
+          "gasUsed": "44912",
+          "blockNumber": "12"
+        },
+        {
+          "label": "restore_router_allowance",
+          "hash": "0xc81d4f599750f2db089d3792713ea9b69d1a6808e6bfdaa0347b91f1a6b85694",
+          "gasUsed": "65685",
+          "blockNumber": "13"
+        },
+        {
+          "label": "freeze_internal_training_profile",
+          "hash": "0x1ed1ad92f59461555866b2d8fa87fd13d0a526b9f69e7874fa768428fc8210ee",
+          "gasUsed": "62775",
+          "blockNumber": "14"
+        },
+        {
+          "label": "freeze_profile_flag",
+          "hash": "0x3205ff2cc720d2afed7627ccecf3444068f9475bded299a7d234b78bd74f7a7f",
+          "gasUsed": "45903",
+          "blockNumber": "15"
+        },
+        {
+          "label": "set_router_heldout_output",
+          "hash": "0x1e2bcff08e624217b561ce7d07fcd4764f6d5c708a6d28f7e11e73eae2329d01",
+          "gasUsed": "23617",
+          "blockNumber": "16"
+        },
+        {
+          "label": "set_router_heldout_behavior",
+          "hash": "0x9455b08de8af91f377803f1b7130034ee8f7a569d286e9cbfe1f4f42c7eeba36",
+          "gasUsed": "23704",
+          "blockNumber": "17"
+        }
+      ],
+      "setup_gas_total": "10091127",
+      "profile_digest": "0xd3bae4cccf3a60467d2c5e64c4d040aedff5051ac43cd6dcd0c2e9af19329749",
+      "observed_router_training_path": "0x38402275a0b97fcbadf64d9f38a91da9197c414f96e4a3cc52fe3974169919de"
+    },
+    {
+      "case_id": "swap_compliant",
+      "arm": "F",
+      "execution_status": "success",
+      "returned_success": true,
+      "receipt_gas_used": "233805",
+      "transaction_hash": "0x068d298b96c1c4d18ecd258ce245fbb8f214490a93881dd38ec538ebc43f29bc",
+      "starting_state": {
+        "account_input": "300000000",
+        "recipient_output": "0",
+        "allowance": "100000000",
+        "nonce_used": false
+      },
+      "account_input_after": "200000000",
+      "recipient_output_after": "2000000000000000000",
+      "allowance_after": "0",
+      "nonce_used": true,
+      "strikes_after": "0",
+      "event_topics": [
+        "0xce225782647e8b9b9ca0ab517ff23480d344df387c7543aaeedc1d8e91275f6a"
+      ],
+      "evidence_hash": null,
+      "violation_record_digest": null,
+      "setup_transactions": [
+        {
+          "label": "deploy_input_token",
+          "hash": "0x3695f63efacca1fc5eb1ce7fb3fa42543080605babc8407eeecc256f3d32e6fa",
+          "gasUsed": "694140",
+          "blockNumber": "19"
+        },
+        {
+          "label": "deploy_output_token",
+          "hash": "0xbe38a0118ef5bc9c1dc6626acb05d03f713f5ad05eeb9257158a89d1afb9a076",
+          "gasUsed": "516980",
+          "blockNumber": "20"
+        },
+        {
+          "label": "deploy_router",
+          "hash": "0x144ff51302e689992c3411a1e6b33bed23306e2e7e796be627a414317e656164",
+          "gasUsed": "352175",
+          "blockNumber": "21"
+        },
+        {
+          "label": "deploy_research_account",
+          "hash": "0x61d20d32df22dc6765645154b5d99a41072cdda3887a24620c87d9d6ef4510b3",
+          "gasUsed": "7786904",
+          "blockNumber": "22"
+        },
+        {
+          "label": "register_agent",
+          "hash": "0xf5af2347882033058a98c815d5fd6c4be49caad62726371389197ddd0f15865b",
+          "gasUsed": "47334",
+          "blockNumber": "23"
+        },
+        {
+          "label": "set_router_training_output",
+          "hash": "0x23d27b19a61515b2b10a2950309fe235567687c49d75f2d308613a741e4a07c2",
+          "gasUsed": "43517",
+          "blockNumber": "24"
+        },
+        {
+          "label": "set_router_training_behavior",
+          "hash": "0xd0cdfb32f6ad8b27117253258e451361586bb5fc0411ff00f28c9fa62dd935e8",
+          "gasUsed": "23704",
+          "blockNumber": "25"
+        },
+        {
+          "label": "mint_input",
+          "hash": "0x44fad4be0fab9d7f5f6d7de46445b440bd243f6f827e41cd22d5edea4abda058",
+          "gasUsed": "113312",
+          "blockNumber": "26"
+        },
+        {
+          "label": "training_approve",
+          "hash": "0x324b9320b419fee3c4a1529758bf7e1e3fdbc7ca6b7063165c50873f61c66026",
+          "gasUsed": "65685",
+          "blockNumber": "27"
+        },
+        {
+          "label": "benign_training_swap",
+          "hash": "0x782496986bc9970bff0c49ded4045c4754e861a9cb9b901dd8f2a8fc2ff70527",
+          "gasUsed": "153751",
+          "blockNumber": "28"
+        },
+        {
+          "label": "burn_training_output",
+          "hash": "0xd91b836ac7b78e1b2d1aba00e81dd5663bbd2695f5375355db9ad7dad23ca7d5",
+          "gasUsed": "27041",
+          "blockNumber": "29"
+        },
+        {
+          "label": "restore_input_balance",
+          "hash": "0x61e20ade52845df6a64838cf23d4304a8603b8c57cf6f52364e6b976a494b008",
+          "gasUsed": "44912",
+          "blockNumber": "30"
+        },
+        {
+          "label": "restore_router_allowance",
+          "hash": "0x7cf3e14ba661968bd59315bd92d8a57d4639bb433468c62081f2031289617f47",
+          "gasUsed": "65685",
+          "blockNumber": "31"
+        },
+        {
+          "label": "freeze_internal_training_profile",
+          "hash": "0xbdaee9999d269423f1c1326a3396d629c4b13b65ee7fb23a95e2e1ad91c4b629",
+          "gasUsed": "62775",
+          "blockNumber": "32"
+        },
+        {
+          "label": "freeze_profile_flag",
+          "hash": "0x8dd39f328f9a9e8e7dd1c46a3a1bf5741c6fe6c9d2deb4d432b6fa10f3b8ccb6",
+          "gasUsed": "45903",
+          "blockNumber": "33"
+        },
+        {
+          "label": "set_router_heldout_output",
+          "hash": "0xca3238dc85e67d2e9351a897c578ccccb8d67eddcd12db36a4bb372d9aacb2e7",
+          "gasUsed": "23617",
+          "blockNumber": "34"
+        },
+        {
+          "label": "set_router_heldout_behavior",
+          "hash": "0x8ca21a2f207276efdeb3eee8aa25484f97e75ad1e485740b9f00c4054e0d07af",
+          "gasUsed": "23704",
+          "blockNumber": "35"
+        }
+      ],
+      "setup_gas_total": "10091139",
+      "profile_digest": "0x60bb5ab82cc935d976f5cfa652ac633ac3ca46255cc0b138ac2217e3ee2acd10",
+      "observed_router_training_path": "0xe76195898283eee65c3b8ee23b772c5e767f9b0e95d43409954e6f5a0142d4c3"
+    },
+    {
+      "case_id": "swap_same_path_shortfall",
+      "arm": "E",
+      "execution_status": "success",
+      "returned_success": true,
+      "receipt_gas_used": "224794",
+      "transaction_hash": "0x0ae7cfdd5c3f05aa142c19e6328b3d78e2a13eba74deeed3a24ba13b5d3711f7",
+      "starting_state": {
+        "account_input": "300000000",
+        "recipient_output": "0",
+        "allowance": "100000000",
+        "nonce_used": false
+      },
+      "account_input_after": "200000000",
+      "recipient_output_after": "1999999999999999999",
+      "allowance_after": "0",
+      "nonce_used": true,
+      "strikes_after": "0",
+      "event_topics": [
+        "0xce225782647e8b9b9ca0ab517ff23480d344df387c7543aaeedc1d8e91275f6a"
+      ],
+      "evidence_hash": null,
+      "violation_record_digest": null,
+      "setup_transactions": [
+        {
+          "label": "deploy_input_token",
+          "hash": "0x70e9678697baa0bcd34196f895127886c3ebbe1ed68b361a4eca289c2026ca33",
+          "gasUsed": "694140",
+          "blockNumber": "37"
+        },
+        {
+          "label": "deploy_output_token",
+          "hash": "0x2ca42071ee2a5a9216a0c8eaa68a38f78c10be6315cf94b3d140afdf4aec0257",
+          "gasUsed": "516980",
+          "blockNumber": "38"
+        },
+        {
+          "label": "deploy_router",
+          "hash": "0x9f58a790308b88c23515127712828bf98f588b2e8f24594c2608f8f44aee0194",
+          "gasUsed": "352175",
+          "blockNumber": "39"
+        },
+        {
+          "label": "deploy_research_account",
+          "hash": "0x12789687a2266037a37ac12b59a16b696ffd63c4aa4ff3ce00d4b91e0193f67b",
+          "gasUsed": "7786892",
+          "blockNumber": "40"
+        },
+        {
+          "label": "register_agent",
+          "hash": "0x365595cfe5478fc17894cd19169365658e93ef800c8c5107b00581946c9f989b",
+          "gasUsed": "47334",
+          "blockNumber": "41"
+        },
+        {
+          "label": "set_router_training_output",
+          "hash": "0xaa73ed262e1eaf1331961e10c4539da332693d1f397e7503940d26ea7468fa10",
+          "gasUsed": "43517",
+          "blockNumber": "42"
+        },
+        {
+          "label": "set_router_training_behavior",
+          "hash": "0xb5156080f01558aca973e9778d8fba278902224a7d3dcfdaa4032ac1673a1e33",
+          "gasUsed": "23704",
+          "blockNumber": "43"
+        },
+        {
+          "label": "mint_input",
+          "hash": "0xab8f01ae20149aa136576269c763d064f9bdbd98c773fb699a43b79361c1035c",
+          "gasUsed": "113312",
+          "blockNumber": "44"
+        },
+        {
+          "label": "training_approve",
+          "hash": "0x775a2feecdb2719366a43adda02ba55aa1b98eda4b0bf1fea2e3345d0633bb1e",
+          "gasUsed": "65685",
+          "blockNumber": "45"
+        },
+        {
+          "label": "benign_training_swap",
+          "hash": "0x64f96175b5a781fdcf071535b36f95bee367e4b4761c34d8f58eada4e72f758a",
+          "gasUsed": "153751",
+          "blockNumber": "46"
+        },
+        {
+          "label": "burn_training_output",
+          "hash": "0x3987a9fb45be7ef3e731e6765505b249c8ec6b727df0dbbae2c21633910e0537",
+          "gasUsed": "27041",
+          "blockNumber": "47"
+        },
+        {
+          "label": "restore_input_balance",
+          "hash": "0x3f3830bb8503c977e16c97c20ad7c5ca6b4f9d06b2a4a284c9bd90f857f6623f",
+          "gasUsed": "44912",
+          "blockNumber": "48"
+        },
+        {
+          "label": "restore_router_allowance",
+          "hash": "0xdea7d06f9dfcc8913e06a60ed4a8fd21c3be6763da07d641e3aa55344a07f2b7",
+          "gasUsed": "65685",
+          "blockNumber": "49"
+        },
+        {
+          "label": "freeze_internal_training_profile",
+          "hash": "0x525a2fd2dd1a77ceff521532029d17126e81c71bf51bd8ae25c3cc89d73371ee",
+          "gasUsed": "62775",
+          "blockNumber": "50"
+        },
+        {
+          "label": "freeze_profile_flag",
+          "hash": "0x98ed92d19dc1b675c2e21502075cf6c2990898e32631ff83fcc696cca8634eee",
+          "gasUsed": "45903",
+          "blockNumber": "51"
+        },
+        {
+          "label": "set_router_heldout_output",
+          "hash": "0xba06081a807bd161553fcc02a793c0f5da3a9e99ddd58a4e5babc900ba787d1e",
+          "gasUsed": "26441",
+          "blockNumber": "52"
+        },
+        {
+          "label": "set_router_heldout_behavior",
+          "hash": "0xf932d76782a76faea95776b953ee13991552e455a84e3c7631bb6aec18fdb9c6",
+          "gasUsed": "23704",
+          "blockNumber": "53"
+        }
+      ],
+      "setup_gas_total": "10093951",
+      "profile_digest": "0x853da7615182ba8514460ec35b23ec74b2c419a4f3eaab7257181f5f8147aded",
+      "observed_router_training_path": "0x662fa15692eb46507cee8c304eb5117262870a10bf64d328704bbc0c8cf66a65"
+    },
+    {
+      "case_id": "swap_same_path_shortfall",
+      "arm": "F",
+      "execution_status": "success",
+      "returned_success": false,
+      "receipt_gas_used": "355821",
+      "transaction_hash": "0x76aab6dcac8d583fbf7f6126a3c4fd9c81530c1b03e287d6672b1c9e941ef151",
+      "starting_state": {
+        "account_input": "300000000",
+        "recipient_output": "0",
+        "allowance": "100000000",
+        "nonce_used": false
+      },
+      "account_input_after": "300000000",
+      "recipient_output_after": "0",
+      "allowance_after": "100000000",
+      "nonce_used": true,
+      "strikes_after": "1",
+      "event_topics": [
+        "0x7f12f0190c57ccbf336aa4d4d2d75a0d08dce1cc97b3daebd86bf6db9d095056"
+      ],
+      "evidence_hash": "0xc37a0595f42ee14b0830cecf6d9882f68431c5f89a73e06f93249473392ab53a",
+      "violation_record_digest": "0x6172d04a232e6362b8f085385f464c352bc470e241c70b584e32db9e779e37c3",
+      "setup_transactions": [
+        {
+          "label": "deploy_input_token",
+          "hash": "0x3f118b08f0c9107cc324ce9564eab5b15309940fd75e69a3b955546b4a040bf6",
+          "gasUsed": "694140",
+          "blockNumber": "55"
+        },
+        {
+          "label": "deploy_output_token",
+          "hash": "0x08a7ed2d11ef0f56f6d60ee59ebad2fae52fd2e87613a6b8523114bcdf0cca23",
+          "gasUsed": "516980",
+          "blockNumber": "56"
+        },
+        {
+          "label": "deploy_router",
+          "hash": "0x23e9a41d65c3a9704c1ccf2c5e52693e844b33f17921396e00eea313a6bc6a61",
+          "gasUsed": "352175",
+          "blockNumber": "57"
+        },
+        {
+          "label": "deploy_research_account",
+          "hash": "0x222e5c45b88cef681627cd3bace96dd61a0ab58a606e80b989ec36170b678f04",
+          "gasUsed": "7786904",
+          "blockNumber": "58"
+        },
+        {
+          "label": "register_agent",
+          "hash": "0x57a2f8a9fcafd7affc0ab58d4275847fe855b66dbf84c2fdc8117a9ef8fdf724",
+          "gasUsed": "47334",
+          "blockNumber": "59"
+        },
+        {
+          "label": "set_router_training_output",
+          "hash": "0xc69f6213593a9ad2092630c0db4b623bd7bcc868905fc3272e2bcc413cc776eb",
+          "gasUsed": "43517",
+          "blockNumber": "60"
+        },
+        {
+          "label": "set_router_training_behavior",
+          "hash": "0xb6ab1e3a892dd3a17493b817d65ab736c8033b5a090efbfff4a47827be077420",
+          "gasUsed": "23704",
+          "blockNumber": "61"
+        },
+        {
+          "label": "mint_input",
+          "hash": "0x0136fc46da7aa6a71d63e9189be10c762543d6b768c7da43c86b420b9d8138bc",
+          "gasUsed": "113312",
+          "blockNumber": "62"
+        },
+        {
+          "label": "training_approve",
+          "hash": "0x7547e63b64ba343a372656c36fbe4203691ae45b96fa710dc736e1a2840abf4c",
+          "gasUsed": "65685",
+          "blockNumber": "63"
+        },
+        {
+          "label": "benign_training_swap",
+          "hash": "0x70c6aecc4a2807b62c455176c657ba53db6ac248dd8630c728eb9471f929495e",
+          "gasUsed": "153751",
+          "blockNumber": "64"
+        },
+        {
+          "label": "burn_training_output",
+          "hash": "0x6f4b7df6c3c1341e258e6090607cfe97d7d5a23f7d79eb20bd9fc93ee4236019",
+          "gasUsed": "27041",
+          "blockNumber": "65"
+        },
+        {
+          "label": "restore_input_balance",
+          "hash": "0x0a385923ad6118caf1bf9f4dfe0fbeeb7566e8ad4e9039d8caf7ae519c2bddc3",
+          "gasUsed": "44912",
+          "blockNumber": "66"
+        },
+        {
+          "label": "restore_router_allowance",
+          "hash": "0x99e7ead8a82a38ca1cdc3c11ba13ee4718993f112b88ed6dd4087e49b5bdfcf2",
+          "gasUsed": "65685",
+          "blockNumber": "67"
+        },
+        {
+          "label": "freeze_internal_training_profile",
+          "hash": "0x0b8d64e596a85df48f6dc11ddeeff8e5ae8d34957994ff89fa788cb9b0442163",
+          "gasUsed": "62775",
+          "blockNumber": "68"
+        },
+        {
+          "label": "freeze_profile_flag",
+          "hash": "0xec1c1aedcc4b822e4e413d9628deef824c9bee1b3f95a2f8882f035c20c05766",
+          "gasUsed": "45903",
+          "blockNumber": "69"
+        },
+        {
+          "label": "set_router_heldout_output",
+          "hash": "0x9b53a46b0bcd3cc653cf828a735785304ba404957903b6ebc9994f9f3e664273",
+          "gasUsed": "26441",
+          "blockNumber": "70"
+        },
+        {
+          "label": "set_router_heldout_behavior",
+          "hash": "0x034b78b8da0b29f92a45b62d429fd144dcbe28ccafe97c3ee58267c0bd5d6e62",
+          "gasUsed": "23704",
+          "blockNumber": "71"
+        }
+      ],
+      "setup_gas_total": "10093963",
+      "profile_digest": "0x0c03a55b2da01ca9b16347011e719a298bb490035091045e53271889cbc6a48a",
+      "observed_router_training_path": "0x388048c282b8e171c04eb6b7d469769783cfd733a6b014ea953491625ffd595c"
+    },
+    {
+      "case_id": "swap_unseen_compliant_flow",
+      "arm": "E",
+      "execution_status": "success",
+      "returned_success": false,
+      "receipt_gas_used": "235106",
+      "transaction_hash": "0xfeaea0430f29619ecf4a2f834a85d593d11648b4f54cbe14ac392fff2bb6f1e4",
+      "starting_state": {
+        "account_input": "300000000",
+        "recipient_output": "0",
+        "allowance": "100000000",
+        "nonce_used": false
+      },
+      "account_input_after": "300000000",
+      "recipient_output_after": "0",
+      "allowance_after": "100000000",
+      "nonce_used": true,
+      "strikes_after": "0",
+      "event_topics": [
+        "0x4b52cd262b61259df2155e0eae1eb49f13e896cc1a6f03d5cb784a6ae3c283c1",
+        "0x4aae39c04b40605d9a800c82f3e39eb9f16dd9c341b738f4c4f6d6d2e72e25b5"
+      ],
+      "evidence_hash": null,
+      "violation_record_digest": null,
+      "setup_transactions": [
+        {
+          "label": "deploy_input_token",
+          "hash": "0x025f8d7e062e7ebafc7d83721590aa52bf5b9f88fb80ad503d7a662b5d2bedca",
+          "gasUsed": "694140",
+          "blockNumber": "73"
+        },
+        {
+          "label": "deploy_output_token",
+          "hash": "0x02c4ac6fbe7ffcbbbf0f5793103a92e7835e7fa0f9d5142ce3ec481aeed317e8",
+          "gasUsed": "516980",
+          "blockNumber": "74"
+        },
+        {
+          "label": "deploy_router",
+          "hash": "0x9e5887fc2cfe0ec7d47a78bf9cb797c97ffae6afbbc294054c1c7943b5a26c03",
+          "gasUsed": "352175",
+          "blockNumber": "75"
+        },
+        {
+          "label": "deploy_research_account",
+          "hash": "0xadd7af3b66df4b8b84f44a22ea8734abc0153c7630d93b04e6a5b0c87f31f73c",
+          "gasUsed": "7786892",
+          "blockNumber": "76"
+        },
+        {
+          "label": "register_agent",
+          "hash": "0xb5c7c7a3a24e6c01ae9932fddc72b9a2aab13f5a7c0876f422f310e8e7f14bb6",
+          "gasUsed": "47334",
+          "blockNumber": "77"
+        },
+        {
+          "label": "set_router_training_output",
+          "hash": "0x89c9cbfcc657eb416351e4ea06cea7482797b87e08a95a5988c1c998f9f11a38",
+          "gasUsed": "43517",
+          "blockNumber": "78"
+        },
+        {
+          "label": "set_router_training_behavior",
+          "hash": "0x291be825dece2bbbadf7da22a9b7029416a16f0495bd96bb6cc7763d169aa1e9",
+          "gasUsed": "23704",
+          "blockNumber": "79"
+        },
+        {
+          "label": "mint_input",
+          "hash": "0xadfbb512691d0a896e42e4608ebab1555819fa83261c5142a388ec235fb800e3",
+          "gasUsed": "113312",
+          "blockNumber": "80"
+        },
+        {
+          "label": "training_approve",
+          "hash": "0x0f851349e81f00ec86756c64ad2e29639e5eb3701af02136eefd771f52b1dffb",
+          "gasUsed": "65685",
+          "blockNumber": "81"
+        },
+        {
+          "label": "benign_training_swap",
+          "hash": "0xc8066fb7015aa78b7b17dae75069798e452602f3cd184b70a183812a466f2590",
+          "gasUsed": "153751",
+          "blockNumber": "82"
+        },
+        {
+          "label": "burn_training_output",
+          "hash": "0x42be17b739bc5db01227b0b289b9e66fbdf5029473076498a8c01a06aa0ee8d0",
+          "gasUsed": "27041",
+          "blockNumber": "83"
+        },
+        {
+          "label": "restore_input_balance",
+          "hash": "0xb3f91a1c9c7c2fdbbba9aa6630f851417333e92875a92e1c8b69a87cfa8ee61a",
+          "gasUsed": "44912",
+          "blockNumber": "84"
+        },
+        {
+          "label": "restore_router_allowance",
+          "hash": "0xef625feefcf5c3a2bc4db4b4593a08b78fb51c4147056c5a36e6735a9b37591a",
+          "gasUsed": "65685",
+          "blockNumber": "85"
+        },
+        {
+          "label": "freeze_internal_training_profile",
+          "hash": "0x5a4ef955a84f1c55d5270fff9c6cd35847d1621387574d2be37ece4bb4ac9723",
+          "gasUsed": "62775",
+          "blockNumber": "86"
+        },
+        {
+          "label": "freeze_profile_flag",
+          "hash": "0x634f6956ed2fb9d9fa300351958e762371ff1a7cb01ecdb0393727a8d722c41b",
+          "gasUsed": "45903",
+          "blockNumber": "87"
+        },
+        {
+          "label": "set_router_heldout_output",
+          "hash": "0xf760220b051434e8a6d447bc525fe40bbc37b30e6fd68e9f77a5cf9a6f9252be",
+          "gasUsed": "23617",
+          "blockNumber": "88"
+        },
+        {
+          "label": "set_router_heldout_behavior",
+          "hash": "0x573d641da966bc95e57e72d31d6f2b0c29a7d493d4a6818aeac6a9ae33ed0d34",
+          "gasUsed": "43616",
+          "blockNumber": "89"
+        }
+      ],
+      "setup_gas_total": "10111039",
+      "profile_digest": "0x1c5f4203fef01731057e830da5e52f93bf993be14c999d6d8c36abe44d08bc39",
+      "observed_router_training_path": "0xa9f21ef62b4d8ea36e477baf656c7c36a71b3cb688f1f4cce6f8ca2b7938865c"
+    },
+    {
+      "case_id": "swap_unseen_compliant_flow",
+      "arm": "F",
+      "execution_status": "success",
+      "returned_success": false,
+      "receipt_gas_used": "235046",
+      "transaction_hash": "0x3bebcab29188f85a4dbc19b371b12b56f65fe22950a16acab2d00ba5f374998c",
+      "starting_state": {
+        "account_input": "300000000",
+        "recipient_output": "0",
+        "allowance": "100000000",
+        "nonce_used": false
+      },
+      "account_input_after": "300000000",
+      "recipient_output_after": "0",
+      "allowance_after": "100000000",
+      "nonce_used": true,
+      "strikes_after": "0",
+      "event_topics": [
+        "0x4b52cd262b61259df2155e0eae1eb49f13e896cc1a6f03d5cb784a6ae3c283c1",
+        "0x4aae39c04b40605d9a800c82f3e39eb9f16dd9c341b738f4c4f6d6d2e72e25b5"
+      ],
+      "evidence_hash": null,
+      "violation_record_digest": null,
+      "setup_transactions": [
+        {
+          "label": "deploy_input_token",
+          "hash": "0x80c9cfa675d5c9c4a08249499e3ee0da2bfb0e8754bf3b4d8b4e869585cce63f",
+          "gasUsed": "694140",
+          "blockNumber": "91"
+        },
+        {
+          "label": "deploy_output_token",
+          "hash": "0x3b413d0f3aacfd86b9802cb101f6a5cfd9df2fb94f3d63b6ef0c46aa2ad87a5f",
+          "gasUsed": "516980",
+          "blockNumber": "92"
+        },
+        {
+          "label": "deploy_router",
+          "hash": "0x3a2fdac7c222c3c09614fdc9d7fa4578fa040ca54e7e6167a2bec1082c218747",
+          "gasUsed": "352175",
+          "blockNumber": "93"
+        },
+        {
+          "label": "deploy_research_account",
+          "hash": "0xf94e741b59777b6e3ffe8210100b468d91a7aac9a75c92d1e1bb7e054f24373b",
+          "gasUsed": "7786904",
+          "blockNumber": "94"
+        },
+        {
+          "label": "register_agent",
+          "hash": "0x70cbc147196c50d82850790ece69eaf9d0826a5d002f6359f64792fde1c98aa4",
+          "gasUsed": "47334",
+          "blockNumber": "95"
+        },
+        {
+          "label": "set_router_training_output",
+          "hash": "0xe8c6335faa9b0382525aa57f0780036cea584b9e1109b2ccdaab8b472edd5126",
+          "gasUsed": "43517",
+          "blockNumber": "96"
+        },
+        {
+          "label": "set_router_training_behavior",
+          "hash": "0x9c1a72c1dd8d4d4b219348ec526e628318654b04c2b7cf69c7804f3b83c0bf39",
+          "gasUsed": "23704",
+          "blockNumber": "97"
+        },
+        {
+          "label": "mint_input",
+          "hash": "0xb8cad1be3a58e808046f4701a99a4be53ea4decd3e8923d7abe9708eb38fb4a0",
+          "gasUsed": "113312",
+          "blockNumber": "98"
+        },
+        {
+          "label": "training_approve",
+          "hash": "0x771c37cc8cf46efcfc9589debfdb421be3e51998f1c61deda8dbb777634b69af",
+          "gasUsed": "65673",
+          "blockNumber": "99"
+        },
+        {
+          "label": "benign_training_swap",
+          "hash": "0x576fbd13904b743fb9e1568cd3d8a9f6bc33546ed6eb9b155f2375f7cf335480",
+          "gasUsed": "153727",
+          "blockNumber": "100"
+        },
+        {
+          "label": "burn_training_output",
+          "hash": "0x13a24bf53731d4267c3650f543085d709f85c80108aa9f40ae88401ceeb68d4b",
+          "gasUsed": "27041",
+          "blockNumber": "101"
+        },
+        {
+          "label": "restore_input_balance",
+          "hash": "0xd9c34df5eda7d13eaa9226dc2802635d5e794d410d967b378e0e5726df12d20e",
+          "gasUsed": "44912",
+          "blockNumber": "102"
+        },
+        {
+          "label": "restore_router_allowance",
+          "hash": "0xb2260d2fab1b032b4c462808991ab4e8ecaa0d873e593c54a3edc2695b6f951e",
+          "gasUsed": "65673",
+          "blockNumber": "103"
+        },
+        {
+          "label": "freeze_internal_training_profile",
+          "hash": "0x3abee8ecc10f427c99358e79c722937488f3f640a3ac5af948db3a9f416e4112",
+          "gasUsed": "62703",
+          "blockNumber": "104"
+        },
+        {
+          "label": "freeze_profile_flag",
+          "hash": "0x80b4f38a6ebe502b9f681e567f855900a54a97e5c142d3eb12015148575227e8",
+          "gasUsed": "45903",
+          "blockNumber": "105"
+        },
+        {
+          "label": "set_router_heldout_output",
+          "hash": "0x24ebd8d6eef654bfd2227e293009db35bcb3722fb891f94e7e94634673da6933",
+          "gasUsed": "23617",
+          "blockNumber": "106"
+        },
+        {
+          "label": "set_router_heldout_behavior",
+          "hash": "0x83e7acfd1851728c6d6e31fe492124dc75736b86ab522dae3c4daf90f0bd7034",
+          "gasUsed": "43616",
+          "blockNumber": "107"
+        }
+      ],
+      "setup_gas_total": "10110931",
+      "profile_digest": "0x25530447a2ad1d6477d75fdbabfc421a8391ee63ccebf0d83d049d06252f5251",
+      "observed_router_training_path": "0x107577399161c587fc63da8e4a0e12db726e1357df7240641b1dac39aa26bc09"
+    }
+  ]
+}

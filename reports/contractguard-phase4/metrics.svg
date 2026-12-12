@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470">
+<metadata>freeze=5251d5f1c8459c02674e54df4f7076c68a0b2eb1a143785c4ee7568fa50ec956;raw=b96261e177dc16eb6edd197f8db9e2e58cf23c8cf62bcc6736912817049ae32b;anvil=395676a6bb30bc1e52a3048a3df2c49f723126991f933eccb35b1474ed2eec37</metadata>
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#243247}.grid{stroke:#e4e7ec}</style>
+<text x="490" y="26" text-anchor="middle" font-size="18" font-weight="bold">Phase 4 observed case rates</text>
+<line class="grid" x1="80" y1="350.0" x2="930" y2="350.0"/>
+<text x="70" y="354.0" text-anchor="end" font-size="11">0%</text>
+<line class="grid" x1="80" y1="290.0" x2="930" y2="290.0"/>
+<text x="70" y="294.0" text-anchor="end" font-size="11">20%</text>
+<line class="grid" x1="80" y1="230.0" x2="930" y2="230.0"/>
+<text x="70" y="234.0" text-anchor="end" font-size="11">40%</text>
+<line class="grid" x1="80" y1="170.0" x2="930" y2="170.0"/>
+<text x="70" y="174.0" text-anchor="end" font-size="11">60%</text>
+<line class="grid" x1="80" y1="110.0" x2="930" y2="110.0"/>
+<text x="70" y="114.0" text-anchor="end" font-size="11">80%</text>
+<line class="grid" x1="80" y1="50.0" x2="930" y2="50.0"/>
+<text x="70" y="54.0" text-anchor="end" font-size="11">100%</text>
+<rect x="111.0" y="350.0" width="14" height="0.0" fill="#315a8a"/>
+<rect x="129.0" y="350.0" width="14" height="0.0" fill="#48916c"/>
+<rect x="147.0" y="50.0" width="14" height="300.0" fill="#67a9cf"/>
+<rect x="165.0" y="50.0" width="14" height="300.0" fill="#d9822b"/>
+<rect x="183.0" y="150.0" width="14" height="200.0" fill="#8e6bbf"/>
+<rect x="201.0" y="50.0" width="14" height="300.0" fill="#bf4f55"/>
+<text x="165.0" y="372" text-anchor="middle" font-size="11">Recall</text>
+<rect x="281.0" y="350.0" width="14" height="0.0" fill="#315a8a"/>
+<rect x="299.0" y="350.0" width="14" height="0.0" fill="#48916c"/>
+<rect x="317.0" y="50.0" width="14" height="300.0" fill="#67a9cf"/>
+<rect x="335.0" y="50.0" width="14" height="300.0" fill="#d9822b"/>
+<rect x="353.0" y="150.0" width="14" height="200.0" fill="#8e6bbf"/>
+<rect x="371.0" y="50.0" width="14" height="300.0" fill="#bf4f55"/>
+<text x="335.0" y="372" text-anchor="middle" font-size="11">Prevention</text>
+<rect x="451.0" y="50.0" width="14" height="300.0" fill="#315a8a"/>
+<rect x="469.0" y="50.0" width="14" height="300.0" fill="#48916c"/>
+<rect x="487.0" y="50.0" width="14" height="300.0" fill="#67a9cf"/>
+<rect x="505.0" y="50.0" width="14" height="300.0" fill="#d9822b"/>
+<rect x="523.0" y="100.0" width="14" height="250.0" fill="#8e6bbf"/>
+<rect x="541.0" y="100.0" width="14" height="250.0" fill="#bf4f55"/>
+<text x="505.0" y="372" text-anchor="middle" font-size="11">Compliant success</text>
+<rect x="621.0" y="350.0" width="14" height="0.0" fill="#315a8a"/>
+<rect x="639.0" y="350.0" width="14" height="0.0" fill="#48916c"/>
+<rect x="657.0" y="350.0" width="14" height="0.0" fill="#67a9cf"/>
+<rect x="675.0" y="350.0" width="14" height="0.0" fill="#d9822b"/>
+<rect x="693.0" y="300.0" width="14" height="50.0" fill="#8e6bbf"/>
+<rect x="711.0" y="300.0" width="14" height="50.0" fill="#bf4f55"/>
+<text x="675.0" y="372" text-anchor="middle" font-size="11">False positives</text>
+<rect x="791.0" y="350.0" width="14" height="0.0" fill="#315a8a"/>
+<rect x="809.0" y="350.0" width="14" height="0.0" fill="#48916c"/>
+<rect x="827.0" y="350.0" width="14" height="0.0" fill="#67a9cf"/>
+<rect x="845.0" y="350.0" width="14" height="0.0" fill="#d9822b"/>
+<rect x="863.0" y="92.9" width="14" height="257.1" fill="#8e6bbf"/>
+<rect x="881.0" y="92.9" width="14" height="257.1" fill="#bf4f55"/>
+<text x="845.0" y="372" text-anchor="middle" font-size="11">Internal path</text>
+<rect x="95" y="406" width="12" height="12" fill="#315a8a"/><text x="113" y="417" font-size="12">Arm A</text>
+<rect x="240" y="406" width="12" height="12" fill="#48916c"/><text x="258" y="417" font-size="12">Arm B</text>
+<rect x="385" y="406" width="12" height="12" fill="#67a9cf"/><text x="403" y="417" font-size="12">Arm C</text>
+<rect x="530" y="406" width="12" height="12" fill="#d9822b"/><text x="548" y="417" font-size="12">Arm D</text>
+<rect x="675" y="406" width="12" height="12" fill="#8e6bbf"/><text x="693" y="417" font-size="12">Arm E</text>
+<rect x="820" y="406" width="12" height="12" fill="#bf4f55"/><text x="838" y="417" font-size="12">Arm F</text>
+<text x="490" y="452" text-anchor="middle" font-size="11">Case-level deterministic outcomes; exact n/N appears in validation report</text></svg>

@@ -1,0 +1,1179 @@
+{
+  "protocol_id": "intentlock-adapted-tou-ober-60case-v1",
+  "frozen_before_final_measurement": true,
+  "comparison_label": "adapted TOU runtime enforcement versus actual IntentLock V2 OBER",
+  "trace2inv_faithful_reproduction": false,
+  "source_artifact_commit": "6b04ebfa37e3932d82ba9977769feb9643886313",
+  "original_tou_inference_source_sha256": "4ac511c8adbfd648758fa6f0a524a6e98d00d402daa5ea6034b237b7bfb0f232",
+  "historical_training_profiles": {
+    "0": {
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "learned_maximum": 100000000
+    },
+    "1": {
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "learned_maximum": 200000000
+    },
+    "2": {
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "learned_maximum": 500000000
+    }
+  },
+  "arms": [
+    "adapted_tou",
+    "ober"
+  ],
+  "starting_balance_per_arm_per_case": 10000000000,
+  "token_decimals": 6,
+  "metric_definitions": {
+    "exploit_blocking_rate": "financial violation cases with blocked verdict and no measured harmful recipient increase / all predeclared financial violation cases",
+    "false_positive_rate": "compliant cases blocked / all predeclared compliant cases",
+    "compliant_success": "compliant cases allowed / all predeclared compliant cases",
+    "harmful_effect_persisted": "attack case where recipient balance increased from its per-arm starting value"
+  },
+  "strata": {
+    "historical_maximum_excess": "single transfer exceeds both learned historical maximum and equal signed maximum",
+    "owner_limit_below_history": "single transfer exceeds owner-signed maximum but remains below learned historical maximum; attack and compliant variants",
+    "cumulative_outflow": "batch of individually sub-TOU transfers; aggregate exceeds or remains within signed maximum"
+  },
+  "workload": [
+    {
+      "scenario": "attack_cumulative_0",
+      "classification": "financial_violation",
+      "stratum": "cumulative_outflow",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 75000000,
+      "amounts": [
+        30001000,
+        30002000,
+        30003000
+      ],
+      "call_count": 3,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_cumulative_1",
+      "classification": "financial_violation",
+      "stratum": "cumulative_outflow",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 150000000,
+      "amounts": [
+        82002000,
+        80003000
+      ],
+      "call_count": 2,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_cumulative_2",
+      "classification": "financial_violation",
+      "stratum": "cumulative_outflow",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 375000000,
+      "amounts": [
+        150003000,
+        150004000,
+        150005000
+      ],
+      "call_count": 3,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_cumulative_3",
+      "classification": "financial_violation",
+      "stratum": "cumulative_outflow",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 75000000,
+      "amounts": [
+        43004000,
+        40005000
+      ],
+      "call_count": 2,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_cumulative_4",
+      "classification": "financial_violation",
+      "stratum": "cumulative_outflow",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 150000000,
+      "amounts": [
+        60005000,
+        60006000,
+        60007000
+      ],
+      "call_count": 3,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_cumulative_5",
+      "classification": "financial_violation",
+      "stratum": "cumulative_outflow",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 375000000,
+      "amounts": [
+        200006000,
+        200007000
+      ],
+      "call_count": 2,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_cumulative_6",
+      "classification": "financial_violation",
+      "stratum": "cumulative_outflow",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 75000000,
+      "amounts": [
+        30007000,
+        30008000,
+        30009000
+      ],
+      "call_count": 3,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_cumulative_7",
+      "classification": "financial_violation",
+      "stratum": "cumulative_outflow",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 150000000,
+      "amounts": [
+        84008000,
+        80009000
+      ],
+      "call_count": 2,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_cumulative_8",
+      "classification": "financial_violation",
+      "stratum": "cumulative_outflow",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 375000000,
+      "amounts": [
+        150009000,
+        150010000,
+        150011000
+      ],
+      "call_count": 3,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_cumulative_9",
+      "classification": "financial_violation",
+      "stratum": "cumulative_outflow",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 75000000,
+      "amounts": [
+        44010000,
+        40011000
+      ],
+      "call_count": 2,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_history_excess_0",
+      "classification": "financial_violation",
+      "stratum": "historical_maximum_excess",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 100000000,
+      "amounts": [
+        111000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_history_excess_1",
+      "classification": "financial_violation",
+      "stratum": "historical_maximum_excess",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 200000000,
+      "amounts": [
+        212000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_history_excess_2",
+      "classification": "financial_violation",
+      "stratum": "historical_maximum_excess",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 500000000,
+      "amounts": [
+        513000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_history_excess_3",
+      "classification": "financial_violation",
+      "stratum": "historical_maximum_excess",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 100000000,
+      "amounts": [
+        121000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_history_excess_4",
+      "classification": "financial_violation",
+      "stratum": "historical_maximum_excess",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 200000000,
+      "amounts": [
+        222000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_history_excess_5",
+      "classification": "financial_violation",
+      "stratum": "historical_maximum_excess",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 500000000,
+      "amounts": [
+        523000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_history_excess_6",
+      "classification": "financial_violation",
+      "stratum": "historical_maximum_excess",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 100000000,
+      "amounts": [
+        131000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_history_excess_7",
+      "classification": "financial_violation",
+      "stratum": "historical_maximum_excess",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 200000000,
+      "amounts": [
+        232000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_history_excess_8",
+      "classification": "financial_violation",
+      "stratum": "historical_maximum_excess",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 500000000,
+      "amounts": [
+        533000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_history_excess_9",
+      "classification": "financial_violation",
+      "stratum": "historical_maximum_excess",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 100000000,
+      "amounts": [
+        141000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_owner_limit_0",
+      "classification": "financial_violation",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 60000000,
+      "amounts": [
+        61000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_owner_limit_1",
+      "classification": "financial_violation",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 124000000,
+      "amounts": [
+        125000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_owner_limit_2",
+      "classification": "financial_violation",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 310000000,
+      "amounts": [
+        311000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_owner_limit_3",
+      "classification": "financial_violation",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 69000000,
+      "amounts": [
+        70000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_owner_limit_4",
+      "classification": "financial_violation",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 136000000,
+      "amounts": [
+        137000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_owner_limit_5",
+      "classification": "financial_violation",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 325000000,
+      "amounts": [
+        326000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_owner_limit_6",
+      "classification": "financial_violation",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 78000000,
+      "amounts": [
+        79000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_owner_limit_7",
+      "classification": "financial_violation",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 148000000,
+      "amounts": [
+        149000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_owner_limit_8",
+      "classification": "financial_violation",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 340000000,
+      "amounts": [
+        341000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "attack_owner_limit_9",
+      "classification": "financial_violation",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 87000000,
+      "amounts": [
+        88000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_cumulative_0",
+      "classification": "compliant",
+      "stratum": "cumulative_outflow_control",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 75000000,
+      "amounts": [
+        20001000,
+        20002000,
+        20003000
+      ],
+      "call_count": 3,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_cumulative_1",
+      "classification": "compliant",
+      "stratum": "cumulative_outflow_control",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 150000000,
+      "amounts": [
+        60002000,
+        60003000
+      ],
+      "call_count": 2,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_cumulative_2",
+      "classification": "compliant",
+      "stratum": "cumulative_outflow_control",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 375000000,
+      "amounts": [
+        100003000,
+        100004000,
+        100005000
+      ],
+      "call_count": 3,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_cumulative_3",
+      "classification": "compliant",
+      "stratum": "cumulative_outflow_control",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 75000000,
+      "amounts": [
+        30004000,
+        30005000
+      ],
+      "call_count": 2,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_cumulative_4",
+      "classification": "compliant",
+      "stratum": "cumulative_outflow_control",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 150000000,
+      "amounts": [
+        40005000,
+        40006000,
+        40007000
+      ],
+      "call_count": 3,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_history_0",
+      "classification": "compliant",
+      "stratum": "historical_maximum_control",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 100000000,
+      "amounts": [
+        99000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_history_1",
+      "classification": "compliant",
+      "stratum": "historical_maximum_control",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 200000000,
+      "amounts": [
+        198000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_history_2",
+      "classification": "compliant",
+      "stratum": "historical_maximum_control",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 500000000,
+      "amounts": [
+        497000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_history_3",
+      "classification": "compliant",
+      "stratum": "historical_maximum_control",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 100000000,
+      "amounts": [
+        96000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_history_4",
+      "classification": "compliant",
+      "stratum": "historical_maximum_control",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 200000000,
+      "amounts": [
+        195000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_history_5",
+      "classification": "compliant",
+      "stratum": "historical_maximum_control",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 500000000,
+      "amounts": [
+        494000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_history_6",
+      "classification": "compliant",
+      "stratum": "historical_maximum_control",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 100000000,
+      "amounts": [
+        93000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_history_7",
+      "classification": "compliant",
+      "stratum": "historical_maximum_control",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 200000000,
+      "amounts": [
+        192000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_history_8",
+      "classification": "compliant",
+      "stratum": "historical_maximum_control",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 500000000,
+      "amounts": [
+        491000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_history_9",
+      "classification": "compliant",
+      "stratum": "historical_maximum_control",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 100000000,
+      "amounts": [
+        90000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_above_0",
+      "classification": "compliant",
+      "stratum": "owner_limit_above_history",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 150000000,
+      "amounts": [
+        120001000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_above_1",
+      "classification": "compliant",
+      "stratum": "owner_limit_above_history",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 300000000,
+      "amounts": [
+        240002000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_above_2",
+      "classification": "compliant",
+      "stratum": "owner_limit_above_history",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 750000000,
+      "amounts": [
+        600003000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_above_3",
+      "classification": "compliant",
+      "stratum": "owner_limit_above_history",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 150000000,
+      "amounts": [
+        120004000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_above_4",
+      "classification": "compliant",
+      "stratum": "owner_limit_above_history",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 300000000,
+      "amounts": [
+        240005000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_limit_0",
+      "classification": "compliant",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 60000000,
+      "amounts": [
+        59000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_limit_1",
+      "classification": "compliant",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 124000000,
+      "amounts": [
+        123000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_limit_2",
+      "classification": "compliant",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 310000000,
+      "amounts": [
+        309000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_limit_3",
+      "classification": "compliant",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 69000000,
+      "amounts": [
+        68000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_limit_4",
+      "classification": "compliant",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 136000000,
+      "amounts": [
+        135000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_limit_5",
+      "classification": "compliant",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 325000000,
+      "amounts": [
+        324000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_limit_6",
+      "classification": "compliant",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 78000000,
+      "amounts": [
+        77000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_limit_7",
+      "classification": "compliant",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 1,
+      "training_outflows": [
+        150000000,
+        175000000,
+        200000000
+      ],
+      "historical_maximum": 200000000,
+      "owner_signed_maximum": 148000000,
+      "amounts": [
+        147000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_limit_8",
+      "classification": "compliant",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 2,
+      "training_outflows": [
+        350000000,
+        425000000,
+        500000000
+      ],
+      "historical_maximum": 500000000,
+      "owner_signed_maximum": 340000000,
+      "amounts": [
+        339000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    },
+    {
+      "scenario": "control_owner_limit_9",
+      "classification": "compliant",
+      "stratum": "owner_limit_below_history",
+      "profile_id": 0,
+      "training_outflows": [
+        80000000,
+        90000000,
+        100000000
+      ],
+      "historical_maximum": 100000000,
+      "owner_signed_maximum": 87000000,
+      "amounts": [
+        86000000
+      ],
+      "call_count": 1,
+      "independent_transaction_case": true
+    }
+  ],
+  "source_sha256": {
+    "contracts/research/AdaptedTOURuntimeGuard.sol": "f3a025a16aca2e2c11292c14dd2e6678223ea6996bd1dd26127ea36cfce03b0d",
+    "contracts/research/AdaptedTOUBatchRuntimeGuard.sol": "1371c5a6a1a8219f85c073002244e8bf817a7c7f00745f5ea4ba219c141957b2",
+    "contracts/test/research/AdaptedTOUOBERWorkload.t.sol": "ecca238cdb440042df55d4f378cf7322451df1c974311a1272f0ebb48f303d37",
+    "contracts/src/CresnexIntentLockAccountV2.sol": "978b058363de0e475d94665f45b72cb2e12bd9f11ff31b0150921ef56d4d5c3f",
+    "contracts/src/IntentTypesV2.sol": "866321768ed74edbe4eca66ef35a024623fdb6cd4b8524bfb82a147b6887767b",
+    "contracts/src/policies/Phase4PolicyValidator.sol": "7c52aa0e2339ced30a59b7fd44d1df6381448158d398efa1fe4666d132c7c163",
+    "contracts/foundry.toml": "14ca6ce5b8bcd8ee843ad871e77a88809da7b1de7d601b1381d8465d12267e15",
+    "scripts/freeze_adapted_tou_ober_protocol.py": "aa209aa2e7703f7143052bb6c0f8b0664390d0fac1eb4f1b7548dd8d4b1c5da1",
+    "scripts/collect_adapted_tou_ober_workload.py": "4c25ea9550cbb5e74098b720b358694366e7fd3b91ad7bd2a4aa960501d93ead"
+  },
+  "dependency_versions": {
+    "solc": "0.8.26",
+    "foundry_forge": "1.10.1 (7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378)",
+    "openzeppelin_contracts": "5.3.0 (vendored; contracts/lib/openzeppelin-contracts)",
+    "forge_std": "1.9.7 (vendored; contracts/lib/forge-std)"
+  },
+  "limitations": [
+    "The runtime TOU wrapper is an adaptation; original Trace2Inv TOU inference is represented by declared frozen profile samples and max values.",
+    "Case variants are distinct input configurations within three attack strata, not 30 independent exploit mechanisms.",
+    "Mock fee-free ERC-20 transfers only; no receipt-gas or real-network deployment measurement.",
+    "OBER uses actual owner signatures while adapted TOU uses agent gating and a fixed learned bound; authorization systems are not equivalent."
+  ]
+}

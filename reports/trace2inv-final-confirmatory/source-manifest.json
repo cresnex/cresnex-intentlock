@@ -1,0 +1,16 @@
+{
+  "protocol_sha256": "4d7649ab624da87c782759dccf4997c297c432c561a888b38f366d715a062423",
+  "official_manifest_sha256": "8d3d93a6ef94f826ca955e3b92670e61af7f738067b5733b62bb0d759aedd6c4",
+  "historical_screen_sha256": "b2f45da0dc74c5003a0f6a609b42f403789e2167c48fcf7558fc5e774576efcf",
+  "sources": {
+    "contracts/research/AdaptedTOURuntimeGuard.sol": "f3a025a16aca2e2c11292c14dd2e6678223ea6996bd1dd26127ea36cfce03b0d",
+    "contracts/research/AdaptedTOUBatchRuntimeGuard.sol": "1371c5a6a1a8219f85c073002244e8bf817a7c7f00745f5ea4ba219c141957b2",
+    "contracts/src/CresnexIntentLockAccountV2.sol": "978b058363de0e475d94665f45b72cb2e12bd9f11ff31b0150921ef56d4d5c3f",
+    "contracts/src/IntentTypesV2.sol": "866321768ed74edbe4eca66ef35a024623fdb6cd4b8524bfb82a147b6887767b",
+    "contracts/test/research/AdaptedTOUOBERWorkload.t.sol": "ecca238cdb440042df55d4f378cf7322451df1c974311a1272f0ebb48f303d37",
+    "scripts/collect_adapted_tou_ober_workload.py": "4c25ea9550cbb5e74098b720b358694366e7fd3b91ad7bd2a4aa960501d93ead",
+    "reports/adapted-tou-ober-protocol.json": "e077c4b44487e105b5b4e16b9c8e14e36ae0c716936e230c4927292f995763f4",
+    "reports/adapted-tou-ober-workload-trace.txt": "9863c443a79979d7b86f947ec5753df0aeff4e6d25cccc4ae9f711a77a3acbc3",
+    "reports/adapted-tou-ober-workload-foundry.json": "dda29343cc962d84db631a11ac0e32489c462af3e8fa72d1773821136b9d8bfa"
+  }
+}

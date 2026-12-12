@@ -1,0 +1,127 @@
+{
+  "collector_sha256": "55001f38e3b5074f7bcc999c4484f735eb7c728cebbc6876df1e3dd827c32bf9",
+  "commands": [
+    "cd contracts && forge fmt --check research/Phase4TrainingControlFlowAccount.sol research/Phase4ReceiptToken.sol test/research/ContractGuardPhase4.t.sol",
+    "cd contracts && forge build --force",
+    "cd contracts && forge test --match-contract ContractGuardPhase4Test --summary",
+    "python3 scripts/contractguard/freeze_phase4.py",
+    "cd contracts && forge test --json -vvvv --match-contract ContractGuardPhase4Test > ../reports/contractguard-phase4/raw-forge.json",
+    "python3 scripts/contractguard/run_phase4_anvil_gas.py --out reports/contractguard-phase4/anvil-gas.json",
+    "python3 scripts/contractguard/collect_phase4.py --raw reports/contractguard-phase4/raw-forge.json --manifest reports/contractguard-phase4/workload.json --freeze reports/contractguard-phase4/run-manifest.json --anvil-gas reports/contractguard-phase4/anvil-gas.json --out-dir reports/contractguard-phase4",
+    "forge test --root contracts --summary",
+    "make web-check"
+  ],
+  "dependency_versions": {
+    "forge_std_git_metadata": "vendored source; no independent repository metadata",
+    "forge_std_source_tree": {
+      "file_count": 28,
+      "sha256": "cde53bf262124fc5074267a3493eff84d9ed7fbe60d2dbe37fee7bc26da84865"
+    },
+    "openzeppelin_contracts": "5.3.0",
+    "openzeppelin_source_tree": {
+      "file_count": 305,
+      "sha256": "0b0736775cd70fff085b90fcd6606e7ad57a53e1fc886452f0d74a5f046b7899"
+    },
+    "remappings": "",
+    "viem": "2.55.8"
+  },
+  "frozen_at_utc": "2026-12-11T21:52:50.650332+00:00",
+  "observation_protocol": {
+    "anvil_receipt_trials": 6,
+    "arm_count": 6,
+    "case_arm_observation_count": 96,
+    "foundry_gas_comparative": false,
+    "profile_digest_event_count": 44,
+    "scenario_count": 16,
+    "test_count": 30
+  },
+  "preserved_phase1_to_phase3_artifact_sha256": {
+    "contracts/snapshots/ContractGuardComparative.json": "09d0746adb7cb36f9aef844c8bfb794397b131348aa462904de36455cbfe808f",
+    "contracts/snapshots/ContractGuardPhase2.json": "83f503a693941e1af086f9cf98900ed328ef6b79f5d64db3e1548f435401bc20",
+    "contracts/snapshots/ContractGuardPhase3.json": "44c4a4a691cf81825c8bf150c824e6a868ef73625c4145421af23a891fb43809",
+    "reports/contractguard-phase1/raw-forge.json": "d7d1e5f04e2ff6aeee891496c1848cc3d61fa40f80a6d3cd4528c69faab3ece1",
+    "reports/contractguard-phase1/results.csv": "8b573f41f6ce13fb30a929c750b70ea2f77e0cbfa0a6026f69d782e42b50bc90",
+    "reports/contractguard-phase1/results.json": "b05d2dbbc2367964be58d1cc36e7a209fbf64aba8b2dca2fac3d0f32ba1332ff",
+    "reports/contractguard-phase2/raw-forge.json": "0c9408467dd0cef30a8c7a059598abdfc35c7bf35ef319f7851b6d5e5a484b26",
+    "reports/contractguard-phase2/results.csv": "4073da5a3b2430ba14a21d710ee22241417ce53ec47ee9346d37e101e581d98f",
+    "reports/contractguard-phase2/results.json": "82d14d1df9f99eb1dad8099621629b31f7315e7221f9c2423ffb7f0b918626f2",
+    "reports/contractguard-phase3/PROTOCOL.md": "09955e46cd901c742c215887ad9ca9337c472dd9b3637929767db6538b04f5a1",
+    "reports/contractguard-phase3/raw-forge.json": "c90cb2731b1a186c40451ac1bdb88be5ca180b968cd06965e0cd72c39d659ddb",
+    "reports/contractguard-phase3/results-arms.csv": "db51b1abc2e7e7f7856f42df433784f48bd32e7886b696f85c135043fc18466c",
+    "reports/contractguard-phase3/results-metrics.svg": "f00898552e37144e7ca5cdeb5a9537eba6840472daf62ffb11e719a737189800",
+    "reports/contractguard-phase3/results-validation.md": "19dc9674517c53eb53fefe01e7801f6049a5bf734cc3aa75190ebcf85c727f93",
+    "reports/contractguard-phase3/results.csv": "2439c03a9495ae6ae2b4302687cfc04484852ec062288476399361aebb318462",
+    "reports/contractguard-phase3/results.json": "2c99e705c7f473c0d81a74fa1779e46e724c454b4b222ea7662c5c6c05985a6c"
+  },
+  "prior_source_integrity_checks": {
+    "phase1": {
+      "all_hashes_match": true,
+      "source_file_count": 6
+    },
+    "phase2": {
+      "all_hashes_match": true,
+      "source_file_count": 8
+    },
+    "phase3": {
+      "all_hashes_match": true,
+      "source_file_count": 9
+    }
+  },
+  "protocol_id": "intentlock-contractguard-phase4-v1",
+  "protocol_sha256": "b2312703dffc5b637e921ce4621d6ac3a550e2ae7a45729dbb3dc449d3d47d6d",
+  "repository": {
+    "dirty_before_final_run": true,
+    "head": "2eca2e6208c05d63bab760fad7bee5e59e891f77",
+    "public_network_used": false
+  },
+  "source_sha256": {
+    "contracts/foundry.toml": "14ca6ce5b8bcd8ee843ad871e77a88809da7b1de7d601b1381d8465d12267e15",
+    "contracts/remappings.txt": "4dc397781e68ab5fbc5d30f64669817c13410553aa361ddabcc6b49fd2f0ec0a",
+    "contracts/research/ContractGuardComparativeAccount.sol": "32c19b21d5846d6ac9e0e0e5e0d6025ab0074501bdc3b306f55a804e5e80a88a",
+    "contracts/research/ContractGuardControlFlowAccount.sol": "7c33fb29e7d1bca0c3c5ec499d0f4dcb129b16966ab7b806d7bdb588511b35a3",
+    "contracts/research/InstrumentedPathERC4626Vault.sol": "ff2890764c68b82a55ea600bd733b6e535cb1d9f166bedea7720feff8bb93256",
+    "contracts/research/InstrumentedUniswapV3Router.sol": "a37d8fc1747b4edf8f444c95972e4f6d67b9d2fba1ab95597d164da95f9cf401",
+    "contracts/research/Phase3InstrumentedPathERC20.sol": "28ef1835931bf48b2d514e63828bbc379e7aa7fa25f440db488ac3b3370f981d",
+    "contracts/research/Phase4ReceiptToken.sol": "fa279c2f4f8281e5a8c1668ec7ae74f0f955d3c8dde27e7073206d28ca50e2f7",
+    "contracts/research/Phase4TrainingControlFlowAccount.sol": "6e38cc003a4184ec7263a90de50f54b59bc10a166196c95927b36fc5e5f720b3",
+    "contracts/src/CresnexIntentLockAccount.sol": "4d308f04f9ff87f13ba08487f1eaa771a58b421fc847f0b42ec8756bb4c49631",
+    "contracts/src/CresnexIntentLockAccountV2.sol": "978b058363de0e475d94665f45b72cb2e12bd9f11ff31b0150921ef56d4d5c3f",
+    "contracts/src/CresnexIntentLockAccountV3.sol": "67ac9179d57d94af8cc15a70697a8c77a2dc42070356d7ca1cfc16ffcaba86b8",
+    "contracts/src/IntentTypes.sol": "372cc0e5b3185045ebf6551d4873809d88fbaaddd97da76d877a5f12325d92d6",
+    "contracts/src/IntentTypesV2.sol": "866321768ed74edbe4eca66ef35a024623fdb6cd4b8524bfb82a147b6887767b",
+    "contracts/src/baselines/PathAndSpendGuardAccount.sol": "b104c10670f0046d6d61081908917d8a0f7a3677d0488cc4dfc861380426fe77",
+    "contracts/src/baselines/SignatureOnlyAccount.sol": "ae5aabceee2916a51e7042f91ed527137246ac97f8391ccd89871b5e02b09903",
+    "contracts/src/baselines/SpendLimitGuardAccount.sol": "e88a4b05c9ccb544e4dcad276ab9bd6c69e05cd1ca5c316d3dc07e4e10e6d883",
+    "contracts/src/cre/CREIntentRiskConsumer.sol": "80baa2e4a850e3e7ca1f84e32c348a49f9d16a11d2da3d855a9179e0215323db",
+    "contracts/src/cre/IReceiver.sol": "ba4784e58d82e7460f59d7e270bc67a71deec1cff301ca9e13ad88735c11583f",
+    "contracts/src/interfaces/ICresnexIntentLock.sol": "5841e86dc6686118426540c4c82f7c9a32cf1a061bc8203c805b8f57d1d1e9ac",
+    "contracts/src/interfaces/ICresnexIntentLockV2.sol": "03e7f50d0a82cf4e79e5011d5c20816804b285aa724838ff5da7ce028f8290bf",
+    "contracts/src/mocks/MaliciousTarget.sol": "f9538acf3478ba7f4f580822719199b6dfc5f37411ffd500b9b2166a396011c6",
+    "contracts/src/mocks/MockAdminProtocol.sol": "77af42ab4eb9182148631e12088f8a1db82bb73080a2453e94304778b1711752",
+    "contracts/src/mocks/MockDexRouter.sol": "0869b96f631bac4eef949fa6b75bc26edc59d22718eba32ad80cc5495bb66ccd",
+    "contracts/src/mocks/MockERC1155.sol": "e8cf2b7a9f15d747db8de72abe654606381d005f57c8ffaea8e4501a4f2a38db",
+    "contracts/src/mocks/MockERC20.sol": "b8c9fbf89bea9160f5af84c37cb33b2b1159074d6b419391c45d1482ff4166c6",
+    "contracts/src/mocks/MockERC4626Vault.sol": "4867b4fea1053f97cd995e18e6e585f27f3d600e7b149270ae2e6e056dd149fe",
+    "contracts/src/mocks/MockERC721.sol": "0d99e9fb15ba90350a257081ad60d89b2fb1a2b1ba861350173945584cbafd6c",
+    "contracts/src/mocks/MockNftMarketplace.sol": "e33b5c14ee02eba01e8016c461133a8b64bcd6f2e32dac7119c79ca21ca79d06",
+    "contracts/src/mocks/MockReentrantNftReceiver.sol": "4aa3558063118a484f3f205c107e428226945675fe376239578175d2717185dd",
+    "contracts/src/mocks/MockUniswapV3Router.sol": "8d75a49d58eee54c1b4de519d4862a75fa192fccbf637046178471d86fa867e2",
+    "contracts/src/mocks/MockVaultPriceOracle.sol": "52cf8f09f2b5e89ede7aa24d633e6a5365a4a77162685d373062cb81ec06172b",
+    "contracts/src/mocks/ReentrantTarget.sol": "2aa25a7e474abe4a63286ee1e2ebae8c9432f15b3430dec3092becad11a7bb5b",
+    "contracts/src/policies/Phase4PolicyValidator.sol": "7c52aa0e2339ced30a59b7fd44d1df6381448158d398efa1fe4666d132c7c163",
+    "contracts/test/research/ContractGuardPhase4.t.sol": "bfabc406c134b40c99f9865beef68abf4273cd5e18610e22061433158d6a5c70",
+    "contracts/test/unit/CresnexIntentLockAccountV2.t.sol": "8c12743cee522406ef5a8e7508b88d218e2c5d0e807a7ad7b455de26fd016fcd",
+    "scripts/contractguard/collect_phase4.py": "55001f38e3b5074f7bcc999c4484f735eb7c728cebbc6876df1e3dd827c32bf9",
+    "scripts/contractguard/freeze_phase4.py": "cf56c32b5ce161eb88e08a7d02150ced1939410c91f1d8e3ab629190efdd6851",
+    "scripts/contractguard/run_phase4_anvil_gas.py": "45befeabbc323132b97a43ed5dd4d92de2a83927258b9ef793d6d0edf6258e93",
+    "sdk/node_modules/viem/package.json": "ad431202cf73825e62c80ad8f2779d5b0396a7350e9a947367e56389dd650f04",
+    "sdk/tools/phase4_anvil_gas.mjs": "8c25654cfe331618bd88cfb5a9d8e674e0f00fae603bf4ed46478cb5d0c78116"
+  },
+  "tool_versions": {
+    "anvil": "anvil Version: 1.10.1\nCommit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378\nBuild Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)\nBuild Profile: build",
+    "forge": "forge Version: 1.10.1\nCommit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378\nBuild Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)\nBuild Profile: build",
+    "host_platform": "Linux-7.3.8-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "solc_configured": "0.8.26"
+  },
+  "workload_sha256": "580edf79217d8567c624f9d11c39584d061b9e5338f2990ed9df5e0e0b574eba"
+}

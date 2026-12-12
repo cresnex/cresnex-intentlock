@@ -1,0 +1,23 @@
+{
+  "detector": "offline dynamic PC-segment signatures with observed message-call context",
+  "frozen": true,
+  "limitations": [
+    "not bytecode instrumentation",
+    "offline only; cannot revert on chain",
+    "internal Solidity call contexts are not named",
+    "no virtual branches"
+  ],
+  "profile_sha256": "4944d4cf67b954fa716c1d44899c5e1122203a53b1169ca55a7b16bcb25dab78",
+  "safe_path_ids": [
+    "dbe8674a530da01f1aaafa9e041a2cf16641e5227ab94105b7832e9342496da2"
+  ],
+  "schema": "contractguard-paper-guided-trace-profile-v1",
+  "training_inputs": [
+    {
+      "observed_segments": 1,
+      "path": "reports/contractguard-reimplementation/anvil-traces/benign-training-structlogs.json",
+      "sha256": "d9444acc8d1d454cfef6481495484b772ceb2cfa78addbc4735fb493581d6b79",
+      "trace_steps": 5
+    }
+  ]
+}

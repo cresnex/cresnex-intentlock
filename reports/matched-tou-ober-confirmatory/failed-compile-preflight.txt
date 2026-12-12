@@ -1,0 +1,12 @@
+Error: Compiler run failed:
+Error (7576): Undeclared identifier.
+   --> test/research/MatchedTOUOBERConfirmatory.t.sol:152:61:
+    |
+152 |         if (keccak256(bytes(arm)) != keccak256("B") || _sum(amounts) <= historicalMaximum) {
+    |                                                             ^^^^^^^
+
+Error (7576): Undeclared identifier.
+   --> test/research/MatchedTOUOBERConfirmatory.t.sol:152:73:
+    |
+152 |         if (keccak256(bytes(arm)) != keccak256("B") || _sum(amounts) <= historicalMaximum) {
+    |                                                                         ^^^^^^^^^^^^^^^^^
