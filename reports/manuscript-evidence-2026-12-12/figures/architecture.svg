@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="510" viewBox="0 0 1070 510" role="img" aria-label="IntentLock V2 execution architecture">
+<rect width="1070" height="510" fill="white"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#475569"/></marker></defs>
+<text x="35" y="35" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#0f172a">IntentLock V2 execution and rollback boundary</text>
+<text x="35" y="62" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" fill="#334155">Source-derived architecture; research implementation, not a formal verification diagram.</text>
+<rect x="35" y="120" width="175" height="75" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="49" y="151" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Owner</text>
+<text x="49" y="174" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#334155">signs intent</text>
+<rect x="35" y="270" width="175" height="75" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="49" y="301" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Agent</text>
+<text x="49" y="324" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#334155">submits package</text>
+<rect x="275" y="190" width="200" height="100" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="289" y="221" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Outer account</text>
+<text x="289" y="244" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#334155">SIVA · nonce · EBAQ</text>
+<rect x="545" y="190" width="200" height="100" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="559" y="221" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Isolated self-call</text>
+<text x="559" y="244" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#334155">precheck · OBER</text>
+<rect x="815" y="190" width="220" height="100" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="829" y="221" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Target contracts</text>
+<text x="829" y="244" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#334155">token and protocol state</text>
+<rect x="545" y="35" width="200" height="75" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="559" y="66" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Immutable validator</text>
+<text x="559" y="89" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#334155">shape and call rules</text>
+<rect x="275" y="365" width="200" height="75" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="289" y="396" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Durable evidence</text>
+<text x="289" y="419" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#334155">record · strike · event</text>
+<line x1="210" y1="158" x2="275" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="210" y1="307" x2="275" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="475" y1="240" x2="545" y2="240" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="745" y1="240" x2="815" y2="240" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="645" y1="110" x2="645" y2="190" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="375" y1="290" x2="375" y2="365" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="685" y="332" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#334155">Policy violation reverts the isolated frame.</text>
+<text x="685" y="352" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#334155">Outer nonce and evidence survive a caught revert.</text>
+<text x="35" y="480" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#475569">Sources: CresnexIntentLockAccountV2.sol and Phase4PolicyValidator.sol.</text>
+</svg>
